@@ -1,14 +1,23 @@
 @use "variables" as *;
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200");
 
 :root {
   font-size: $fs-base;
+}
+
+.material-symbols-rounded {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+  font-size: 1.4rem;
+  user-select: none;
 }
 
 body {
   font-family: $font-family;
   line-height: $line-height;
   font-size: $fs-normal;
+  color: var(--color-primary);
+  background-color: var(--color-background);
 }
 
 .heading {

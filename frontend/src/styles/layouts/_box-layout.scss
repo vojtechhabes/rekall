@@ -1,0 +1,18 @@
+@use "../base/variables" as *;
+
+.box-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 45rem;
+  background-color: var(--color-container);
+  padding: $sp-250;
+  border-radius: $br-large;
+  gap: $sp-150;
+  margin: 0 auto;
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: $sp-150;
+  }
+}

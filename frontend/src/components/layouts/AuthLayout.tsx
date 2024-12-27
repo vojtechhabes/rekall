@@ -2,9 +2,8 @@ import { Outlet } from "react-router";
 
 export default () => {
   return (
-    <>
-      <p>Auth</p>
+    <main className="box-layout">
       <Outlet />
-    </>
+    </main>
   );
 };
