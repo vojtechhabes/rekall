@@ -1,0 +1,33 @@
+@use "../base/variables" as *;
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-200;
+  margin-left: auto;
+  margin-top: $sp-100;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: $sp-050;
+  padding: $sp-100 $sp-200;
+  border-radius: $br-normal;
+  width: fit-content;
+  font-weight: $fw-medium;
+
+  &__icon {
+    margin-left: -0.25rem;
+  }
+
+  &--primary {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+  }
+
+  &--secondary {
+    border: $stroke-width solid var(--color-primary);
+    color: var(--color-primary);
+  }
+}

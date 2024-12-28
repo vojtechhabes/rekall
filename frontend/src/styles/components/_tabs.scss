@@ -1,0 +1,32 @@
+@use "../base/variables" as *;
+
+.tabs {
+  display: flex;
+  gap: $sp-050;
+  background-color: var(--color-background);
+  border-radius: $br-normal;
+  padding: $sp-050;
+
+  &__tab {
+    flex: 1;
+    padding: $sp-100 $sp-200;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color $transition-duration;
+    font-weight: $fw-medium;
+    text-align: center;
+
+    &:hover {
+      background-color: var(--color-container);
+    }
+
+    &--active {
+      background-color: var(--color-primary);
+      color: var(--color-background);
+
+      &:hover {
+        background-color: var(--color-primary);
+      }
+    }
+  }
+}

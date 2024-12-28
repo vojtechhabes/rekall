@@ -1,13 +1,20 @@
 @use "../base/variables" as *;
 
+#root:has(> .box-layout) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100dvh;
+}
+
 .box-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
   max-width: 45rem;
   background-color: var(--color-container);
-  padding: $sp-250;
+  padding: $sp-300;
   border-radius: $br-large;
-  gap: $sp-150;
+  gap: $sp-300;
   margin: 0 auto;
 
   &__column {
