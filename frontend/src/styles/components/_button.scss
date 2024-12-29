@@ -3,7 +3,8 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: $sp-200;
+  gap: $sp-100;
+  align-items: center;
   margin-left: auto;
   margin-top: $sp-100;
 }
@@ -62,5 +63,11 @@
   &--small-icon {
     justify-content: center;
     border-radius: $br-circle;
+    width: 1.8rem;
+    height: 1.8rem;
+    min-width: 1.8rem;
+    min-height: 1.8rem;
+    max-width: 1.8rem;
+    max-height: 1.8rem;
   }
 }

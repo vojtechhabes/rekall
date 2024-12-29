@@ -1,0 +1,101 @@
+@use "../base/variables" as *;
+
+.library-content-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: $sp-200;
+
+  &__folder,
+  &__set {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: $sp-100;
+    padding: $sp-150;
+    background-color: var(--color-container);
+    border-radius: $br-large;
+    cursor: pointer;
+    transition: transform $transition-duration;
+
+    .actions {
+      margin-top: 0;
+    }
+
+    &__name {
+      font-weight: $fw-medium;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &__description {
+      color: var(--color-placeholder);
+      font-size: $fs-small;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &__folder {
+    &__emoji {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-background);
+      border-radius: $br-circle;
+      padding: $sp-100;
+    }
+  }
+
+  li:has(&__folder):hover &__folder {
+    transform: scale(1.03);
+  }
+
+  li:has(&__set):hover &__set {
+    transform: translateY(0.2rem) scale(1.02);
+  }
+
+  li:has(&__set) {
+    position: relative;
+    margin-top: $sp-100;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: calc($sp-050 * -1);
+      left: $sp-050;
+      right: $sp-050;
+      bottom: $sp-050;
+      background-color: var(--color-container);
+      border-radius: $br-large;
+      opacity: 0.5;
+      z-index: -1;
+      transition: transform $transition-duration;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: calc($sp-100 * -1);
+      left: $sp-100;
+      right: $sp-100;
+      bottom: $sp-100;
+      background-color: var(--color-container);
+      border-radius: $br-large;
+      opacity: 0.25;
+      z-index: -2;
+    }
+
+    &:hover::before {
+      transform: translateY(0.1rem) scale(1.01);
+    }
+  }
+
+  &__set {
+    &__text {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}
