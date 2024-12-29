@@ -5,11 +5,15 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: $sp-300;
+  gap: $sp-500;
 
   &__section {
     display: flex;
     flex-direction: column;
     gap: $sp-200;
+
+    .heading:not(:first-child) {
+      margin-top: $sp-100;
+    }
   }
 }

@@ -1,6 +1,8 @@
 import { Link } from "react-router";
+import { useNavigate } from "react-router";
 
 interface SetProps {
+  link: string;
   name: string;
   description?: string;
   detailsButtonAction: () => void;
@@ -9,23 +11,21 @@ interface SetProps {
 }
 
 const Set = ({
+  link,
   name,
   description,
   detailsButtonAction,
   actionButtonLink,
   actionButtonIcon,
 }: SetProps) => {
+  const navigate = useNavigate();
   return (
-    <article className="library-content-list__set">
-      <div className="library-content-list__set__text">
-        <span className="library-content-list__set__name">{name}</span>
-        {description && (
-          <span className="library-content-list__set__description">
-            {description}
-          </span>
-        )}
+    <article className="set" onClick={() => navigate(link)}>
+      <div className="set__text">
+        <span className="set__name">{name}</span>
+        {description && <span className="set__description">{description}</span>}
       </div>
-      <section className="actions">
+      <section className="actions" onClick={(e) => e.stopPropagation()}>
         <button
           className="button button--container button--small-icon"
           onClick={detailsButtonAction}

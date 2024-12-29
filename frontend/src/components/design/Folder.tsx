@@ -1,15 +1,24 @@
+import { useNavigate } from "react-router";
+
 interface FolderProps {
+  link: string;
   emoji?: string;
   name: string;
   detailsButtonAction: () => void;
 }
 
-const Folder = ({ emoji = "📁", name, detailsButtonAction }: FolderProps) => {
+const Folder = ({
+  link,
+  emoji = "📁",
+  name,
+  detailsButtonAction,
+}: FolderProps) => {
+  const navigate = useNavigate();
   return (
-    <article className="library-content-list__folder">
-      <span className="library-content-list__folder__emoji">{emoji}</span>
-      <span className="library-content-list__folder__name">{name}</span>
-      <section className="actions">
+    <article className="folder" onClick={() => navigate(link)}>
+      <span className="folder__emoji">{emoji}</span>
+      <span className="folder__name">{name}</span>
+      <section className="actions" onClick={(e) => e.stopPropagation()}>
         <button
           className="button button--container button--small-icon"
           onClick={detailsButtonAction}

@@ -1,0 +1,98 @@
+@use "../base/variables" as *;
+
+.folder,
+.set {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $sp-100;
+  padding: $sp-150;
+  background-color: var(--color-container);
+  border-radius: $br-large;
+  cursor: pointer;
+  transition: transform $transition-duration;
+
+  .actions {
+    margin-top: 0;
+  }
+
+  &__name {
+    font-weight: $fw-medium;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__description {
+    color: var(--color-placeholder);
+    font-size: $fs-small;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.folder {
+  &:hover {
+    transform: scale(1.03);
+  }
+
+  &__emoji {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-background);
+    border-radius: $br-circle;
+    padding: $sp-100;
+  }
+}
+
+.set {
+  position: relative;
+  margin-top: $sp-100;
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &:hover {
+    transform: translateY(0.2rem) scale(1.02);
+
+    &::before {
+      transform: translateY(-0.1rem) scale(0.99);
+    }
+
+    &::after {
+      transform: translateY(-0.2rem) scale(0.98);
+    }
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: calc($sp-050 * -1);
+    left: $sp-050;
+    right: $sp-050;
+    bottom: $sp-050;
+    background-color: var(--color-container);
+    border-radius: $br-large;
+    opacity: 0.5;
+    z-index: -1;
+    transition: transform $transition-duration;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: calc($sp-100 * -1);
+    left: $sp-100;
+    right: $sp-100;
+    bottom: $sp-100;
+    background-color: var(--color-container);
+    border-radius: $br-large;
+    opacity: 0.25;
+    z-index: -2;
+    transition: transform $transition-duration;
+  }
+}
