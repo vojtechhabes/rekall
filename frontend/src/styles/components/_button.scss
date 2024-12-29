@@ -11,15 +11,14 @@
 .button {
   display: flex;
   align-items: center;
-  gap: $sp-050;
-  padding: $sp-100 $sp-200;
-  border-radius: $br-normal;
   width: fit-content;
   font-weight: $fw-medium;
 
   &__icon {
     margin-left: -0.25rem;
   }
+
+  // Colors
 
   &--primary {
     background-color: var(--color-primary);
@@ -29,5 +28,39 @@
   &--secondary {
     border: $stroke-width solid var(--color-primary);
     color: var(--color-primary);
+  }
+
+  &--container {
+    background-color: var(--color-container);
+    color: var(--color-primary);
+  }
+
+  &--background {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+  }
+
+  // Sizes
+
+  &--normal {
+    gap: $sp-050;
+    padding: $sp-100 $sp-200;
+    border-radius: $br-normal;
+  }
+
+  &--small {
+    gap: $sp-050;
+    padding: $sp-050 $sp-100;
+    border-radius: $br-small;
+  }
+
+  &--normal-icon {
+    padding: $sp-100;
+    border-radius: $br-circle;
+  }
+
+  &--small-icon {
+    justify-content: center;
+    border-radius: $br-circle;
   }
 }

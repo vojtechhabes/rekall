@@ -1,0 +1,15 @@
+@use "../base/variables" as *;
+
+.normal-layout {
+  max-width: $content-max-width;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-300;
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: $sp-200;
+  }
+}

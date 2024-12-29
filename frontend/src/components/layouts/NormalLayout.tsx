@@ -2,7 +2,7 @@ import { Outlet } from "react-router";
 
 export default () => {
   return (
-    <main className="box-layout">
+    <main className="normal-layout">
       <Outlet />
     </main>
   );

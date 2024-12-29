@@ -1,16 +1,20 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 
-import AuthLayout from "./layouts/AuthLayout";
 import Auth from "../pages/Auth";
+import Dashboard from "../pages/Dashboard";
+import NormalLayout from "./layouts/NormalLayout";
 
-export default function Router() {
+const Router = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<AuthLayout />}>
-          <Route path="auth" element={<Auth />} />
+        <Route path="auth" element={<Auth />} />
+        <Route element={<NormalLayout />}>
+          <Route index element={<Dashboard />} />
         </Route>
       </Routes>
     </BrowserRouter>
   );
-}
+};
+
+export default Router;

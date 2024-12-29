@@ -4,7 +4,7 @@ import Input from "../components/design/Input";
 const Auth = () => {
   const [mode, setMode] = useState("login");
   return (
-    <>
+    <main className="box-layout">
       <div className="box-layout__column">
         {mode === "login" && (
           <>
@@ -56,7 +56,7 @@ const Auth = () => {
             />
 
             <section className="actions">
-              <button className="button button--primary">
+              <button className="button button--primary button--normal">
                 <i className="material-symbols-rounded button__icon">
                   arrow_forward
                 </i>
@@ -83,7 +83,7 @@ const Auth = () => {
             />
 
             <section className="actions">
-              <button className="button button--primary">
+              <button className="button button--primary button--normal">
                 <i className="material-symbols-rounded button__icon">
                   arrow_forward
                 </i>
@@ -93,7 +93,7 @@ const Auth = () => {
           </form>
         )}
       </div>
-    </>
+    </main>
   );
 };
 
