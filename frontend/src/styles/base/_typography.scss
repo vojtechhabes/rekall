@@ -41,3 +41,12 @@ strong,
 b {
   font-weight: $fw-bold;
 }
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

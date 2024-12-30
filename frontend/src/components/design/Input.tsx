@@ -7,18 +7,16 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 const Input = ({ label = "Label", icon, ...rest }: InputProps) => {
   return (
-    <section className="form__input-container">
+    <section className="input-container">
       {icon && (
-        <i className="material-symbols-rounded form__input-container__icon">
-          {icon}
-        </i>
+        <i className="material-symbols-rounded input-container__icon">{icon}</i>
       )}
-      <div className="form__input-container__group">
-        <label className="form__input-container__group__label">{label}</label>
+      <div className="input-container__group">
+        <label className="input-container__label">{label}</label>
         <input
           {...rest}
           type="password"
-          className="form__input-container__group__input"
+          className="input-container__input"
           placeholder=" "
         />
       </div>

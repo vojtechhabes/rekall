@@ -4,69 +4,68 @@
   display: flex;
   flex-direction: column;
   gap: $sp-100;
+}
 
-  &__input-container {
-    padding: 0 $sp-100;
-    border: $stroke-width solid var(--color-normal-stroke);
-    border-radius: $br-normal;
-    background-color: var(--color-container);
-    transition: border-color $transition-duration;
+.input-container {
+  padding: 0 $sp-100;
+  border: $stroke-width solid var(--color-normal-stroke);
+  border-radius: $br-normal;
+  background-color: var(--color-container);
+  transition: border-color $transition-duration;
+  display: flex;
+  gap: $sp-100;
+  align-items: center;
+  cursor: text;
+
+  &:focus-within {
+    border-color: var(--color-primary);
+  }
+
+  &__group {
+    width: 100%;
+    position: relative;
     display: flex;
-    gap: $sp-100;
-    align-items: center;
-    cursor: text;
+    flex-direction: column;
+    gap: $sp-050;
+  }
 
-    &:focus-within {
-      border-color: var(--color-primary);
+  &__label {
+    color: var(--color-placeholder);
+    font-size: $fs-normal;
+    position: absolute;
+    top: 50%;
+    left: calc($sp-050 * -1);
+    transform: translateY(-50%);
+    background-color: var(--color-container);
+    padding: 0 $sp-050;
+    transition: transform $transition-duration, font-size $transition-duration,
+      top $transition-duration, color $transition-duration;
+    pointer-events: none;
+  }
+
+  &:not(:has(&__input:placeholder-shown)) &__label {
+    transform: translateY(0);
+    font-size: $fs-small;
+    top: -0.55rem;
+  }
+
+  &:focus-within &__label {
+    transform: translateY(0);
+    font-size: $fs-small;
+    top: -0.55rem;
+    color: var(--color-primary);
+  }
+
+  &__input {
+    padding: $sp-100 0;
+    color: var(--color-primary);
+
+    &::placeholder {
+      color: var(--color-placeholder);
     }
 
-    &__group {
-      width: 100%;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: $sp-050;
-
-      &__label {
-        color: var(--color-placeholder);
-        font-size: $fs-normal;
-        position: absolute;
-        top: 50%;
-        left: calc($sp-050 * -1);
-        transform: translateY(-50%);
-        background-color: var(--color-container);
-        padding: 0 $sp-050;
-        transition: transform $transition-duration,
-          font-size $transition-duration, top $transition-duration,
-          color $transition-duration;
-        pointer-events: none;
-      }
-
-      &:not(:has(&__input:placeholder-shown)) &__label {
-        transform: translateY(0);
-        font-size: $fs-small;
-        top: -0.55rem;
-      }
-
-      &:has(&__input:focus) &__label {
-        transform: translateY(0);
-        font-size: $fs-small;
-        top: -0.55rem;
-        color: var(--color-primary);
-      }
-
-      &__input {
-        padding: $sp-100 0;
-        color: var(--color-primary);
-
-        &::placeholder {
-          color: var(--color-placeholder);
-        }
-
-        &:focus {
-          border-color: var(--color-primary);
-        }
-      }
+    &:focus {
+      border-color: var(--color-primary);
     }
   }
 }

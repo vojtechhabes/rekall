@@ -1,0 +1,36 @@
+@use "../base/variables" as *;
+
+.folder-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-100;
+
+  &__path-list {
+    overflow-x: auto;
+    display: flex;
+    gap: $sp-100;
+    align-items: center;
+    color: var(--color-text);
+  }
+
+  &__path-list::-webkit-scrollbar {
+    height: $sp-050;
+  }
+
+  &__path-list::-webkit-scrollbar-thumb {
+    background-color: var(--color-container);
+    border-radius: 100px;
+  }
+
+  &__path-item::after {
+    content: "/";
+    margin-left: $sp-100;
+    color: var(--color-placeholder);
+  }
+
+  &__title-container {
+    display: flex;
+    gap: $sp-100;
+    align-items: center;
+  }
+}
