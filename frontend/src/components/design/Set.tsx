@@ -5,7 +5,6 @@ interface SetProps {
   link: string;
   name: string;
   description?: string;
-  detailsButtonAction: () => void;
   actionButtonLink: string;
   actionButtonIcon: string;
 }
@@ -14,7 +13,6 @@ const Set = ({
   link,
   name,
   description,
-  detailsButtonAction,
   actionButtonLink,
   actionButtonIcon,
 }: SetProps) => {
@@ -26,10 +24,7 @@ const Set = ({
         {description && <span className="set__description">{description}</span>}
       </div>
       <section className="actions" onClick={(e) => e.stopPropagation()}>
-        <button
-          className="button button--container button--small-icon"
-          onClick={detailsButtonAction}
-        >
+        <button className="button button--container button--small-icon">
           <i className="material-symbols-rounded">more_vert</i>
         </button>
         <Link

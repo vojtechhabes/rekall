@@ -1,0 +1,51 @@
+@use "../base/variables" as *;
+
+#root:has(.header) {
+  margin-top: $header-height;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: var(--color-background);
+  border-bottom: $stroke-width solid var(--color-normal-stroke);
+  padding: 0 $sp-300;
+
+  &__content {
+    position: relative;
+    width: 100%;
+    max-width: $content-max-width;
+    margin: 0 auto;
+    height: $header-height;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__title {
+    max-width: 75%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__actions {
+    position: absolute;
+    display: flex;
+    gap: $sp-100;
+    align-items: center;
+    top: 50%;
+    transform: translateY(-50%);
+
+    &--right {
+      right: 0;
+    }
+
+    &--left {
+      left: 0;
+    }
+  }
+}
