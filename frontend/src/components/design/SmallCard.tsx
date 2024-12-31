@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Button from "./Button";
 
 interface SmallCardProps {
   frontText: string;
@@ -19,9 +20,7 @@ const SmallCard = ({ frontText, backText }: SmallCardProps) => {
             className="card__actions"
             onClick={(e) => e.stopPropagation()}
           >
-            <button className="button button--small-icon">
-              <i className="material-symbols-rounded">edit</i>
-            </button>
+            <Button icon="edit" format="small" color="container" />
           </section>
         </section>
         <section className="card__back">
@@ -30,9 +29,7 @@ const SmallCard = ({ frontText, backText }: SmallCardProps) => {
             className="card__actions"
             onClick={(e) => e.stopPropagation()}
           >
-            <button className="button button--small-icon">
-              <i className="material-symbols-rounded">edit</i>
-            </button>
+            <Button icon="edit" format="small" color="container" />
           </section>
         </section>
       </div>

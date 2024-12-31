@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router";
+import Button from "./Button";
 
 interface FolderProps {
   link: string;
@@ -13,9 +14,7 @@ const Folder = ({ link, emoji = "📁", name }: FolderProps) => {
       <span className="folder__emoji">{emoji}</span>
       <span className="folder__name">{name}</span>
       <section className="actions" onClick={(e) => e.stopPropagation()}>
-        <button className="button button--container button--small-icon">
-          <i className="material-symbols-rounded">more_vert</i>
-        </button>
+        <Button icon="more_vert" format="small" color="container" />
       </section>
     </article>
   );

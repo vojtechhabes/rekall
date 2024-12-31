@@ -16,7 +16,7 @@
   font-weight: $fw-medium;
   text-decoration: none !important;
 
-  &__icon {
+  &:has(&__text) &__icon {
     margin-left: -0.25rem;
   }
 
@@ -50,25 +50,19 @@
     border-radius: $br-normal;
   }
 
+  &--normal:not(:has(&__text)) {
+    padding: $sp-100;
+    border-radius: $br-circle;
+  }
+
   &--small {
     gap: $sp-050;
     padding: $sp-050 $sp-100;
     border-radius: $br-small;
   }
 
-  &--normal-icon {
-    padding: $sp-100;
+  &--small:not(:has(&__text)) {
+    padding: $sp-050;
     border-radius: $br-circle;
-  }
-
-  &--small-icon {
-    justify-content: center;
-    border-radius: $br-circle;
-    width: 1.8rem;
-    height: 1.8rem;
-    min-width: 1.8rem;
-    min-height: 1.8rem;
-    max-width: 1.8rem;
-    max-height: 1.8rem;
   }
 }

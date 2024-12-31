@@ -1,5 +1,5 @@
-import { Link } from "react-router";
 import { useNavigate } from "react-router";
+import Button from "./Button";
 
 interface SetProps {
   link: string;
@@ -24,15 +24,13 @@ const Set = ({
         {description && <span className="set__description">{description}</span>}
       </div>
       <section className="actions" onClick={(e) => e.stopPropagation()}>
-        <button className="button button--container button--small-icon">
-          <i className="material-symbols-rounded">more_vert</i>
-        </button>
-        <Link
-          className="button button--primary button--normal-icon"
+        <Button icon="more_vert" format="small" color="container" />
+        <Button
+          icon={actionButtonIcon}
+          format="normal"
+          color="primary"
           to={actionButtonLink}
-        >
-          <i className="material-symbols-rounded">{actionButtonIcon}</i>
-        </Link>
+        />
       </section>
     </article>
   );

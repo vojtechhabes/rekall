@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import Folder from "../components/design/Folder";
 import Header from "../components/design/Header";
 import Set from "../components/design/Set";
+import Button from "../components/design/Button";
 
 const FolderPage = () => {
   return (
@@ -23,9 +24,7 @@ const FolderPage = () => {
             <h2 className="heading heading--large folder-navigation__title">
               Example folder
             </h2>
-            <button className="button button--background button--small-icon">
-              <i className="material-symbols-rounded">arrow_drop_down</i>
-            </button>
+            <Button icon="arrow_drop_down" format="small" color="background" />
           </div>
         </section>
 

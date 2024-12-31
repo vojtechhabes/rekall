@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Input from "../components/design/Input";
+import Button from "../components/design/Button";
 
 const Auth = () => {
   const [mode, setMode] = useState("login");
@@ -9,7 +10,7 @@ const Auth = () => {
         {mode === "login" && (
           <>
             <h1 className="heading heading--large">Welcome back!</h1>
-            <p>
+            <p className="note">
               Please log in to access your flashcards and to learn something
               new.
             </p>
@@ -18,7 +19,7 @@ const Auth = () => {
         {mode === "register" && (
           <>
             <h1 className="heading heading--large">Let's get started!</h1>
-            <p>
+            <p className="note">
               Create new account to master your learning with the use of
               flashcards.
             </p>
@@ -56,12 +57,14 @@ const Auth = () => {
             />
 
             <section className="actions">
-              <button className="button button--primary button--normal">
-                <i className="material-symbols-rounded button__icon">
-                  arrow_forward
-                </i>
-                <span className="button__text">Continue</span>
-              </button>
+              <Button
+                label="Continue"
+                format="normal"
+                color="primary"
+                icon="arrow_forward"
+                type="submit"
+                to="/"
+              />
             </section>
           </form>
         )}
@@ -83,12 +86,14 @@ const Auth = () => {
             />
 
             <section className="actions">
-              <button className="button button--primary button--normal">
-                <i className="material-symbols-rounded button__icon">
-                  arrow_forward
-                </i>
-                <span className="button__text">Continue</span>
-              </button>
+              <Button
+                label="Continue"
+                format="normal"
+                color="primary"
+                icon="arrow_forward"
+                type="submit"
+                to="/"
+              />
             </section>
           </form>
         )}

@@ -50,3 +50,8 @@ a {
     text-decoration: underline;
   }
 }
+
+.note {
+  color: var(--color-placeholder);
+  font-weight: $fw-medium;
+}
