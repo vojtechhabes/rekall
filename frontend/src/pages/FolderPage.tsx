@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import Folder from "../components/design/Folder";
 import Header from "../components/design/Header";
 import Set from "../components/design/Set";
@@ -11,10 +12,10 @@ const FolderPage = () => {
           <nav>
             <ul className="folder-navigation__path-list">
               <li className="folder-navigation__path-item">
-                <a href="/">Home</a>
+                <Link to="/">Home</Link>
               </li>
               <li className="folder-navigation__path-item">
-                <a href="/folder">Another folder</a>
+                <Link to="/folder">Example folder</Link>
               </li>
             </ul>
           </nav>
