@@ -1,5 +1,6 @@
 import Header from "../components/design/Header";
 import Input from "../components/design/Input";
+import SmallCard from "../components/design/SmallCard";
 
 const SetPage = () => {
   return (
@@ -11,8 +12,8 @@ const SetPage = () => {
             <article className="normal-layout__box">
               <h2 className="heading heading--medium">Edit details</h2>
               <section className="form">
-                <Input label="Name" icon="title" />
-                <Input label="Color" icon="palette" />
+                <Input label="Name" icon="title" type="text" />
+                <Input label="Color" icon="palette" type="text" />
               </section>
             </article>
           </div>
@@ -33,6 +34,27 @@ const SetPage = () => {
               </section>
             </article>
           </div>
+        </section>
+
+        <section className="normal-layout__group">
+          <h2 className="heading heading--medium">Cards</h2>
+          <ul className="cards-list">
+            <li>
+              <SmallCard frontText="Front text" backText="Back text" />
+            </li>
+            <li>
+              <SmallCard frontText="Front text" backText="Back text" />
+            </li>
+            <li>
+              <SmallCard frontText="Front text" backText="Back text" />
+            </li>
+            <li>
+              <SmallCard frontText="Front text" backText="Back text" />
+            </li>
+            <li>
+              <SmallCard frontText="Front text" backText="Back text" />
+            </li>
+          </ul>
         </section>
       </main>
     </>

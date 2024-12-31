@@ -1,0 +1,55 @@
+@use "../base/variables" as *;
+
+.cards-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: $sp-300;
+}
+
+.card {
+  perspective: 500px;
+  z-index: 1;
+
+  &--flipped > &__content {
+    transform: rotateY(180deg);
+  }
+
+  &__content {
+    background-color: var(--color-container);
+    border-radius: $br-large;
+    padding: $sp-150;
+    aspect-ratio: 2 / 1;
+
+    transition: transform 0.7s cubic-bezier(0.66, -0.33, 0.35, 1.32);
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+    cursor: pointer;
+  }
+
+  &__front,
+  &__back {
+    position: absolute;
+    top: $sp-150;
+    left: $sp-150;
+    right: $sp-150;
+    bottom: $sp-150;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__back {
+    transform: rotateY(180deg);
+  }
+
+  &__actions {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: $sp-100;
+    align-items: center;
+  }
+}

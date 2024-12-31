@@ -13,12 +13,7 @@ const Input = ({ label = "Label", icon, ...rest }: InputProps) => {
       )}
       <div className="input-container__group">
         <label className="input-container__label">{label}</label>
-        <input
-          {...rest}
-          type="password"
-          className="input-container__input"
-          placeholder=" "
-        />
+        <input {...rest} className="input-container__input" placeholder=" " />
       </div>
     </section>
   );
