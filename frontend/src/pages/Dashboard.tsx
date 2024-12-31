@@ -7,7 +7,7 @@ const Dashboard = () => {
     <>
       <Header title="Home" />
       <main className="normal-layout">
-        <section className="normal-layout__section">
+        <section className="normal-layout__group">
           <h2 className="heading heading--large">Suggested sets</h2>
 
           <ul className="library-content-list">
@@ -41,7 +41,7 @@ const Dashboard = () => {
           </ul>
         </section>
 
-        <section className="normal-layout__section">
+        <section className="normal-layout__group">
           <h2 className="heading heading--large">My library</h2>
 
           <h3 className="heading heading--medium">Folders</h3>

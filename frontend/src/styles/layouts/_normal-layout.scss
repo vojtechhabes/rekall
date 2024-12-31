@@ -1,4 +1,5 @@
 @use "../base/variables" as *;
+@use "../mixins/box" as *;
 
 .normal-layout {
   max-width: $content-max-width;
@@ -8,7 +9,7 @@
   flex-direction: column;
   gap: $sp-500;
 
-  &__section {
+  &__group {
     display: flex;
     flex-direction: column;
     gap: $sp-200;
@@ -16,5 +17,24 @@
     .heading:not(:first-child) {
       margin-top: $sp-100;
     }
+  }
+
+  &__columns {
+    display: flex;
+    gap: $sp-300;
+  }
+
+  &__column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: $sp-300;
+  }
+
+  &__box {
+    @include box;
+    display: flex;
+    flex-direction: column;
+    gap: $sp-200;
   }
 }

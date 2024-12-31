@@ -1,0 +1,42 @@
+import Header from "../components/design/Header";
+import Input from "../components/design/Input";
+
+const SetPage = () => {
+  return (
+    <>
+      <Header title="Example set" backLink="/" />
+      <main className="normal-layout">
+        <section className="normal-layout__columns">
+          <div className="normal-layout__column">
+            <article className="normal-layout__box">
+              <h2 className="heading heading--medium">Edit details</h2>
+              <section className="form">
+                <Input label="Name" icon="title" />
+                <Input label="Color" icon="palette" />
+              </section>
+            </article>
+          </div>
+          <div className="normal-layout__column">
+            <article className="normal-layout__box">
+              <h2 className="heading heading--medium">Information</h2>
+              <section className="icon-list">
+                <div className="icon-list__item">
+                  <i className="material-symbols-rounded">calendar_add_on</i>
+                  <h3 className="icon-list__title">Created</h3>
+                  <p className="icon-list__text">12. 9. 2024</p>
+                </div>
+                <div className="icon-list__item">
+                  <i className="material-symbols-rounded">calendar_view_day</i>
+                  <h3 className="icon-list__title">Last modified</h3>
+                  <p className="icon-list__text">10</p>
+                </div>
+              </section>
+            </article>
+          </div>
+        </section>
+      </main>
+    </>
+  );
+};
+
+export default SetPage;

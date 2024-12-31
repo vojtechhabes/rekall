@@ -1,0 +1,7 @@
+@use "../base/variables" as *;
+
+@mixin box {
+  background-color: var(--color-container);
+  padding: $sp-300;
+  border-radius: $br-large;
+}

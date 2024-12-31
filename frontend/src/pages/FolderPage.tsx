@@ -7,7 +7,7 @@ const FolderPage = () => {
     <>
       <Header title="Example folder" />
       <main className="normal-layout">
-        <div className="folder-navigation">
+        <section className="folder-navigation">
           <nav>
             <ul className="folder-navigation__path-list">
               <li className="folder-navigation__path-item">
@@ -26,9 +26,9 @@ const FolderPage = () => {
               <i className="material-symbols-rounded">arrow_drop_down</i>
             </button>
           </div>
-        </div>
+        </section>
 
-        <div className="normal-layout__section">
+        <section className="normal-layout__group">
           <h3 className="heading heading--medium">Folders</h3>
 
           <ul className="library-content-list">
@@ -98,7 +98,7 @@ const FolderPage = () => {
               />
             </li>
           </ul>
-        </div>
+        </section>
       </main>
     </>
   );

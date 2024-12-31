@@ -1,0 +1,23 @@
+@use "../base/variables" as *;
+
+.icon-list {
+  display: flex;
+  gap: $sp-100;
+  flex-direction: column;
+
+  &__item {
+    display: flex;
+    gap: $sp-100;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    font-weight: $fw-medium;
+  }
+
+  &__text {
+    margin-left: auto;
+    text-align: right;
+  }
+}
