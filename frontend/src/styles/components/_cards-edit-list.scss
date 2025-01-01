@@ -1,0 +1,57 @@
+@use "../base/variables" as *;
+@use "../mixins/box" as *;
+
+.cards-edit-list {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-200;
+
+  &__card {
+    @include box;
+    position: relative;
+    display: flex;
+    gap: $sp-150;
+    padding: $sp-150;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: $sp-100;
+    justify-content: flex-end;
+  }
+
+  &__textarea-container {
+    flex: 1;
+    padding: $sp-200;
+    border-radius: $br-normal;
+    background-color: var(--color-background);
+    display: flex;
+    flex-direction: column;
+    gap: $sp-050;
+    border: $stroke-width solid var(--color-background);
+    transition: border-color $transition-duration;
+
+    &:focus-within {
+      border-color: var(--color-primary);
+    }
+  }
+
+  &__label {
+    color: var(--color-placeholder);
+  }
+
+  &__add-card {
+    position: absolute;
+    bottom: calc($sp-300 * -1);
+    z-index: 1;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity $transition-duration;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
