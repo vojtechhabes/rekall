@@ -28,7 +28,8 @@
   }
 
   &--secondary {
-    border: $stroke-width solid var(--color-primary);
+    background-color: var(--color-background);
+    border: $stroke-width solid var(--color-normal-stroke);
     color: var(--color-primary);
   }
 
@@ -64,5 +65,20 @@
   &--small:not(:has(&__text)) {
     padding: $sp-050;
     border-radius: $br-circle;
+  }
+
+  &--large {
+    gap: $sp-050;
+    padding: $sp-200 $sp-250;
+    border-radius: $br-large;
+  }
+
+  &--large:not(:has(&__text)) {
+    padding: $sp-200;
+    border-radius: $br-circle;
+  }
+
+  &--large &__icon {
+    font-size: $fs-large;
   }
 }

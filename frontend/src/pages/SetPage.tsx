@@ -1,3 +1,4 @@
+import Button from "../components/design/Button";
 import Header from "../components/design/Header";
 import Input from "../components/design/Input";
 import SmallCard from "../components/design/SmallCard";
@@ -7,6 +8,11 @@ const SetPage = () => {
     <>
       <Header title="Example set" backLink="/" />
       <main className="normal-layout">
+        <section className="fab">
+          <Button icon="more_vert" format="large" color="secondary" />
+          <Button icon="school" format="large" color="primary" />
+        </section>
+
         <section className="normal-layout__columns">
           <div className="normal-layout__column">
             <article className="normal-layout__box">

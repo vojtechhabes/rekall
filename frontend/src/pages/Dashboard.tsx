@@ -1,3 +1,4 @@
+import Button from "../components/design/Button";
 import Folder from "../components/design/Folder";
 import Header from "../components/design/Header";
 import Set from "../components/design/Set";
@@ -7,6 +8,10 @@ const Dashboard = () => {
     <>
       <Header title="Home" />
       <main className="normal-layout">
+        <section className="fab">
+          <Button icon="add" format="large" color="primary" />
+        </section>
+
         <section className="normal-layout__group">
           <h2 className="heading heading--large">Suggested sets</h2>
 

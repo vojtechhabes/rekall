@@ -1,0 +1,10 @@
+@use "../base/variables" as *;
+
+.fab {
+  position: fixed;
+  bottom: $sp-300;
+  right: $sp-300;
+  z-index: 1000;
+  display: flex;
+  gap: $sp-150;
+}

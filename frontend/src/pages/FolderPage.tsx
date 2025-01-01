@@ -9,6 +9,10 @@ const FolderPage = () => {
     <>
       <Header title="Example folder" />
       <main className="normal-layout">
+        <section className="fab">
+          <Button icon="add" format="large" color="primary" />
+        </section>
+
         <section className="folder-navigation">
           <nav>
             <ul className="folder-navigation__path-list">
@@ -16,7 +20,7 @@ const FolderPage = () => {
                 <Link to="/">Home</Link>
               </li>
               <li className="folder-navigation__path-item">
-                <Link to="/folder">Example folder</Link>
+                <Link to="/folder">Another folder</Link>
               </li>
             </ul>
           </nav>

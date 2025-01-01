@@ -4,7 +4,7 @@ import { Link } from "react-router";
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   label?: string;
   icon?: string;
-  format: "small" | "normal";
+  format: "small" | "normal" | "large";
   color: "primary" | "secondary" | "background" | "container";
   to?: string;
 }
