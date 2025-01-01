@@ -34,7 +34,7 @@ const SetPage = () => {
                 </div>
                 <div className="icon-list__item">
                   <i className="material-symbols-rounded">calendar_view_day</i>
-                  <h3 className="icon-list__title">Last modified</h3>
+                  <h3 className="icon-list__title">Cards count</h3>
                   <p className="icon-list__text">10</p>
                 </div>
               </section>

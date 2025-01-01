@@ -7,7 +7,7 @@ import Button from "../components/design/Button";
 const FolderPage = () => {
   return (
     <>
-      <Header title="Example folder" />
+      <Header title="My library" />
       <main className="normal-layout">
         <section className="fab">
           <Button icon="add" format="large" color="primary" />

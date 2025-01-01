@@ -13,7 +13,7 @@ const Dashboard = () => {
         </section>
 
         <section className="normal-layout__group">
-          <h2 className="heading heading--large">Suggested sets</h2>
+          <h2 className="heading heading--large">Recent sets</h2>
 
           <ul className="library-content-list">
             <li>

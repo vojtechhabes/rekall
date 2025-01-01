@@ -55,3 +55,15 @@
     }
   }
 }
+
+@media (max-width: $bp-normal) {
+  .cards-edit-list {
+    &__card {
+      flex-direction: column;
+    }
+
+    &__actions {
+      flex-direction: row;
+    }
+  }
+}

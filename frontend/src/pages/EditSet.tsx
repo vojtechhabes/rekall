@@ -33,12 +33,12 @@ const EditSet = () => {
                   />
                 </section>
                 <section className="cards-edit-list__actions">
+                  <Button format="normal" color="background" icon="delete" />
                   <Button
                     format="normal"
                     color="background"
                     icon="drag_indicator"
                   />
-                  <Button format="normal" color="background" icon="delete" />
                 </section>
                 <button className="button button--primary button--small cards-edit-list__add-card">
                   <i className="material-symbols-rounded button__icon">add</i>
@@ -64,12 +64,12 @@ const EditSet = () => {
                   />
                 </section>
                 <section className="cards-edit-list__actions">
+                  <Button format="normal" color="background" icon="delete" />
                   <Button
                     format="normal"
                     color="background"
                     icon="drag_indicator"
                   />
-                  <Button format="normal" color="background" icon="delete" />
                 </section>
                 <button className="button button--primary button--small cards-edit-list__add-card">
                   <i className="material-symbols-rounded button__icon">add</i>
@@ -95,12 +95,12 @@ const EditSet = () => {
                   />
                 </section>
                 <section className="cards-edit-list__actions">
+                  <Button format="normal" color="background" icon="delete" />
                   <Button
                     format="normal"
                     color="background"
                     icon="drag_indicator"
                   />
-                  <Button format="normal" color="background" icon="delete" />
                 </section>
                 <button className="button button--primary button--small cards-edit-list__add-card">
                   <i className="material-symbols-rounded button__icon">add</i>
@@ -126,12 +126,12 @@ const EditSet = () => {
                   />
                 </section>
                 <section className="cards-edit-list__actions">
+                  <Button format="normal" color="background" icon="delete" />
                   <Button
                     format="normal"
                     color="background"
                     icon="drag_indicator"
                   />
-                  <Button format="normal" color="background" icon="delete" />
                 </section>
                 <button className="button button--primary button--small cards-edit-list__add-card">
                   <i className="material-symbols-rounded button__icon">add</i>
@@ -157,12 +157,12 @@ const EditSet = () => {
                   />
                 </section>
                 <section className="cards-edit-list__actions">
+                  <Button format="normal" color="background" icon="delete" />
                   <Button
                     format="normal"
                     color="background"
                     icon="drag_indicator"
                   />
-                  <Button format="normal" color="background" icon="delete" />
                 </section>
                 <button className="button button--primary button--small cards-edit-list__add-card">
                   <i className="material-symbols-rounded button__icon">add</i>
