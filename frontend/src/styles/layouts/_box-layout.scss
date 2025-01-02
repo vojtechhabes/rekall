@@ -6,7 +6,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100dvh;
+  height: auto;
+  min-height: 100dvh;
 }
 
 .box-layout {

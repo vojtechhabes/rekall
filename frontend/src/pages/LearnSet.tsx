@@ -20,8 +20,8 @@ const LearnSet = () => {
         <section className="learn-layout__actions">
           <Button icon="undo" format="normal" color="background" />
           <section className="learn-layout__card-actions">
-            <Button icon="close" format="normal" color="primary" />
-            <Button icon="done" format="normal" color="primary" />
+            <Button icon="close" format="normal" color="danger" />
+            <Button icon="done" format="normal" color="success" />
           </section>
           <Button icon="more_vert" format="normal" color="background" />
         </section>

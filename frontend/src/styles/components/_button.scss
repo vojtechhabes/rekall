@@ -46,6 +46,16 @@
     color: var(--color-primary);
   }
 
+  &--success {
+    background-color: var(--color-success);
+    color: var(--color-primary);
+  }
+
+  &--danger {
+    background-color: var(--color-danger);
+    color: var(--color-primary);
+  }
+
   // Sizes
 
   &--normal {

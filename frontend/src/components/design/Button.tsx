@@ -5,7 +5,14 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   label?: string;
   icon?: string;
   format: "small" | "normal" | "large";
-  color: "primary" | "secondary" | "background" | "container" | "transparent";
+  color:
+    | "primary"
+    | "secondary"
+    | "background"
+    | "container"
+    | "transparent"
+    | "danger"
+    | "success";
   to?: string;
 }
 

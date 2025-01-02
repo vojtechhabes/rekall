@@ -41,6 +41,8 @@ $color-primary: #dbdbdb;
 $color-placeholder: #7b7b7b;
 $color-container: #2e2e2e;
 $color-normal-stroke: #535353;
+$color-success: #43814f;
+$color-danger: #904444;
 
 :root {
   --color-background: #{$color-background};
@@ -48,4 +50,6 @@ $color-normal-stroke: #535353;
   --color-placeholder: #{$color-placeholder};
   --color-container: #{$color-container};
   --color-normal-stroke: #{$color-normal-stroke};
+  --color-success: #{$color-success};
+  --color-danger: #{$color-danger};
 }
