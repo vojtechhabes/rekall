@@ -21,7 +21,7 @@ const Folder = ({ link, emoji = "📁", name, customColor }: FolderProps) => {
     >
       <span className="folder__emoji">{emoji}</span>
       <span className="folder__name">{name}</span>
-      <section className="actions" onClick={(e) => e.stopPropagation()}>
+      <section className="folder__actions" onClick={(e) => e.stopPropagation()}>
         <Button icon="more_vert" format="small" color="transparent" />
       </section>
     </article>

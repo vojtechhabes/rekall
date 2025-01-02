@@ -17,8 +17,9 @@
   cursor: pointer;
   transition: transform $transition-duration;
 
-  .actions {
-    margin-top: 0;
+  &__actions {
+    @include flex-row-tiny;
+    margin-left: auto;
   }
 
   &__name {

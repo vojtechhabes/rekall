@@ -1,10 +1,8 @@
 @use "../base/variables" as *;
+@use "../mixins/flex-boxes" as *;
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $sp-100;
-  align-items: center;
+  @include flex-row-small;
   margin-left: auto;
   margin-top: $sp-100;
 }

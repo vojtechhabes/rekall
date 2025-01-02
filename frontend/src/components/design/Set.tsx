@@ -32,7 +32,7 @@ const Set = ({
         <span className="set__name">{name}</span>
         {description && <span className="set__description">{description}</span>}
       </div>
-      <section className="actions" onClick={(e) => e.stopPropagation()}>
+      <section className="set__actions" onClick={(e) => e.stopPropagation()}>
         <Button icon="more_vert" format="small" color="transparent" />
         <Button
           icon={actionButtonIcon}
