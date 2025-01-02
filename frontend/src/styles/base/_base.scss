@@ -3,3 +3,15 @@
   padding: $sp-300;
   box-sizing: border-box;
 }
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px var(--color-container) inset !important;
+  color: var(--color-primary) !important;
+}
+
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-primary) !important;
+}

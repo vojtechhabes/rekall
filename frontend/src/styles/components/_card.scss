@@ -29,6 +29,7 @@
   &--large &__content {
     width: 100%;
     height: 100%;
+    border-radius: $br-huge;
   }
 
   &--small &__content {

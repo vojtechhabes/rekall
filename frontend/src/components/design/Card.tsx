@@ -4,13 +4,14 @@ import Button from "./Button";
 interface SmallCardProps {
   frontText: string;
   backText: string;
+  size: "small" | "large";
 }
 
-const SmallCard = ({ frontText, backText }: SmallCardProps) => {
+const Card = ({ frontText, backText, size }: SmallCardProps) => {
   const [cardFlipped, setCardFlipped] = useState(false);
   return (
     <article
-      className={`card card--small ${cardFlipped ? "card--flipped" : ""}`}
+      className={`card ${cardFlipped ? "card--flipped" : ""} card--${size}`}
       onClick={() => setCardFlipped(!cardFlipped)}
     >
       <div className="card__content">
@@ -37,4 +38,4 @@ const SmallCard = ({ frontText, backText }: SmallCardProps) => {
   );
 };
 
-export default SmallCard;
+export default Card;

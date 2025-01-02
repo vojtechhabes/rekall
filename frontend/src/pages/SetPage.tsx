@@ -1,7 +1,8 @@
 import Button from "../components/design/Button";
 import Header from "../components/design/Header";
 import Input from "../components/design/Input";
-import SmallCard from "../components/design/SmallCard";
+import Card from "../components/design/Card";
+import Select from "../components/design/Select";
 
 const SetPage = () => {
   return (
@@ -28,8 +29,26 @@ const SetPage = () => {
             <article className="normal-layout__box">
               <h2 className="heading heading--medium">Edit details</h2>
               <section className="form">
-                <Input label="Name" icon="title" type="text" />
-                <Input label="Color" icon="palette" type="text" />
+                <Input
+                  label="Name"
+                  icon="title"
+                  type="text"
+                  defaultValue="Example set"
+                />
+                <Select
+                  label="Color"
+                  icon="palette"
+                  options={[
+                    { value: "red", label: "Red" },
+                    { value: "orange", label: "Orange" },
+                    { value: "yellow", label: "Yellow" },
+                    { value: "green", label: "Green" },
+                    { value: "teal", label: "Teal" },
+                    { value: "blue", label: "Blue" },
+                    { value: "purple", label: "Purple" },
+                    { value: "pink", label: "Pink" },
+                  ]}
+                />
               </section>
             </article>
           </div>
@@ -56,19 +75,19 @@ const SetPage = () => {
           <h2 className="heading heading--medium">Cards</h2>
           <ul className="cards-list">
             <li>
-              <SmallCard frontText="Front text" backText="Back text" />
+              <Card frontText="Front text" backText="Back text" size="small" />
             </li>
             <li>
-              <SmallCard frontText="Front text" backText="Back text" />
+              <Card frontText="Front text" backText="Back text" size="small" />
             </li>
             <li>
-              <SmallCard frontText="Front text" backText="Back text" />
+              <Card frontText="Front text" backText="Back text" size="small" />
             </li>
             <li>
-              <SmallCard frontText="Front text" backText="Back text" />
+              <Card frontText="Front text" backText="Back text" size="small" />
             </li>
             <li>
-              <SmallCard frontText="Front text" backText="Back text" />
+              <Card frontText="Front text" backText="Back text" size="small" />
             </li>
           </ul>
         </section>

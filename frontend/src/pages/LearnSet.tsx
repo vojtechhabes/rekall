@@ -1,10 +1,8 @@
-import { useState } from "react";
 import Button from "../components/design/Button";
 import Header from "../components/design/Header";
+import Card from "../components/design/Card";
 
 const LearnSet = () => {
-  const [cardFlipped, setCardFlipped] = useState(false);
-
   return (
     <>
       <Header title="Example set" backLink="/set" />
@@ -18,31 +16,7 @@ const LearnSet = () => {
           </div>
           <p className="learn-layout__progress-text">1/10</p>
         </section>
-        <article
-          className={`card card--large ${cardFlipped ? "card--flipped" : ""}`}
-          onClick={() => setCardFlipped(!cardFlipped)}
-        >
-          <div className="card__content">
-            <section className="card__front">
-              <p className="card__text">Front text</p>
-              <section
-                className="card__actions"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Button icon="edit" format="small" color="container" />
-              </section>
-            </section>
-            <section className="card__back">
-              <p className="card__text">Back text</p>
-              <section
-                className="card__actions"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Button icon="edit" format="small" color="container" />
-              </section>
-            </section>
-          </div>
-        </article>
+        <Card frontText="Front text" backText="Back text" size="large" />
         <section className="learn-layout__actions">
           <Button icon="undo" format="normal" color="background" />
           <section className="learn-layout__card-actions">
