@@ -43,6 +43,11 @@
     color: var(--color-primary);
   }
 
+  &--transparent {
+    background-color: transparent;
+    color: var(--color-primary);
+  }
+
   // Sizes
 
   &--normal {

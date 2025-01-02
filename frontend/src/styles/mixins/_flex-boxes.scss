@@ -1,0 +1,61 @@
+@use "../base/variables" as *;
+
+// Columns
+
+@mixin flex-column-large {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-200;
+  align-items: stretch;
+}
+
+@mixin flex-column-normal {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-150;
+  align-items: stretch;
+}
+
+@mixin flex-column-small {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-100;
+  align-items: stretch;
+}
+
+@mixin flex-column-tiny {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-050;
+  align-items: stretch;
+}
+
+// Rows
+
+@mixin flex-row-large {
+  display: flex;
+  flex-direction: row;
+  gap: $sp-200;
+  align-items: center;
+}
+
+@mixin flex-row-normal {
+  display: flex;
+  flex-direction: row;
+  gap: $sp-150;
+  align-items: center;
+}
+
+@mixin flex-row-small {
+  display: flex;
+  flex-direction: row;
+  gap: $sp-100;
+  align-items: center;
+}
+
+@mixin flex-row-tiny {
+  display: flex;
+  flex-direction: row;
+  gap: $sp-050;
+  align-items: center;
+}

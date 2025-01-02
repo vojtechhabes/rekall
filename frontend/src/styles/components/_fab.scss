@@ -1,14 +1,14 @@
 @use "../base/variables" as *;
+@use "../mixins/flex-boxes" as *;
 
 #root:has(.fab) {
   padding-bottom: calc($header-height + 3.5rem);
 }
 
 .fab {
+  @include flex-row-normal;
   position: fixed;
   bottom: $sp-300;
   right: $sp-300;
   z-index: 1000;
-  display: flex;
-  gap: $sp-150;
 }

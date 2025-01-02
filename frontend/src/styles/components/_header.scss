@@ -1,4 +1,5 @@
 @use "../base/variables" as *;
+@use "../mixins/flex-boxes" as *;
 
 #root:has(.header) {
   padding-top: calc($header-height + $sp-300);
@@ -34,6 +35,7 @@
   }
 
   &__actions {
+    @include flex-row-small;
     position: absolute;
     display: flex;
     gap: $sp-100;

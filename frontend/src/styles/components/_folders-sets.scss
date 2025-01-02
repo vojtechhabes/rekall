@@ -1,13 +1,18 @@
 @use "../base/variables" as *;
+@use "../mixins/flex-boxes" as *;
 
 .folder,
 .set {
+  @include flex-row-small;
+  --custom-color: var(--color-container);
+  --background-color: color-mix(
+    in srgb,
+    var(--color-container) 86%,
+    var(--custom-color) 14%
+  );
+  background-color: var(--background-color);
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: $sp-100;
   padding: $sp-150;
-  background-color: var(--color-container);
   border-radius: $br-large;
   cursor: pointer;
   transition: transform $transition-duration;
@@ -50,6 +55,7 @@
 .set {
   position: relative;
   margin-top: $sp-100;
+  transform-style: preserve-3d;
 
   &__text {
     display: flex;
@@ -60,11 +66,11 @@
     transform: translateY(0.2rem) scale(1.02);
 
     &::before {
-      transform: translateY(-0.1rem) scale(0.99);
+      transform: translateY(-0.1rem) scale(0.99) translateZ(-1px);
     }
 
     &::after {
-      transform: translateY(-0.2rem) scale(0.98);
+      transform: translateY(-0.2rem) scale(0.98) translateZ(-2px);
     }
   }
 
@@ -75,10 +81,10 @@
     left: $sp-050;
     right: $sp-050;
     bottom: $sp-050;
-    background-color: var(--color-container);
+    background-color: var(--background-color);
     border-radius: $br-large;
-    opacity: 0.5;
-    z-index: -1;
+    opacity: 0.6;
+    transform: translateZ(-1px);
     transition: transform $transition-duration;
   }
 
@@ -89,10 +95,10 @@
     left: $sp-100;
     right: $sp-100;
     bottom: $sp-100;
-    background-color: var(--color-container);
+    background-color: var(--background-color);
     border-radius: $br-large;
-    opacity: 0.25;
-    z-index: -2;
+    opacity: 0.4;
+    transform: translateZ(-2px);
     transition: transform $transition-duration;
   }
 }

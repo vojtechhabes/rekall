@@ -1,14 +1,11 @@
 @use "../base/variables" as *;
+@use "../mixins/flex-boxes" as *;
 
 .icon-list {
-  display: flex;
-  gap: $sp-100;
-  flex-direction: column;
+  @include flex-column-small;
 
   &__item {
-    display: flex;
-    gap: $sp-100;
-    align-items: center;
+    @include flex-row-small;
     flex-wrap: wrap;
   }
 

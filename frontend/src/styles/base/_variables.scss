@@ -36,10 +36,16 @@ $header-height: 3.5rem;
 
 $bp-normal: 660px;
 
+$color-background: #131313;
+$color-primary: #dbdbdb;
+$color-placeholder: #7b7b7b;
+$color-container: #2e2e2e;
+$color-normal-stroke: #535353;
+
 :root {
-  --color-background: #131313;
-  --color-primary: #dbdbdb;
-  --color-placeholder: #7b7b7b;
-  --color-container: #2e2e2e;
-  --color-normal-stroke: #535353;
+  --color-background: #{$color-background};
+  --color-primary: #{$color-primary};
+  --color-placeholder: #{$color-placeholder};
+  --color-container: #{$color-container};
+  --color-normal-stroke: #{$color-normal-stroke};
 }

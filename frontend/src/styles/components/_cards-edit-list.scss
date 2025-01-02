@@ -1,23 +1,19 @@
 @use "../base/variables" as *;
 @use "../mixins/box" as *;
+@use "../mixins/flex-boxes" as *;
 
 .cards-edit-list {
-  display: flex;
-  flex-direction: column;
-  gap: $sp-200;
+  @include flex-column-large;
 
   &__card {
     @include box;
+    @include flex-row-normal;
     position: relative;
-    display: flex;
-    gap: $sp-150;
     padding: $sp-150;
   }
 
   &__actions {
-    display: flex;
-    flex-direction: column;
-    gap: $sp-100;
+    @include flex-column-small;
     justify-content: flex-end;
   }
 
@@ -59,11 +55,11 @@
 @media (max-width: $bp-normal) {
   .cards-edit-list {
     &__card {
-      flex-direction: column;
+      @include flex-column-normal;
     }
 
     &__actions {
-      flex-direction: row;
+      @include flex-row-small;
     }
   }
 }

@@ -53,16 +53,16 @@ const Dashboard = () => {
 
           <ul className="library-content-list">
             <li>
-              <Folder name="Folder 1" link="/folder" />
+              <Folder name="Folder 1" link="/folder" customColor="red" />
             </li>
             <li>
-              <Folder name="Folder 2" link="/folder" />
+              <Folder name="Folder 2" link="/folder" customColor="orange" />
             </li>
             <li>
-              <Folder name="Folder 3" link="/folder" />
+              <Folder name="Folder 3" link="/folder" customColor="yellow" />
             </li>
             <li>
-              <Folder name="Folder 4" link="/folder" />
+              <Folder name="Folder 4" link="/folder" customColor="green" />
             </li>
             <li>
               <Folder name="Folder 5" link="/folder" />
@@ -79,6 +79,7 @@ const Dashboard = () => {
                 actionButtonIcon="school"
                 actionButtonLink="/set/learn"
                 link="/set"
+                customColor="aqua"
               />
             </li>
             <li>
@@ -88,6 +89,7 @@ const Dashboard = () => {
                 actionButtonIcon="school"
                 actionButtonLink="/set/learn"
                 link="/set"
+                customColor="dodgerblue"
               />
             </li>
             <li>
@@ -97,6 +99,7 @@ const Dashboard = () => {
                 actionButtonIcon="school"
                 actionButtonLink="/set/learn"
                 link="/set"
+                customColor="purple"
               />
             </li>
             <li>
@@ -106,6 +109,7 @@ const Dashboard = () => {
                 actionButtonIcon="school"
                 actionButtonLink="/set/learn"
                 link="/set"
+                customColor="deeppink"
               />
             </li>
             <li>

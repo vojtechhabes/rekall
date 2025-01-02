@@ -1,5 +1,6 @@
 @use "../base/variables" as *;
 @use "../mixins/box" as *;
+@use "../mixins/flex-boxes" as *;
 
 #root:has(> .box-layout) {
   display: flex;
@@ -17,9 +18,7 @@
   margin: 0 auto;
 
   &__column {
-    display: flex;
-    flex-direction: column;
-    gap: $sp-150;
+    @include flex-column-normal;
   }
 }
 

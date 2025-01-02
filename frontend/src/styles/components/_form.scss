@@ -1,20 +1,17 @@
 @use "../base/variables" as *;
+@use "../mixins/flex-boxes" as *;
 
 .form {
-  display: flex;
-  flex-direction: column;
-  gap: $sp-150;
+  @include flex-column-normal;
 }
 
 .input-container {
+  @include flex-row-tiny;
   padding: 0 $sp-100;
   border: $stroke-width solid var(--color-normal-stroke);
   border-radius: $br-normal;
   background-color: var(--color-container);
   transition: border-color $transition-duration;
-  display: flex;
-  gap: $sp-100;
-  align-items: center;
   cursor: text;
 
   &:focus-within {

@@ -1,4 +1,5 @@
 @use "../base/variables" as *;
+@use "../mixins/flex-boxes" as *;
 
 .folder-navigation {
   display: flex;
@@ -6,11 +7,8 @@
   gap: $sp-100;
 
   &__path-list {
+    @include flex-row-small;
     overflow-x: auto;
-    display: flex;
-    gap: $sp-100;
-    align-items: center;
-    color: var(--color-text);
   }
 
   &__path-list::-webkit-scrollbar {
@@ -29,8 +27,6 @@
   }
 
   &__title-container {
-    display: flex;
-    gap: $sp-100;
-    align-items: center;
+    @include flex-row-small;
   }
 }
