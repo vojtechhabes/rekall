@@ -8,13 +8,13 @@
   &__card {
     @include box;
     @include flex-row-normal;
+    align-items: flex-end;
     position: relative;
     padding: $sp-150;
   }
 
   &__actions {
     @include flex-column-small;
-    justify-content: flex-end;
   }
 
   &__textarea-container {
