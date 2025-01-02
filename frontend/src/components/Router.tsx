@@ -7,6 +7,7 @@ import SetPage from "../pages/SetPage";
 import MyAccount from "../pages/MyAccount";
 import EditSet from "../pages/EditSet";
 import LearnSet from "../pages/LearnSet";
+import Search from "../pages/Search";
 
 const Router = () => {
   return (
@@ -14,6 +15,7 @@ const Router = () => {
       <Routes>
         <Route path="auth" element={<Auth />} />
         <Route index element={<Dashboard />} />
+        <Route path="search" element={<Search />} />
         <Route path="folder" element={<FolderPage />} />
         <Route path="set" element={<SetPage />} />
         <Route path="account" element={<MyAccount />} />

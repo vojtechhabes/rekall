@@ -21,7 +21,12 @@ const Header = ({ title, backLink }: HeaderProps) => {
         )}
         <h1 className="heading heading--medium header__title">{title}</h1>
         <section className="header__actions header__actions--right">
-          <Button icon="search" format="small" color="background" />
+          <Button
+            icon="search"
+            format="small"
+            color="background"
+            to="/search"
+          />
           <Button
             icon="more_vert"
             format="small"
