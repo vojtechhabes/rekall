@@ -29,7 +29,7 @@
 
   &--secondary {
     background-color: var(--color-background);
-    border: $stroke-width solid var(--color-normal-stroke);
+    outline: $stroke-width solid var(--color-normal-stroke);
     color: var(--color-primary);
   }
 

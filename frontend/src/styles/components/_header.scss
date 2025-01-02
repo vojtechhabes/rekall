@@ -1,7 +1,7 @@
 @use "../base/variables" as *;
 
 #root:has(.header) {
-  margin-top: $header-height;
+  padding-top: calc($header-height + $sp-300);
 }
 
 .header {

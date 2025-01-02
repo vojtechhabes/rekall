@@ -61,7 +61,7 @@ const FolderPage = () => {
                 name="Set 1"
                 description="10 cards"
                 actionButtonIcon="school"
-                actionButtonLink="/edit"
+                actionButtonLink="/set/learn"
                 link="/set"
               />
             </li>
@@ -70,7 +70,7 @@ const FolderPage = () => {
                 name="Set 2"
                 description="10 cards"
                 actionButtonIcon="school"
-                actionButtonLink="/edit"
+                actionButtonLink="/set/learn"
                 link="/set"
               />
             </li>
@@ -79,7 +79,7 @@ const FolderPage = () => {
                 name="Set 3"
                 description="10 cards"
                 actionButtonIcon="school"
-                actionButtonLink="/edit"
+                actionButtonLink="/set/learn"
                 link="/set"
               />
             </li>
@@ -88,7 +88,7 @@ const FolderPage = () => {
                 name="Set 4"
                 description="10 cards"
                 actionButtonIcon="school"
-                actionButtonLink="/edit"
+                actionButtonLink="/set/learn"
                 link="/set"
               />
             </li>
@@ -97,7 +97,7 @@ const FolderPage = () => {
                 name="Set 5"
                 description="10 cards"
                 actionButtonIcon="school"
-                actionButtonLink="/edit"
+                actionButtonLink="/set/learn"
                 link="/set"
               />
             </li>

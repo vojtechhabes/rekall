@@ -12,7 +12,6 @@ const EditSet = () => {
         </section>
 
         <section className="normal-layout__group">
-          <h2 className="heading heading--medium">Edit set</h2>
           <ul className="cards-edit-list">
             <li>
               <article className="cards-edit-list__card">

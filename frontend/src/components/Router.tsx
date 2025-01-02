@@ -6,6 +6,7 @@ import FolderPage from "../pages/FolderPage";
 import SetPage from "../pages/SetPage";
 import MyAccount from "../pages/MyAccount";
 import EditSet from "../pages/EditSet";
+import LearnSet from "../pages/LearnSet";
 
 const Router = () => {
   return (
@@ -17,6 +18,7 @@ const Router = () => {
         <Route path="set" element={<SetPage />} />
         <Route path="account" element={<MyAccount />} />
         <Route path="set/edit" element={<EditSet />} />
+        <Route path="set/learn" element={<LearnSet />} />
       </Routes>
     </BrowserRouter>
   );

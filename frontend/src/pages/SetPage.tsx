@@ -9,8 +9,18 @@ const SetPage = () => {
       <Header title="Example set" backLink="/" />
       <main className="normal-layout">
         <section className="fab">
-          <Button icon="more_vert" format="large" color="secondary" />
-          <Button icon="school" format="large" color="primary" />
+          <Button
+            icon="more_vert"
+            format="large"
+            color="secondary"
+            to="/set/edit"
+          />
+          <Button
+            icon="school"
+            format="large"
+            color="primary"
+            to="/set/learn"
+          />
         </section>
 
         <section className="normal-layout__columns">

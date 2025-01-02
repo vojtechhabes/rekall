@@ -21,7 +21,7 @@ const Dashboard = () => {
                 name="Set 1"
                 description="In Folder 1"
                 actionButtonIcon="school"
-                actionButtonLink="/edit"
+                actionButtonLink="/set/learn"
                 link="/set"
               />
             </li>
@@ -30,7 +30,7 @@ const Dashboard = () => {
                 name="Set 2"
                 description="In Folder 1"
                 actionButtonIcon="school"
-                actionButtonLink="/edit"
+                actionButtonLink="/set/learn"
                 link="/set"
               />
             </li>
@@ -39,7 +39,7 @@ const Dashboard = () => {
                 name="Set 3"
                 description="In Folder 1"
                 actionButtonIcon="school"
-                actionButtonLink="/edit"
+                actionButtonLink="/set/learn"
                 link="/set"
               />
             </li>
@@ -77,7 +77,7 @@ const Dashboard = () => {
                 name="Set 1"
                 description="10 cards"
                 actionButtonIcon="school"
-                actionButtonLink="/edit"
+                actionButtonLink="/set/learn"
                 link="/set"
               />
             </li>
@@ -86,7 +86,7 @@ const Dashboard = () => {
                 name="Set 2"
                 description="10 cards"
                 actionButtonIcon="school"
-                actionButtonLink="/edit"
+                actionButtonLink="/set/learn"
                 link="/set"
               />
             </li>
@@ -95,7 +95,7 @@ const Dashboard = () => {
                 name="Set 3"
                 description="10 cards"
                 actionButtonIcon="school"
-                actionButtonLink="/edit"
+                actionButtonLink="/set/learn"
                 link="/set"
               />
             </li>
@@ -104,7 +104,7 @@ const Dashboard = () => {
                 name="Set 4"
                 description="10 cards"
                 actionButtonIcon="school"
-                actionButtonLink="/edit"
+                actionButtonLink="/set/learn"
                 link="/set"
               />
             </li>
@@ -113,7 +113,7 @@ const Dashboard = () => {
                 name="Set 5"
                 description="10 cards"
                 actionButtonIcon="school"
-                actionButtonLink="/edit"
+                actionButtonLink="/set/learn"
                 link="/set"
               />
             </li>

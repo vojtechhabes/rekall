@@ -1,0 +1,87 @@
+@use "../base/variables" as *;
+@use "../mixins/box" as *;
+
+.card {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+
+  &--large {
+    perspective: 1000px;
+  }
+
+  &--small {
+    perspective: 500px;
+  }
+
+  &--flipped > &__content {
+    transform: rotateY(180deg);
+  }
+
+  &__content {
+    @include box;
+    transition: transform 0.7s cubic-bezier(0.66, -0.33, 0.35, 1.32);
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+    cursor: pointer;
+  }
+
+  &--large &__content {
+    width: 100%;
+    height: 100%;
+  }
+
+  &--small &__content {
+    padding: $sp-150;
+    aspect-ratio: 2 / 1;
+  }
+
+  &--small &__front,
+  &--small &__back {
+    top: $sp-150;
+    left: $sp-150;
+    right: $sp-150;
+    bottom: $sp-150;
+  }
+
+  &--large &__front,
+  &--large &__back {
+    top: $sp-300;
+    left: $sp-300;
+    right: $sp-300;
+    bottom: $sp-300;
+  }
+
+  &__front,
+  &__back {
+    position: absolute;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__back {
+    transform: rotateY(180deg);
+  }
+
+  &__actions {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: $sp-100;
+    align-items: center;
+  }
+
+  &--large &__text {
+    font-size: $fs-medium;
+    font-weight: $fw-medium;
+  }
+
+  &--small &__text {
+    font-size: $fs-normal;
+    font-weight: $fw-medium;
+  }
+}

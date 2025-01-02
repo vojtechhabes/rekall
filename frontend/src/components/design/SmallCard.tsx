@@ -10,7 +10,7 @@ const SmallCard = ({ frontText, backText }: SmallCardProps) => {
   const [cardFlipped, setCardFlipped] = useState(false);
   return (
     <article
-      className={`card ${cardFlipped ? "card--flipped" : ""}`}
+      className={`card card--small ${cardFlipped ? "card--flipped" : ""}`}
       onClick={() => setCardFlipped(!cardFlipped)}
     >
       <div className="card__content">
