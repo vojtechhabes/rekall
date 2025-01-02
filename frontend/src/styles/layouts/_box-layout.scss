@@ -13,12 +13,18 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   max-width: 45rem;
-  gap: $sp-300;
+  gap: $sp-200;
   margin: 0 auto;
 
   &__column {
     display: flex;
     flex-direction: column;
     gap: $sp-150;
+  }
+}
+
+@media (max-width: $bp-normal) {
+  .box-layout {
+    grid-template-columns: 1fr;
   }
 }

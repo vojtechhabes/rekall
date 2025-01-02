@@ -4,7 +4,6 @@
 .normal-layout {
   max-width: $content-max-width;
   margin: 0 auto;
-  margin-top: $sp-100;
   display: flex;
   flex-direction: column;
   gap: $sp-500;
@@ -21,7 +20,7 @@
 
   &__columns {
     display: flex;
-    gap: $sp-300;
+    gap: $sp-200;
     flex-wrap: wrap;
   }
 
@@ -29,7 +28,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: $sp-300;
+    gap: $sp-200;
     min-width: 18rem;
   }
 

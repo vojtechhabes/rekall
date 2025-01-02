@@ -1,5 +1,9 @@
 @use "../base/variables" as *;
 
+#root:has(.fab) {
+  margin-bottom: 5.5rem;
+}
+
 .fab {
   position: fixed;
   bottom: $sp-300;
