@@ -22,3 +22,8 @@ console.log(`Server is running on port ${port}.`);
 
 await orm.connect();
 console.log(`Connected to database ${orm.config.get("dbName")}.`);
+
+if (process.argv.includes("--refresh-db")) {
+  await orm.schema.refreshDatabase();
+  console.log("Database schema has been refreshed.");
+}

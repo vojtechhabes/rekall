@@ -1,5 +1,5 @@
 import { AppNotFoundError } from "../../utils/errors.js";
-import { wrap, RequestContext } from "@mikro-orm/core";
+import { wrap } from "@mikro-orm/core";
 
 import Set from "./setEntity.js";
 import { CreateSetDto } from "./setDtos.js";
@@ -14,9 +14,9 @@ class SetService extends BaseService {
     return set;
   }
 
-  async find(id: string): Promise<Set> {
+  async find(setId: string): Promise<Set> {
     const em = this.getEntityManager();
-    const set = await em.findOne(Set, { id });
+    const set = await em.findOne(Set, { id: setId });
     if (!set) {
       throw new AppNotFoundError("set");
     }
@@ -29,17 +29,17 @@ class SetService extends BaseService {
     return sets;
   }
 
-  async update(id: string, data: Partial<Set>): Promise<Set> {
+  async update(setId: string, data: Partial<Set>): Promise<Set> {
     const em = this.getEntityManager();
-    const set = await this.find(id);
+    const set = await this.find(setId);
     wrap(set).assign(data);
     await em.persistAndFlush(set);
     return set;
   }
 
-  async delete(id: string): Promise<void> {
+  async delete(setId: string): Promise<void> {
     const em = this.getEntityManager();
-    const set = await this.find(id);
+    const set = await this.find(setId);
     em.remove(set);
     await em.flush();
   }

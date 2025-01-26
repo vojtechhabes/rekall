@@ -5,7 +5,8 @@
   "scripts": {
     "build": "tsc",
     "build:watch": "tsc -w",
-    "start": "node ./dist/server.js"
+    "start": "npm run build && node ./dist/server.js",
+    "start:refreshDb": "npm run build && node ./dist/server.js --refresh-db"
   },
   "author": "Vojtěch Habeš",
   "license": "ISC",

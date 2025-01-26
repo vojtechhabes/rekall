@@ -17,8 +17,6 @@ interface ValidatorOptions {
 
 const validatorOptions: ValidatorOptions = {
   whitelist: true,
-  forbidNonWhitelisted: true,
-  forbidUnknownValues: true,
 };
 
 const validateClass = async <T extends object>(object: T): Promise<void> => {

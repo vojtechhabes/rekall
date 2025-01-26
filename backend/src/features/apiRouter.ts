@@ -3,6 +3,7 @@ import { RequestContext } from "@mikro-orm/core";
 import orm from "../config/db.js";
 
 import setRouter from "./set/setRouter.js";
+import cardRouter from "./card/cardRouter.js";
 
 const apiRouter = express.Router();
 
@@ -11,5 +12,6 @@ apiRouter.use((req, res, next) => {
 });
 
 apiRouter.use("/set", setRouter);
+apiRouter.use("/card", cardRouter);
 
 export default apiRouter;

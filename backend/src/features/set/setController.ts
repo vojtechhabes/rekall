@@ -21,18 +21,18 @@ const setController = {
   },
 
   find: async (req: Request, res: Response) => {
-    const set = await setService.find(req.params.id);
+    const set = await setService.find(req.params.setId);
     res.json(await useDto(ResponseSetDto, set));
   },
 
   update: async (req: Request, res: Response) => {
     const body = await useDto(UpdateSetDto, req.body);
-    const set = await setService.update(req.params.id, body);
+    const set = await setService.update(req.params.setId, body);
     res.json(await useDto(ResponseSetDto, set));
   },
 
   delete: async (req: Request, res: Response) => {
-    await setService.delete(req.params.id);
+    await setService.delete(req.params.setId);
     res.status(204).end();
   },
 };
