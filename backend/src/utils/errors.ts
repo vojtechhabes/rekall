@@ -1,0 +1,48 @@
+class AppError {
+  status: number;
+  code: string;
+  message: string;
+
+  constructor(status: number, code: string, message: string) {
+    this.status = status;
+    this.code = code;
+    this.message = message;
+  }
+}
+
+class AppValidationError extends AppError {
+  details: {
+    property: string;
+    constraints: { [type: string]: string } | undefined;
+  }[];
+
+  constructor(
+    details: {
+      property: string;
+      constraints: { [type: string]: string } | undefined;
+    }[]
+  ) {
+    super(
+      400,
+      "VALIDATION_ERROR",
+      `Validation of ${
+        details.length <= 1 ? `property` : `properties`
+      } ${details.map((e) => e.property).join(", ")} failed due to invalid ${
+        details.length <= 1 ? `value` : `values`
+      }.`
+    );
+    this.details = details;
+  }
+}
+
+class AppNotFoundError extends AppError {
+  constructor(resource: string) {
+    super(
+      404,
+      `${resource.toUpperCase()}_NOT_FOUND`,
+      `Resource ${resource} not found.`
+    );
+  }
+}
+
+export { AppError, AppValidationError, AppNotFoundError };
