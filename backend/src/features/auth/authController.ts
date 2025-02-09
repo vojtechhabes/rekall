@@ -21,7 +21,6 @@ const authController = {
   },
 
   login: async (req: Request, res: Response) => {
-    console.log("login");
     const body = await useDto(LoginDto, req.body);
 
     const user = await authService.findUserByEmail(body.email);
