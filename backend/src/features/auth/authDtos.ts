@@ -26,7 +26,7 @@ class LoginDto {
   password!: string;
 }
 
-class RefreshDto {
+class RefreshTokenDto {
   @IsString()
   refreshToken!: string;
 }
@@ -51,4 +51,10 @@ class ResponseAuthDto {
   user!: ResponseUserDto;
 }
 
-export { RegisterDto, LoginDto, RefreshDto, ResponseAuthDto, ResponseUserDto };
+export {
+  RegisterDto,
+  LoginDto,
+  RefreshTokenDto,
+  ResponseAuthDto,
+  ResponseUserDto,
+};

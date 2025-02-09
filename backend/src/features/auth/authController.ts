@@ -5,7 +5,7 @@ import wrapAsync from "../../utils/wrapAsync.js";
 import {
   LoginDto,
   RegisterDto,
-  RefreshDto,
+  RefreshTokenDto,
   ResponseAuthDto,
 } from "./authDtos.js";
 import { authService } from "../services.js";
@@ -24,9 +24,15 @@ const cardController = {
   },
 
   refresh: async (req: Request, res: Response) => {
-    const body = await useDto(RefreshDto, req.body);
+    const body = await useDto(RefreshTokenDto, req.body);
     const card = await authService.refresh(body.refreshToken);
     res.json(await useDto(ResponseAuthDto, card));
+  },
+
+  logout: async (req: Request, res: Response) => {
+    const body = await useDto(RefreshTokenDto, req.body);
+    await authService.findDeleteRefreshToken(body.refreshToken);
+    res.status(204).end();
   },
 };
 

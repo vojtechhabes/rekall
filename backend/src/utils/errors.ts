@@ -45,4 +45,15 @@ class AppNotFoundError extends AppError {
   }
 }
 
-export { AppError, AppValidationError, AppNotFoundError };
+class AppInvalidCredentialsError extends AppError {
+  constructor() {
+    super(401, "INVALID_CREDENTIALS", "Your credentials are invalid.");
+  }
+}
+
+export {
+  AppError,
+  AppValidationError,
+  AppNotFoundError,
+  AppInvalidCredentialsError,
+};

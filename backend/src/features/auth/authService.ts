@@ -1,4 +1,4 @@
-import { AppNotFoundError } from "../../utils/errors.js";
+import { AppInvalidCredentialsError } from "../../utils/errors.js";
 import { wrap } from "@mikro-orm/core";
 import bcrypt from "bcrypt";
 import crypto from "crypto";
@@ -14,6 +14,8 @@ class AuthService extends BaseService {
   static accessTokenSecret = "access-token-secret";
   static accessTokenExpirySeconds = 15 * 60;
 
+  // PASSWORDS
+
   async hashPassword(password: string): Promise<string> {
     return bcrypt.hash(password, AuthService.saltRounds);
   }
@@ -24,6 +26,8 @@ class AuthService extends BaseService {
   ): Promise<boolean> {
     return bcrypt.compare(password, passwordHash);
   }
+
+  // TOKENS
 
   async createRefreshToken(user: User): Promise<string> {
     const token = crypto.randomBytes(64).toString("hex");
@@ -47,14 +51,14 @@ class AuthService extends BaseService {
       { populate: ["user"] }
     );
     if (!refreshToken) {
-      throw new AppNotFoundError("RefreshToken");
+      throw new AppInvalidCredentialsError();
     }
 
     em.remove(refreshToken);
     await em.flush();
 
     if (refreshToken.expiresAt < new Date()) {
-      throw new AppNotFoundError("RefreshToken");
+      throw new AppInvalidCredentialsError();
     }
 
     return refreshToken;
@@ -66,6 +70,18 @@ class AuthService extends BaseService {
     });
   }
 
+  async verifyAccessToken(accessToken: string): Promise<string> {
+    let payload;
+    try {
+      payload = jwt.verify(accessToken, AuthService.accessTokenSecret) as {
+        userId: string;
+      };
+    } catch (error) {
+      throw new AppInvalidCredentialsError();
+    }
+    return payload.userId;
+  }
+
   async createTokenPair(user: User): Promise<{
     accessToken: string;
     refreshToken: string;
@@ -75,14 +91,18 @@ class AuthService extends BaseService {
     return { accessToken, refreshToken };
   }
 
+  // USERS
+
   async findUserByEmail(email: string): Promise<User> {
     const em = this.getEntityManager();
     const user = await em.findOne(User, { email });
     if (!user) {
-      throw new AppNotFoundError("User");
+      throw new AppInvalidCredentialsError();
     }
     return user;
   }
+
+  // AUTHENTICATION
 
   async refresh(refreshToken: string): Promise<{
     user: User;
@@ -121,7 +141,6 @@ class AuthService extends BaseService {
     accessToken: string;
     refreshToken: string;
   }> {
-    const em = this.getEntityManager();
     const user = await this.findUserByEmail(data.email);
 
     const isPasswordCorrect = await this.comparePasswords(
@@ -129,7 +148,7 @@ class AuthService extends BaseService {
       user.passwordHash
     );
     if (!isPasswordCorrect) {
-      throw new AppNotFoundError("User");
+      throw new AppInvalidCredentialsError();
     }
 
     const { accessToken, refreshToken } = await this.createTokenPair(user);
