@@ -3,7 +3,7 @@ import validateClass from "./validateClass.js";
 
 const useDto = async <T extends object>(
   newDtoClass: new () => T,
-  data: T
+  data: object
 ): Promise<T> => {
   const dto = plainToInstance(newDtoClass, data);
   await validateClass(dto);

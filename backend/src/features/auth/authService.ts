@@ -20,11 +20,15 @@ class AuthService extends BaseService {
     return bcrypt.hash(password, AuthService.saltRounds);
   }
 
-  async comparePasswords(
+  async checkPassword(
     password: string,
     passwordHash: string
   ): Promise<boolean> {
-    return bcrypt.compare(password, passwordHash);
+    const result = await bcrypt.compare(password, passwordHash);
+    if (!result) {
+      throw new AppInvalidCredentialsError();
+    }
+    return true;
   }
 
   // TOKENS
@@ -102,27 +106,16 @@ class AuthService extends BaseService {
     return user;
   }
 
-  // AUTHENTICATION
-
-  async refresh(refreshToken: string): Promise<{
-    user: User;
-    accessToken: string;
-    refreshToken: string;
-  }> {
-    const refreshTokenEntity = await this.findDeleteRefreshToken(refreshToken);
-    const user = refreshTokenEntity.user;
-
-    const { accessToken, refreshToken: newRefreshToken } =
-      await this.createTokenPair(user);
-
-    return { user, accessToken, refreshToken: newRefreshToken };
+  async findUserById(id: string): Promise<User> {
+    const em = this.getEntityManager();
+    const user = await em.findOne(User, { id });
+    if (!user) {
+      throw new AppInvalidCredentialsError();
+    }
+    return user;
   }
 
-  async register(data: RegisterDto): Promise<{
-    user: User;
-    accessToken: string;
-    refreshToken: string;
-  }> {
+  async createUser(data: RegisterDto): Promise<User> {
     const passwordHash = await this.hashPassword(data.password);
     const { password, ...rest } = data;
 
@@ -131,29 +124,7 @@ class AuthService extends BaseService {
     wrap(user).assign({ ...rest, passwordHash });
     await em.persistAndFlush(user);
 
-    const { accessToken, refreshToken } = await this.createTokenPair(user);
-
-    return { user, accessToken, refreshToken };
-  }
-
-  async login(data: LoginDto): Promise<{
-    user: User;
-    accessToken: string;
-    refreshToken: string;
-  }> {
-    const user = await this.findUserByEmail(data.email);
-
-    const isPasswordCorrect = await this.comparePasswords(
-      data.password,
-      user.passwordHash
-    );
-    if (!isPasswordCorrect) {
-      throw new AppInvalidCredentialsError();
-    }
-
-    const { accessToken, refreshToken } = await this.createTokenPair(user);
-
-    return { user, accessToken, refreshToken };
+    return user;
   }
 }
 

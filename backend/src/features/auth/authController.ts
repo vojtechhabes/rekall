@@ -10,30 +10,46 @@ import {
 } from "./authDtos.js";
 import { authService } from "../services.js";
 
-const cardController = {
+const authController = {
   register: async (req: Request, res: Response) => {
     const body = await useDto(RegisterDto, req.body);
-    const card = await authService.register(body);
-    res.json(await useDto(ResponseAuthDto, card));
+
+    const user = await authService.createUser(body);
+    const tokens = await authService.createTokenPair(user);
+
+    res.json(await useDto(ResponseAuthDto, { user, ...tokens }));
   },
 
   login: async (req: Request, res: Response) => {
+    console.log("login");
     const body = await useDto(LoginDto, req.body);
-    const card = await authService.login(body);
-    res.json(await useDto(ResponseAuthDto, card));
+
+    const user = await authService.findUserByEmail(body.email);
+    await authService.checkPassword(body.password, user.passwordHash);
+    const tokens = await authService.createTokenPair(user);
+
+    res.json(await useDto(ResponseAuthDto, { user, ...tokens }));
   },
 
   refresh: async (req: Request, res: Response) => {
     const body = await useDto(RefreshTokenDto, req.body);
-    const card = await authService.refresh(body.refreshToken);
-    res.json(await useDto(ResponseAuthDto, card));
+
+    const refreshToken = await authService.findDeleteRefreshToken(
+      body.refreshToken
+    );
+    const user = await authService.findUserById(refreshToken.user.id);
+    const tokens = await authService.createTokenPair(user);
+
+    res.json(await useDto(ResponseAuthDto, { user, ...tokens }));
   },
 
   logout: async (req: Request, res: Response) => {
     const body = await useDto(RefreshTokenDto, req.body);
+
     await authService.findDeleteRefreshToken(body.refreshToken);
+
     res.status(204).end();
   },
 };
 
-export default wrapAsync(cardController);
+export default wrapAsync(authController);
