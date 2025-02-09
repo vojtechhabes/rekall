@@ -1,7 +1,7 @@
 import { v4 } from "uuid";
 import { PrimaryKey, Property, Entity } from "@mikro-orm/core";
 import { IsString, IsDate } from "class-validator";
-import { RequestContext, wrap, EntityManager } from "@mikro-orm/core";
+import { RequestContext, EntityManager } from "@mikro-orm/core";
 
 @Entity({ abstract: true })
 abstract class BaseEntity {
