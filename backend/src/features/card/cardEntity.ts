@@ -2,6 +2,7 @@ import { Entity, Property, ManyToOne } from "@mikro-orm/core";
 import { BaseEntity } from "../../utils/bases.js";
 
 import Set from "../set/setEntity.js";
+import User from "../auth/userEntity.js";
 
 @Entity()
 class Card extends BaseEntity {
@@ -13,6 +14,9 @@ class Card extends BaseEntity {
 
   @ManyToOne(() => Set)
   set!: Set;
+
+  @ManyToOne(() => User)
+  user!: User;
 }
 
 export default Card;

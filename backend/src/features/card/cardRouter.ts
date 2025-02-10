@@ -1,10 +1,11 @@
 import express from "express";
+import authMiddleware from "../../middlewares/authMiddleware.js";
 
 import cardController from "./cardController.js";
 
-const cardRouter = express.Router({ mergeParams: true });
+const cardRouter = express.Router();
 
-cardRouter.patch("/:cardId", cardController.update);
-cardRouter.delete("/:cardId", cardController.delete);
+cardRouter.patch("/:cardId", authMiddleware, cardController.update);
+cardRouter.delete("/:cardId", authMiddleware, cardController.delete);
 
 export default cardRouter;

@@ -5,16 +5,14 @@ import { BaseService } from "../../utils/bases.js";
 import Card from "./cardEntity.js";
 import { CreateCardDto } from "./cardDtos.js";
 import Set from "../set/setEntity.js";
+import User from "../auth/userEntity.js";
 
 class CardService extends BaseService {
-  async create(setId: string, data: CreateCardDto): Promise<Card> {
+  async create(user: User, set: Set, data: CreateCardDto): Promise<Card> {
     const em = this.getEntityManager();
-    const set = await em.findOne(Set, { id: setId });
-    if (!set) {
-      throw new AppNotFoundError("set");
-    }
     const card = new Card();
     wrap(card).assign(data);
+    card.user = user;
     card.set = set;
     await em.persistAndFlush(card);
     return card;
@@ -29,28 +27,21 @@ class CardService extends BaseService {
     return card;
   }
 
-  async findAll(setId: string): Promise<Card[]> {
+  async findAllBySet(set: Set): Promise<Card[]> {
     const em = this.getEntityManager();
-
-    const set = await em.findOne(Set, { id: setId });
-    if (!set) {
-      throw new AppNotFoundError("set");
-    }
-    const cards = await em.find(Card, { set: setId }, { populate: false });
+    const cards = await em.find(Card, { set: set.id });
     return cards;
   }
 
-  async update(cardId: string, data: Partial<Card>): Promise<Card> {
+  async update(card: Card, data: Partial<Card>): Promise<Card> {
     const em = this.getEntityManager();
-    const card = await this.find(cardId);
     wrap(card).assign(data);
     await em.persistAndFlush(card);
     return card;
   }
 
-  async delete(cardId: string): Promise<void> {
+  async delete(card: Card): Promise<void> {
     const em = this.getEntityManager();
-    const card = await this.find(cardId);
     em.remove(card);
     await em.flush();
   }

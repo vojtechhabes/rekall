@@ -4,12 +4,14 @@ import { wrap } from "@mikro-orm/core";
 import Set from "./setEntity.js";
 import { CreateSetDto } from "./setDtos.js";
 import { BaseService } from "../../utils/bases.js";
+import User from "../auth/userEntity.js";
 
 class SetService extends BaseService {
-  async create(data: CreateSetDto): Promise<Set> {
+  async create(user: User, data: CreateSetDto): Promise<Set> {
     const em = this.getEntityManager();
     const set = new Set();
     wrap(set).assign(data);
+    set.user = user;
     await em.persistAndFlush(set);
     return set;
   }
@@ -23,23 +25,21 @@ class SetService extends BaseService {
     return set;
   }
 
-  async findAll(): Promise<Set[]> {
+  async findAllByUser(user: User): Promise<Set[]> {
     const em = this.getEntityManager();
-    const sets = await em.find(Set, {});
+    const sets = await em.find(Set, { user: user.id });
     return sets;
   }
 
-  async update(setId: string, data: Partial<Set>): Promise<Set> {
+  async update(set: Set, data: Partial<Set>): Promise<Set> {
     const em = this.getEntityManager();
-    const set = await this.find(setId);
     wrap(set).assign(data);
     await em.persistAndFlush(set);
     return set;
   }
 
-  async delete(setId: string): Promise<void> {
+  async delete(set: Set): Promise<void> {
     const em = this.getEntityManager();
-    const set = await this.find(setId);
     em.remove(set);
     await em.flush();
   }

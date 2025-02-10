@@ -6,7 +6,7 @@ import jwt from "jsonwebtoken";
 
 import User from "./userEntity.js";
 import RefreshToken from "./refreshTokenEntity.js";
-import { LoginDto, RegisterDto } from "./authDtos.js";
+import { RegisterDto } from "./authDtos.js";
 import { BaseService } from "../../utils/bases.js";
 
 class AuthService extends BaseService {
@@ -45,7 +45,7 @@ class AuthService extends BaseService {
     return token;
   }
 
-  async findDeleteRefreshToken(token: string): Promise<RefreshToken> {
+  async verifyDeleteRefreshToken(token: string): Promise<RefreshToken> {
     const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
 
     const em = this.getEntityManager();

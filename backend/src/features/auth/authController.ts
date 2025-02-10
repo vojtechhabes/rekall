@@ -33,7 +33,7 @@ const authController = {
   refresh: async (req: Request, res: Response) => {
     const body = await useDto(RefreshTokenDto, req.body);
 
-    const refreshToken = await authService.findDeleteRefreshToken(
+    const refreshToken = await authService.verifyDeleteRefreshToken(
       body.refreshToken
     );
     const user = await authService.findUserById(refreshToken.user.id);
@@ -45,7 +45,7 @@ const authController = {
   logout: async (req: Request, res: Response) => {
     const body = await useDto(RefreshTokenDto, req.body);
 
-    await authService.findDeleteRefreshToken(body.refreshToken);
+    await authService.verifyDeleteRefreshToken(body.refreshToken);
 
     res.status(204).end();
   },
