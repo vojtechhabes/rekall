@@ -35,6 +35,16 @@ class AppValidationError extends AppError {
   }
 }
 
+class AppOutOfRangeError extends AppError {
+  constructor(property: string, min: number, max: number) {
+    super(
+      400,
+      "OUT_OF_RANGE",
+      `Property ${property} must be between ${min} and ${max}.`
+    );
+  }
+}
+
 class AppNotFoundError extends AppError {
   constructor(resource: string) {
     super(
@@ -54,6 +64,7 @@ class AppInvalidCredentialsError extends AppError {
 export {
   AppError,
   AppValidationError,
+  AppOutOfRangeError,
   AppNotFoundError,
   AppInvalidCredentialsError,
 };

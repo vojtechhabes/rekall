@@ -1,4 +1,11 @@
-import { IsString, Length, NotEquals, ValidateIf } from "class-validator";
+import {
+  IsInt,
+  IsOptional,
+  IsString,
+  Length,
+  NotEquals,
+  ValidateIf,
+} from "class-validator";
 import { BaseResponseDto } from "../../utils/bases.js";
 
 class CreateCardDto {
@@ -9,6 +16,10 @@ class CreateCardDto {
   @IsString()
   @Length(1, 500)
   back!: string;
+
+  @IsInt()
+  @IsOptional()
+  order?: number;
 }
 
 class UpdateCardDto {
@@ -23,6 +34,11 @@ class UpdateCardDto {
   @IsString()
   @Length(1, 500)
   back?: string;
+
+  @NotEquals(null)
+  @ValidateIf((_, value) => value !== undefined)
+  @IsInt()
+  order?: number;
 }
 
 class ResponseCardDto extends BaseResponseDto {

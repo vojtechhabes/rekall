@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { AppError, AppValidationError } from "../utils/errors.js";
+import { UniqueConstraintViolationException } from "@mikro-orm/core";
 
 const errorHandler = (
   err: any,
@@ -27,6 +28,12 @@ const errorHandler = (
     const { status, code, message } = err;
     const errorResponse = { code, message };
     res.status(status).json(errorResponse);
+    return;
+  } else if (err instanceof UniqueConstraintViolationException) {
+    res.status(409).json({
+      code: "CONFLICT",
+      message: "This resource already exists.",
+    });
     return;
   }
   console.error(err);

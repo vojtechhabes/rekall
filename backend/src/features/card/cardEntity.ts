@@ -12,6 +12,9 @@ class Card extends BaseEntity {
   @Property()
   back!: string;
 
+  @Property()
+  order!: number;
+
   @ManyToOne(() => Set)
   set!: Set;
 
