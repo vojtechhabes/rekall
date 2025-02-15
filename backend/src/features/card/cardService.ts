@@ -3,21 +3,19 @@ import { AppNotFoundError, AppOutOfRangeError } from "../../utils/errors.js";
 import { BaseService } from "../../utils/bases.js";
 
 import Card from "./cardEntity.js";
-import { CreateCardDto } from "./cardDtos.js";
 import Set from "../set/setEntity.js";
-import User from "../auth/userEntity.js";
 
 class CardService extends BaseService {
-  async create(user: User, set: Set, data: CreateCardDto): Promise<Card> {
+  async create(data: Partial<Card>): Promise<Card> {
     const em = this.getEntityManager();
-    const totalCards = await em.count(Card, { set: set.id });
+    const totalCards = await em.count(Card, { set: data.set!.id });
     const newOrder = data.order !== undefined ? data.order : totalCards;
 
     if (newOrder < 0 || newOrder > totalCards) {
       throw new AppOutOfRangeError("order", 0, totalCards);
     }
 
-    const cards = await em.find(Card, { set: set.id });
+    const cards = await em.find(Card, { set: data.set!.id });
 
     for (const c of cards) {
       if (c.order >= newOrder) {
@@ -28,8 +26,6 @@ class CardService extends BaseService {
     const card = new Card();
     wrap(card).assign(data);
     card.order = newOrder;
-    card.user = user;
-    card.set = set;
     await em.persistAndFlush(card);
     return card;
   }
@@ -84,12 +80,6 @@ class CardService extends BaseService {
     wrap(card).assign(data);
     await em.persistAndFlush(card);
     return card;
-  }
-
-  async delete(card: Card): Promise<void> {
-    const em = this.getEntityManager();
-    em.remove(card);
-    await em.flush();
   }
 }
 

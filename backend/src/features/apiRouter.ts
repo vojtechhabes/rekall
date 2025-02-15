@@ -5,6 +5,7 @@ import orm from "../config/db.js";
 import authRouter from "./auth/authRouter.js";
 import setRouter from "./set/setRouter.js";
 import cardRouter from "./card/cardRouter.js";
+import folderRouter from "./folder/folderRouter.js";
 
 const apiRouter = express.Router();
 
@@ -15,5 +16,6 @@ apiRouter.use((req, res, next) => {
 apiRouter.use("/auth", authRouter);
 apiRouter.use("/set", setRouter);
 apiRouter.use("/card", cardRouter);
+apiRouter.use("/folder", folderRouter);
 
 export default apiRouter;

@@ -3,57 +3,81 @@ import useDto from "../../utils/useDto.js";
 import wrapAsync from "../../utils/wrapAsync.js";
 
 import { CreateSetDto, UpdateSetDto, ResponseSetDto } from "./setDtos.js";
-import { setService } from "../services.js";
+import { setService, folderService } from "../services.js";
 import AuthRequest from "../../types/authRequest.js";
 import { AppNotFoundError } from "../../utils/errors.js";
 
 const setController = {
   create: async (req: AuthRequest, res: Response) => {
     const body = await useDto(CreateSetDto, req.body);
+    const { parentFolderId, ...rest } = body;
 
-    const set = await setService.create(req.user!, body);
+    let parentFolder = null;
+    if (parentFolderId) {
+      parentFolder = await folderService.findById(parentFolderId);
+      if (parentFolder.owner.id !== req.user!.id) {
+        throw new AppNotFoundError("Folder");
+      }
+    }
+    const set = await setService.create({
+      ...rest,
+      owner: req.user!,
+      parentFolder,
+    });
 
-    res.json(await useDto(ResponseSetDto, set));
-  },
-
-  findAll: async (req: AuthRequest, res: Response) => {
-    const sets = await setService.findAllByUser(req.user!);
-
-    const mappedSets = await Promise.all(
-      sets.map(async (set) => await useDto(ResponseSetDto, set))
-    );
-    res.json(mappedSets);
+    res.json(await useDto(ResponseSetDto, { ...set, parentFolderId }));
   },
 
   find: async (req: AuthRequest, res: Response) => {
     const set = await setService.find(req.params.setId);
-    if (set.user.id !== req.user!.id) {
+    if (set.owner.id !== req.user!.id) {
       throw new AppNotFoundError("Set");
     }
 
-    res.json(await useDto(ResponseSetDto, set));
+    res.json(
+      await useDto(ResponseSetDto, {
+        ...set,
+        parentFolderId: set.parentFolder ? set.parentFolder.id : null,
+      })
+    );
   },
 
   update: async (req: AuthRequest, res: Response) => {
     const body = await useDto(UpdateSetDto, req.body);
+    const { parentFolderId, ...rest } = body;
 
     const set = await setService.find(req.params.setId);
-    if (set.user.id !== req.user!.id) {
+    if (set.owner.id !== req.user!.id) {
       throw new AppNotFoundError("Set");
     }
-    const updatedSet = await setService.update(set, body);
 
-    res.json(await useDto(ResponseSetDto, updatedSet));
-  },
-
-  delete: async (req: AuthRequest, res: Response) => {
-    const set = await setService.find(req.params.setId);
-    if (set.user.id !== req.user!.id) {
-      throw new AppNotFoundError("Set");
+    let updatedSet;
+    if (parentFolderId) {
+      const newParentFolder = await folderService.findById(parentFolderId);
+      if (newParentFolder.owner.id !== req.user!.id) {
+        throw new AppNotFoundError("Folder");
+      }
+      updatedSet = await setService.update(set, {
+        ...rest,
+        parentFolder: newParentFolder,
+      });
+    } else if (parentFolderId === null) {
+      updatedSet = await setService.update(set, {
+        ...rest,
+        parentFolder: null,
+      });
+    } else {
+      updatedSet = await setService.update(set, rest);
     }
-    await setService.delete(set);
 
-    res.status(204).end();
+    res.json(
+      await useDto(ResponseSetDto, {
+        ...updatedSet,
+        parentFolderId: updatedSet.parentFolder
+          ? updatedSet.parentFolder.id
+          : null,
+      })
+    );
   },
 };
 

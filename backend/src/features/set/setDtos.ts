@@ -17,6 +17,10 @@ class CreateSetDto {
   @IsString()
   @IsHexColor()
   color: string | null = null;
+
+  @IsOptional()
+  @IsString()
+  parentFolderId: string | null = null;
 }
 
 class UpdateSetDto {
@@ -30,6 +34,10 @@ class UpdateSetDto {
   @IsString()
   @IsHexColor()
   color?: string | null;
+
+  @IsOptional()
+  @IsString()
+  parentFolderId?: string | null;
 }
 
 class ResponseSetDto extends BaseResponseDto {
@@ -40,7 +48,24 @@ class ResponseSetDto extends BaseResponseDto {
   name!: string;
 
   @IsOptional()
+  @IsString()
+  color: string | null = null;
+
+  @IsOptional()
+  @IsString()
+  parentFolderId: string | null = null;
+}
+
+class ReducedSetDto extends BaseResponseDto {
+  @IsString()
+  id!: string;
+
+  @IsString()
+  name!: string;
+
+  @IsOptional()
+  @IsString()
   color: string | null = null;
 }
 
-export { CreateSetDto, UpdateSetDto, ResponseSetDto };
+export { CreateSetDto, UpdateSetDto, ResponseSetDto, ReducedSetDto };

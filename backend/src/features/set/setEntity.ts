@@ -2,6 +2,7 @@ import { Entity, Property, ManyToOne } from "@mikro-orm/core";
 import { BaseEntity } from "../../utils/bases.js";
 
 import User from "../auth/userEntity.js";
+import Folder from "../folder/folderEntity.js";
 
 @Entity()
 class Set extends BaseEntity {
@@ -11,8 +12,11 @@ class Set extends BaseEntity {
   @Property({ nullable: true })
   color: string | null = null;
 
+  @ManyToOne(() => Folder, { nullable: true })
+  parentFolder: Folder | null = null;
+
   @ManyToOne(() => User)
-  user!: User;
+  owner!: User;
 }
 
 export default Set;

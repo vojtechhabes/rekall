@@ -19,7 +19,7 @@ class Card extends BaseEntity {
   set!: Set;
 
   @ManyToOne(() => User)
-  user!: User;
+  owner!: User;
 }
 
 export default Card;

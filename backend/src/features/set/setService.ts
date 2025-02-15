@@ -2,16 +2,15 @@ import { AppNotFoundError } from "../../utils/errors.js";
 import { wrap } from "@mikro-orm/core";
 
 import Set from "./setEntity.js";
-import { CreateSetDto } from "./setDtos.js";
-import { BaseService } from "../../utils/bases.js";
 import User from "../auth/userEntity.js";
+import { BaseService } from "../../utils/bases.js";
+import Folder from "../folder/folderEntity.js";
 
 class SetService extends BaseService {
-  async create(user: User, data: CreateSetDto): Promise<Set> {
+  async create(data: Partial<Set>): Promise<Set> {
     const em = this.getEntityManager();
     const set = new Set();
     wrap(set).assign(data);
-    set.user = user;
     await em.persistAndFlush(set);
     return set;
   }
@@ -25,9 +24,20 @@ class SetService extends BaseService {
     return set;
   }
 
-  async findAllByUser(user: User): Promise<Set[]> {
+  async findAllByFolder(folder: Folder | null): Promise<Set[]> {
     const em = this.getEntityManager();
-    const sets = await em.find(Set, { user: user.id });
+    const sets = await em.find(Set, {
+      parentFolder: folder ? folder.id : null,
+    });
+    return sets;
+  }
+
+  async findAllRootByOwner(owner: User): Promise<Set[]> {
+    const em = this.getEntityManager();
+    const sets = await em.find(Set, {
+      owner: owner.id,
+      parentFolder: null,
+    });
     return sets;
   }
 
@@ -36,12 +46,6 @@ class SetService extends BaseService {
     wrap(set).assign(data);
     await em.persistAndFlush(set);
     return set;
-  }
-
-  async delete(set: Set): Promise<void> {
-    const em = this.getEntityManager();
-    em.remove(set);
-    await em.flush();
   }
 }
 

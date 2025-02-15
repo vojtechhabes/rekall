@@ -12,14 +12,17 @@ const cardController = {
     const body = await useDto(CreateCardDto, req.body);
 
     const set = await setService.find(req.params.setId);
-    const card = await cardService.create(req.user!, set, body);
+    if (set.owner.id !== req.user!.id) {
+      throw new AppNotFoundError("Set");
+    }
+    const card = await cardService.create({ ...body, set, owner: req.user! });
 
     res.json(await useDto(ResponseCardDto, card));
   },
 
   findAll: async (req: AuthRequest, res: Response) => {
     const set = await setService.find(req.params.setId);
-    if (set.user.id !== req.user!.id) {
+    if (set.owner.id !== req.user!.id) {
       throw new AppNotFoundError("Set");
     }
     const cards = await cardService.findAllBySet(set);
@@ -34,16 +37,12 @@ const cardController = {
     const body = await useDto(UpdateCardDto, req.body);
 
     const card = await cardService.find(req.params.cardId);
+    if (card.owner.id !== req.user!.id) {
+      throw new AppNotFoundError("Card");
+    }
     const updatedCard = await cardService.update(card, body);
 
     res.json(await useDto(ResponseCardDto, updatedCard));
-  },
-
-  delete: async (req: AuthRequest, res: Response) => {
-    const card = await cardService.find(req.params.cardId);
-    await cardService.delete(card);
-
-    res.status(204).end();
   },
 };
 
