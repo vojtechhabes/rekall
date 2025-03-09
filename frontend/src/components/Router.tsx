@@ -1,6 +1,5 @@
-import { BrowserRouter, Route, Routes, Navigate } from "react-router";
+import { BrowserRouter, Route, Routes } from "react-router";
 import { useAuth } from "../contexts/AuthContext";
-import { ReactNode } from "react";
 
 import Auth from "../pages/Auth";
 import Dashboard from "../pages/Dashboard";
