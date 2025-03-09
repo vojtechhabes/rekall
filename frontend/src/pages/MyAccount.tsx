@@ -1,8 +1,17 @@
 import Button from "../components/design/Button";
 import Header from "../components/design/Header";
 import Input from "../components/design/Input";
+import { useAuth } from "../contexts/AuthContext";
+import { useNavigate } from "react-router";
 
 const MyAccount = () => {
+  const navigate = useNavigate();
+  const { logoutExecute, logoutLoading } = useAuth();
+
+  const handleLogout = async () => {
+    await logoutExecute();
+    navigate("/");
+  };
   return (
     <>
       <Header title="My account" backLink="/" />
@@ -67,7 +76,8 @@ const MyAccount = () => {
                   format="normal"
                   color="primary"
                   icon="logout"
-                  to="/auth"
+                  onClick={handleLogout}
+                  disabled={logoutLoading}
                 />
               </section>
             </article>

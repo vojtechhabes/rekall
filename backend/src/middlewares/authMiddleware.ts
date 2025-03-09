@@ -1,6 +1,6 @@
 import { Response, NextFunction } from "express";
 import { authService } from "../features/services.js";
-import { AppInvalidCredentialsError } from "../utils/errors.js";
+import { AppUnauthorizedError } from "../utils/errors.js";
 import AuthRequest from "../types/authRequest.js";
 
 const authMiddleware = async (
@@ -11,14 +11,14 @@ const authMiddleware = async (
   try {
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      throw new AppInvalidCredentialsError();
+      throw new AppUnauthorizedError();
     }
     const token = authHeader.split(" ")[1];
 
     const userId = await authService.verifyAccessToken(token);
     const user = await authService.findUserById(userId);
     if (!user) {
-      throw new AppInvalidCredentialsError();
+      throw new AppUnauthorizedError();
     }
     req.user = user;
 

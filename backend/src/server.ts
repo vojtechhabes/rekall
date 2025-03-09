@@ -2,10 +2,12 @@ import express from "express";
 import errorHandler from "./middlewares/errorHandler.js";
 import apiRouter from "./features/apiRouter.js";
 import orm from "./config/db.js";
+import cors from "cors";
 
 const app = express();
 const port = 3000;
 
+app.use(cors());
 app.use(express.json());
 
 app.use("/api/v1", apiRouter);
@@ -18,7 +20,7 @@ app.use((req, res, next) => {
 app.use(errorHandler);
 
 await app.listen(port);
-console.log(`Server is running on port ${port}.`);
+console.log(`Server is running on ports ${port}.`);
 
 await orm.connect();
 console.log(`Connected to database ${orm.config.get("dbName")}.`);

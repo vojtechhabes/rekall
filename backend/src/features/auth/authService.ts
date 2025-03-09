@@ -1,4 +1,7 @@
-import { AppInvalidCredentialsError } from "../../utils/errors.js";
+import {
+  AppInvalidCredentialsError,
+  AppUnauthorizedError,
+} from "../../utils/errors.js";
 import { wrap } from "@mikro-orm/core";
 import bcrypt from "bcrypt";
 import crypto from "crypto";
@@ -55,14 +58,14 @@ class AuthService extends BaseService {
       { populate: ["user"] }
     );
     if (!refreshToken) {
-      throw new AppInvalidCredentialsError();
+      throw new AppUnauthorizedError();
     }
 
     em.remove(refreshToken);
     await em.flush();
 
     if (refreshToken.expiresAt < new Date()) {
-      throw new AppInvalidCredentialsError();
+      throw new AppUnauthorizedError();
     }
 
     return refreshToken;
@@ -81,7 +84,7 @@ class AuthService extends BaseService {
         userId: string;
       };
     } catch (error) {
-      throw new AppInvalidCredentialsError();
+      throw new AppUnauthorizedError();
     }
     return payload.userId;
   }

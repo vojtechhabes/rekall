@@ -55,9 +55,6 @@ class UpdateFolderDto {
 
 class ResponseFolderDto extends BaseResponseDto {
   @IsString()
-  id!: string;
-
-  @IsString()
   name!: string;
 
   @IsOptional()
@@ -74,9 +71,6 @@ class ResponseFolderDto extends BaseResponseDto {
 }
 
 class ReducedFolderDto extends BaseResponseDto {
-  @IsString()
-  id!: string;
-
   @IsString()
   name!: string;
 

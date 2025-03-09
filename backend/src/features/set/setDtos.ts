@@ -42,9 +42,6 @@ class UpdateSetDto {
 
 class ResponseSetDto extends BaseResponseDto {
   @IsString()
-  id!: string;
-
-  @IsString()
   name!: string;
 
   @IsOptional()
@@ -57,9 +54,6 @@ class ResponseSetDto extends BaseResponseDto {
 }
 
 class ReducedSetDto extends BaseResponseDto {
-  @IsString()
-  id!: string;
-
   @IsString()
   name!: string;
 

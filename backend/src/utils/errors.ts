@@ -61,10 +61,21 @@ class AppInvalidCredentialsError extends AppError {
   }
 }
 
+class AppUnauthorizedError extends AppError {
+  constructor() {
+    super(
+      401,
+      "UNAUTHORIZED",
+      "You are not authorized to perform this action."
+    );
+  }
+}
+
 export {
   AppError,
   AppValidationError,
   AppOutOfRangeError,
   AppNotFoundError,
   AppInvalidCredentialsError,
+  AppUnauthorizedError,
 };
