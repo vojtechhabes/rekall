@@ -14,6 +14,7 @@ import {
 } from "../dtos/authDtos";
 import useDto from "../utils/useDto";
 import useAsync from "../utils/useAsyncHook";
+import ApiError from "../utils/apiError";
 
 interface AuthContextProps {
   user: ResponseUserDto | null;
@@ -42,32 +43,7 @@ interface AuthContextProps {
 
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
 
-class ApiError {
-  status: number;
-  code: string;
-  message: string;
-  details?: {
-    property: string;
-    constraints: { [type: string]: string } | undefined;
-  }[];
-
-  constructor(
-    status: number,
-    code: string,
-    message: string,
-    details?: {
-      property: string;
-      constraints: { [type: string]: string } | undefined;
-    }[]
-  ) {
-    this.status = status;
-    this.code = code;
-    this.message = message;
-    this.details = details;
-  }
-}
-
-export const AuthProvider = ({ children }: { children: ReactNode }) => {
+const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<ResponseUserDto | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
 
@@ -125,7 +101,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         "/auth/refresh",
         "POST",
         RefreshTokenDto,
-        { refreshToken: localStorage.getItem("refreshToken") },
+        { refreshToken: localStorage.getItem("refreshToken"), dsadsa: "dsad" },
         false
       );
 
@@ -145,48 +121,66 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     execute: loginExecute,
     loading: loginLoading,
     error: loginError,
-  } = useAsync(async (email: string, password: string) => {
-    const response = await apiRequest<ResponseAuthDto>(
-      "/auth/login",
-      "POST",
-      LoginDto,
-      { email, password }
-    );
+  } = useAsync(
+    async (email: string, password: string) => {
+      const response = await apiRequest<ResponseAuthDto>(
+        "/auth/login",
+        "POST",
+        LoginDto,
+        { email, password }
+      );
 
-    setAccessToken(response.accessToken);
-    localStorage.setItem("refreshToken", response.refreshToken);
-    setUser(response.user);
-  }, "Logged in successfully.");
+      setAccessToken(response.accessToken);
+      localStorage.setItem("refreshToken", response.refreshToken);
+      setUser(response.user);
+    },
+    {
+      loadingMessage: "Logging in...",
+      successMessage: "Logged in successfully.",
+    }
+  );
 
   const {
     execute: registerExecute,
     loading: registerLoading,
     error: registerError,
-  } = useAsync(async (email: string, password: string) => {
-    const response = await apiRequest<ResponseAuthDto>(
-      "/auth/register",
-      "POST",
-      RegisterDto,
-      { email, password }
-    );
+  } = useAsync(
+    async (email: string, password: string) => {
+      const response = await apiRequest<ResponseAuthDto>(
+        "/auth/register",
+        "POST",
+        RegisterDto,
+        { email, password }
+      );
 
-    setAccessToken(response.accessToken);
-    localStorage.setItem("refreshToken", response.refreshToken);
-    setUser(response.user);
-  }, "Registration was successful.");
+      setAccessToken(response.accessToken);
+      localStorage.setItem("refreshToken", response.refreshToken);
+      setUser(response.user);
+    },
+    {
+      loadingMessage: "Registering...",
+      successMessage: "Registered successfully.",
+    }
+  );
 
   const {
     execute: logoutExecute,
     loading: logoutLoading,
     error: logoutError,
-  } = useAsync(async () => {
-    await apiRequest("/auth/logout", "POST", RefreshTokenDto, {
-      refreshToken: localStorage.getItem("refreshToken"),
-    });
-    setAccessToken(null);
-    setUser(null);
-    localStorage.removeItem("refreshToken");
-  }, "Logged out successfully.");
+  } = useAsync(
+    async () => {
+      await apiRequest("/auth/logout", "POST", RefreshTokenDto, {
+        refreshToken: localStorage.getItem("refreshToken"),
+      });
+      setAccessToken(null);
+      setUser(null);
+      localStorage.removeItem("refreshToken");
+    },
+    {
+      loadingMessage: "Logging out...",
+      successMessage: "Logged out successfully.",
+    }
+  );
 
   useEffect(() => {
     if (localStorage.getItem("refreshToken")) {
@@ -221,10 +215,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   );
 };
 
-export const useAuth = (): AuthContextProps => {
+const useAuth = (): AuthContextProps => {
   const context = useContext(AuthContext);
   if (!context) {
     throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
 };
+
+export { AuthProvider, useAuth };

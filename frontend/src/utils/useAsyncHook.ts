@@ -1,26 +1,51 @@
 import { useState, useCallback } from "react";
 import ApiError from "./apiError";
+import toast from "react-hot-toast";
 
-function useAsync<T, A extends any[]>(
+const useAsync = <T, A extends any[]>(
   asyncFunction: (...args: A) => Promise<T>,
-  successMessage?: string
-) {
+  {
+    successMessage,
+    loadingMessage,
+  }: {
+    successMessage?: string;
+    loadingMessage?: string;
+  } = {}
+) => {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<ApiError | null>(null);
+  const [error, setError] = useState<any | null>(null);
 
   const execute = useCallback(
     async (...args: A): Promise<T | undefined> => {
+      let toastId: string | undefined;
+      if (loadingMessage) {
+        toastId = toast.loading(loadingMessage);
+      }
       setLoading(true);
       setError(null);
       try {
         const result = await asyncFunction(...args);
-        if (successMessage) {
-          alert(successMessage);
+        if (successMessage && toastId) {
+          toast.success(successMessage, { id: toastId });
+        } else if (successMessage) {
+          toast.success(successMessage);
         }
         return result;
       } catch (err) {
-        setError(err as ApiError);
-        alert((err as ApiError).message);
+        setError(err);
+        if (err instanceof ApiError) {
+          if (toastId) {
+            toast.error(err.message, { id: toastId });
+          } else {
+            toast.error(err.message);
+          }
+        } else {
+          if (toastId) {
+            toast.error("An unexpected error occurred", { id: toastId });
+          } else {
+            toast.error("An unexpected error occurred");
+          }
+        }
       } finally {
         setLoading(false);
       }
@@ -29,6 +54,6 @@ function useAsync<T, A extends any[]>(
   );
 
   return { execute, loading, error };
-}
+};
 
 export default useAsync;
