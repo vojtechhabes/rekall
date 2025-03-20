@@ -32,10 +32,10 @@ const EditSet = () => {
                   />
                 </section>
                 <section className="cards-edit-list__actions">
-                  <Button format="normal" color="background" icon="delete" />
+                  <Button format="normal" color="secondary" icon="delete" />
                   <Button
                     format="normal"
-                    color="background"
+                    color="secondary"
                     icon="drag_indicator"
                   />
                 </section>
@@ -63,10 +63,10 @@ const EditSet = () => {
                   />
                 </section>
                 <section className="cards-edit-list__actions">
-                  <Button format="normal" color="background" icon="delete" />
+                  <Button format="normal" color="secondary" icon="delete" />
                   <Button
                     format="normal"
-                    color="background"
+                    color="secondary"
                     icon="drag_indicator"
                   />
                 </section>
@@ -94,10 +94,10 @@ const EditSet = () => {
                   />
                 </section>
                 <section className="cards-edit-list__actions">
-                  <Button format="normal" color="background" icon="delete" />
+                  <Button format="normal" color="secondary" icon="delete" />
                   <Button
                     format="normal"
-                    color="background"
+                    color="secondary"
                     icon="drag_indicator"
                   />
                 </section>
@@ -125,10 +125,10 @@ const EditSet = () => {
                   />
                 </section>
                 <section className="cards-edit-list__actions">
-                  <Button format="normal" color="background" icon="delete" />
+                  <Button format="normal" color="secondary" icon="delete" />
                   <Button
                     format="normal"
-                    color="background"
+                    color="secondary"
                     icon="drag_indicator"
                   />
                 </section>
@@ -156,10 +156,10 @@ const EditSet = () => {
                   />
                 </section>
                 <section className="cards-edit-list__actions">
-                  <Button format="normal" color="background" icon="delete" />
+                  <Button format="normal" color="secondary" icon="delete" />
                   <Button
                     format="normal"
-                    color="background"
+                    color="secondary"
                     icon="drag_indicator"
                   />
                 </section>

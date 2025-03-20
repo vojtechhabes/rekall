@@ -26,7 +26,7 @@ $sp-500: 2.5rem;
 $br-small: 0.4rem;
 $br-normal: 0.7rem;
 $br-large: 1.1rem;
-$br-huge: 1.5rem;
+$br-huge: 1.4rem;
 $br-circle: 50%;
 
 $transition-duration: 0.2s;
@@ -39,11 +39,11 @@ $bp-normal: 660px;
 $color-background: #161616;
 $color-primary: #dbdbdb;
 $color-placeholder: #7b7b7b;
-$color-container: #2b2b2b;
-$color-normal-stroke: #393939;
+$color-container: #252525;
+$color-normal-stroke: #3a3a3a;
 $color-container-stroke: #4e4e4e;
-$color-success: #43814f;
-$color-danger: #904444;
+$color-success: #458953;
+$color-danger: #a74343;
 
 :root {
   --color-background: #{$color-background};

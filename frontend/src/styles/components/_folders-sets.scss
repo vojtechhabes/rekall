@@ -13,7 +13,7 @@
   --stroke-color: color-mix(
     in srgb,
     var(--color-normal-stroke) 100%,
-    var(--custom-color) 14%
+    var(--custom-color) 16%
   );
   background-color: var(--background-color);
   border: $stroke-width solid var(--stroke-color);
