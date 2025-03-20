@@ -8,7 +8,7 @@
 .input-container {
   @include flex-row-tiny;
   padding: 0 $sp-100;
-  border: $stroke-width solid var(--color-normal-stroke);
+  border: $stroke-width solid var(--color-container-stroke);
   border-radius: $br-normal;
   background-color: var(--color-container);
   transition: border-color $transition-duration;

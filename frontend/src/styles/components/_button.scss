@@ -65,7 +65,10 @@
   }
 
   &--normal:not(:has(&__text)) {
-    padding: $sp-100;
+    width: calc(#{$sp-200} * 2.5);
+    height: calc(#{$sp-200} * 2.5);
+    justify-content: center;
+    padding: 0;
     border-radius: $br-circle;
   }
 
@@ -76,7 +79,10 @@
   }
 
   &--small:not(:has(&__text)) {
-    padding: $sp-050;
+    width: calc(#{$sp-200} * 1.5);
+    height: calc(#{$sp-200} * 1.5);
+    justify-content: center;
+    padding: 0;
     border-radius: $br-circle;
   }
 
@@ -87,7 +93,10 @@
   }
 
   &--large:not(:has(&__text)) {
-    padding: $sp-200;
+    width: calc(#{$sp-200} * 3.5);
+    height: calc(#{$sp-200} * 3.5);
+    justify-content: center;
+    padding: 0;
     border-radius: $br-circle;
   }
 

@@ -10,7 +10,13 @@
     var(--color-container) 86%,
     var(--custom-color) 14%
   );
+  --stroke-color: color-mix(
+    in srgb,
+    var(--color-normal-stroke) 100%,
+    var(--custom-color) 14%
+  );
   background-color: var(--background-color);
+  border: $stroke-width solid var(--stroke-color);
   position: relative;
   padding: $sp-150;
   border-radius: $br-large;
@@ -49,7 +55,9 @@
     justify-content: center;
     background-color: var(--color-background);
     border-radius: $br-circle;
-    padding: $sp-100;
+    width: calc(#{$sp-200} * 2.5);
+    height: calc(#{$sp-200} * 2.5);
+    border: $stroke-width solid var(--stroke-color);
   }
 }
 
@@ -83,6 +91,7 @@
     right: $sp-050;
     bottom: $sp-050;
     background-color: var(--background-color);
+    border: $stroke-width solid var(--stroke-color);
     border-radius: $br-large;
     opacity: 0.6;
     transform: translateZ(-1px);
@@ -97,6 +106,7 @@
     right: $sp-100;
     bottom: $sp-100;
     background-color: var(--background-color);
+    border: $stroke-width solid var(--stroke-color);
     border-radius: $br-large;
     opacity: 0.4;
     transform: translateZ(-2px);

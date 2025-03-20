@@ -22,7 +22,7 @@ const Button = ({ label, icon, format, color, to, ...rest }: ButtonProps) => {
       {!to ? (
         <button
           {...rest}
-          className={`button button--primary button--${format} button--${color}`}
+          className={`button button--${format} button--${color}`}
         >
           {icon && (
             <i className="material-symbols-rounded button__icon">{icon}</i>

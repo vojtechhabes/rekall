@@ -23,8 +23,9 @@
   &__progress {
     flex: 1;
     height: $sp-100;
-    background-color: var(--color-normal-stroke);
+    background-color: var(--color-container);
     border-radius: $br-normal;
+    border: $stroke-width solid var(--color-normal-stroke);
   }
 
   &__progress-bar {

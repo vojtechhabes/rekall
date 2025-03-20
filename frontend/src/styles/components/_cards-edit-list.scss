@@ -20,12 +20,12 @@
   &__textarea-container {
     flex: 1;
     padding: $sp-200;
-    border-radius: $br-normal;
+    border-radius: $br-large;
     background-color: var(--color-background);
     display: flex;
     flex-direction: column;
     gap: $sp-050;
-    border: $stroke-width solid var(--color-background);
+    border: $stroke-width solid var(--color-normal-stroke);
     transition: border-color $transition-duration;
 
     &:focus-within {

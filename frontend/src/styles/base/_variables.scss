@@ -9,9 +9,9 @@ $fs-medium: 1.4rem;
 $fs-large: 1.8rem;
 
 $fw-light: 200;
-$fw-normal: 400;
-$fw-medium: 500;
-$fw-bold: 600;
+$fw-normal: 300;
+$fw-medium: 400;
+$fw-bold: 500;
 
 $sp-050: 0.25rem;
 $sp-100: 0.5rem;
@@ -25,22 +25,23 @@ $sp-500: 2.5rem;
 
 $br-small: 0.4rem;
 $br-normal: 0.7rem;
-$br-large: 1rem;
+$br-large: 1.1rem;
 $br-huge: 1.5rem;
 $br-circle: 50%;
 
 $transition-duration: 0.2s;
 $content-max-width: 62rem;
-$stroke-width: 0.12rem;
+$stroke-width: 0.06rem;
 $header-height: 3.5rem;
 
 $bp-normal: 660px;
 
-$color-background: #131313;
+$color-background: #161616;
 $color-primary: #dbdbdb;
 $color-placeholder: #7b7b7b;
-$color-container: #2e2e2e;
-$color-normal-stroke: #535353;
+$color-container: #2b2b2b;
+$color-normal-stroke: #393939;
+$color-container-stroke: #4e4e4e;
 $color-success: #43814f;
 $color-danger: #904444;
 
@@ -50,6 +51,7 @@ $color-danger: #904444;
   --color-placeholder: #{$color-placeholder};
   --color-container: #{$color-container};
   --color-normal-stroke: #{$color-normal-stroke};
+  --color-container-stroke: #{$color-container-stroke};
   --color-success: #{$color-success};
   --color-danger: #{$color-danger};
 }
