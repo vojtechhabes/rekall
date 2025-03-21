@@ -1,0 +1,22 @@
+@use "../base/variables" as *;
+@use "../mixins/flex-boxes" as *;
+
+.button-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: $sp-100;
+
+  &__item {
+    @include flex-column-tiny;
+    align-items: center;
+    background-color: var(--color-background);
+    border-radius: $br-normal;
+    padding: $sp-150;
+    width: 100%;
+    border: $stroke-width solid var(--color-normal-stroke);
+  }
+
+  &__icon {
+    font-size: $fs-large;
+  }
+}

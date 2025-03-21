@@ -2,14 +2,56 @@ import Button from "../components/design/Button";
 import Folder from "../components/design/Folder";
 import Header from "../components/design/Header";
 import Set from "../components/design/Set";
+import Modal, { ModalHandle } from "../components/design/Modal";
+import { useRef } from "react";
+import ButtonList from "../components/design/ButtonList";
 
 const Dashboard = () => {
+  const newContentModalRef = useRef<ModalHandle>(null);
+  const newFolderModalRef = useRef<ModalHandle>(null);
+  const newSetModalRef = useRef<ModalHandle>(null);
   return (
     <>
       <Header title="Home" />
       <main className="normal-layout">
         <section className="fab">
-          <Button icon="add" format="large" color="primary" />
+          <Modal
+            activator={<Button icon="add" format="large" color="primary" />}
+            ref={newContentModalRef}
+          >
+            <h2 className="heading heading--large">Create new</h2>
+            <p className="note">
+              Choose which type of content you want to create.
+            </p>
+            <ButtonList
+              items={[
+                {
+                  label: "Folder",
+                  icon: "folder",
+                  onClick: () => {
+                    newContentModalRef.current?.close();
+                    newFolderModalRef.current?.open();
+                  },
+                },
+                {
+                  label: "Set",
+                  icon: "school",
+                  onClick: () => {
+                    newContentModalRef.current?.close();
+                    newSetModalRef.current?.open();
+                  },
+                },
+              ]}
+            />
+          </Modal>
+          <Modal ref={newFolderModalRef}>
+            <h2 className="heading heading--large">Create new folder</h2>
+            <p className="note">Folders are used to organize your sets.</p>
+          </Modal>
+          <Modal ref={newSetModalRef}>
+            <h2 className="heading heading--large">Create new set</h2>
+            <p className="note">Sets are used to organize your cards.</p>
+          </Modal>
         </section>
 
         <section className="normal-layout__group">
