@@ -3,15 +3,22 @@ import Header from "../components/design/Header";
 import Input from "../components/design/Input";
 import { useAuth } from "../contexts/AuthContext";
 import { useNavigate } from "react-router";
+import useAsync from "../utils/useAsyncHook";
 
 const MyAccount = () => {
   const navigate = useNavigate();
-  const { logoutExecute, logoutLoading } = useAuth();
+  const { logout } = useAuth();
 
-  const handleLogout = async () => {
-    await logoutExecute();
-    navigate("/");
-  };
+  const handleLogout = useAsync(
+    async () => {
+      await logout();
+      navigate("/");
+    },
+    {
+      successMessage: "Successfully logged out",
+      loadingMessage: "Logging out...",
+    }
+  );
   return (
     <>
       <Header title="My account" backLink="/" />
@@ -76,8 +83,8 @@ const MyAccount = () => {
                   format="normal"
                   color="primary"
                   icon="logout"
-                  onClick={handleLogout}
-                  disabled={logoutLoading}
+                  onClick={handleLogout.execute}
+                  disabled={handleLogout.loading}
                 />
               </section>
             </article>

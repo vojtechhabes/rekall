@@ -13,8 +13,7 @@ import {
   RegisterDto,
 } from "../dtos/authDtos";
 import useDto from "../utils/useDto";
-import useAsync from "../utils/useAsyncHook";
-import ApiError from "../utils/apiError";
+import { ApiError } from "../utils/types";
 
 interface AuthContextProps {
   user: ResponseUserDto | null;
@@ -28,17 +27,9 @@ interface AuthContextProps {
   setUser: (user: ResponseUserDto | null) => void;
   setAccessToken: (token: string | null) => void;
 
-  loginExecute: (email: string, password: string) => Promise<void>;
-  loginLoading: boolean;
-  loginError: ApiError | null;
-
-  registerExecute: (email: string, password: string) => Promise<void>;
-  registerLoading: boolean;
-  registerError: ApiError | null;
-
-  logoutExecute: () => Promise<void>;
-  logoutLoading: boolean;
-  logoutError: ApiError | null;
+  login: (email: string, password: string) => Promise<void>;
+  register: (email: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
@@ -117,70 +108,39 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const {
-    execute: loginExecute,
-    loading: loginLoading,
-    error: loginError,
-  } = useAsync(
-    async (email: string, password: string) => {
-      const response = await apiRequest<ResponseAuthDto>(
-        "/auth/login",
-        "POST",
-        LoginDto,
-        { email, password }
-      );
+  const login = async (email: string, password: string) => {
+    const response = await apiRequest<ResponseAuthDto>(
+      "/auth/login",
+      "POST",
+      LoginDto,
+      { email, password }
+    );
 
-      setAccessToken(response.accessToken);
-      localStorage.setItem("refreshToken", response.refreshToken);
-      setUser(response.user);
-    },
-    {
-      loadingMessage: "Logging in...",
-      successMessage: "Logged in successfully.",
-    }
-  );
+    setAccessToken(response.accessToken);
+    localStorage.setItem("refreshToken", response.refreshToken);
+    setUser(response.user);
+  };
+  const register = async (email: string, password: string) => {
+    const response = await apiRequest<ResponseAuthDto>(
+      "/auth/register",
+      "POST",
+      RegisterDto,
+      { email, password }
+    );
 
-  const {
-    execute: registerExecute,
-    loading: registerLoading,
-    error: registerError,
-  } = useAsync(
-    async (email: string, password: string) => {
-      const response = await apiRequest<ResponseAuthDto>(
-        "/auth/register",
-        "POST",
-        RegisterDto,
-        { email, password }
-      );
+    setAccessToken(response.accessToken);
+    localStorage.setItem("refreshToken", response.refreshToken);
+    setUser(response.user);
+  };
 
-      setAccessToken(response.accessToken);
-      localStorage.setItem("refreshToken", response.refreshToken);
-      setUser(response.user);
-    },
-    {
-      loadingMessage: "Registering...",
-      successMessage: "Registered successfully.",
-    }
-  );
-
-  const {
-    execute: logoutExecute,
-    loading: logoutLoading,
-    error: logoutError,
-  } = useAsync(
-    async () => {
-      await apiRequest("/auth/logout", "POST", RefreshTokenDto, {
-        refreshToken: localStorage.getItem("refreshToken"),
-      });
-      setAccessToken(null);
-      setUser(null);
-      localStorage.removeItem("refreshToken");
-    },
-    {
-      loadingMessage: "Logging out...",
-      successMessage: "Logged out successfully.",
-    }
-  );
+  const logout = async () => {
+    await apiRequest("/auth/logout", "POST", RefreshTokenDto, {
+      refreshToken: localStorage.getItem("refreshToken"),
+    });
+    setAccessToken(null);
+    setUser(null);
+    localStorage.removeItem("refreshToken");
+  };
 
   useEffect(() => {
     if (localStorage.getItem("refreshToken")) {
@@ -196,18 +156,9 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
         apiRequest,
         setUser,
         setAccessToken,
-
-        loginExecute,
-        loginLoading,
-        loginError,
-
-        registerExecute,
-        registerLoading,
-        registerError,
-
-        logoutExecute,
-        logoutLoading,
-        logoutError,
+        login,
+        register,
+        logout,
       }}
     >
       {children}

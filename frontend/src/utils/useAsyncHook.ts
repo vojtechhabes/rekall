@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import ApiError from "./apiError";
+import { ApiError } from "./types";
 import toast from "react-hot-toast";
 
 const useAsync = <T, A extends any[]>(
@@ -46,6 +46,7 @@ const useAsync = <T, A extends any[]>(
             toast.error("An unexpected error occurred");
           }
         }
+        return undefined;
       } finally {
         setLoading(false);
       }

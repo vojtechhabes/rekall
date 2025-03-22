@@ -1,19 +1,5 @@
 import { validate, ValidationError } from "class-validator";
-import ApiError from "./apiError";
-
-interface ValidatorOptions {
-  skipMissingProperties?: boolean;
-  whitelist?: boolean;
-  forbidNonWhitelisted?: boolean;
-  groups?: string[];
-  dismissDefaultMessages?: boolean;
-  validationError?: {
-    target?: boolean;
-    value?: boolean;
-  };
-  forbidUnknownValues?: boolean;
-  stopAtFirstError?: boolean;
-}
+import { ApiError, ValidatorOptions } from "./types";
 
 const validatorOptions: ValidatorOptions = {
   whitelist: true,

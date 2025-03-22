@@ -2,6 +2,7 @@ import { useState } from "react";
 import Input from "../components/design/Input";
 import Button from "../components/design/Button";
 import { useAuth } from "../contexts/AuthContext";
+import useAsync from "../utils/useAsyncHook";
 
 enum AuthMode {
   Login = "login",
@@ -9,27 +10,38 @@ enum AuthMode {
 }
 
 const Auth = () => {
-  const { loginExecute, loginLoading, registerExecute, registerLoading } =
-    useAuth();
+  const { login, register } = useAuth();
   const [mode, setMode] = useState<AuthMode>(AuthMode.Login);
 
-  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget as HTMLFormElement;
-    const formData = new FormData(form);
-    const email = formData.get("email") as string;
-    const password = formData.get("password") as string;
-    await loginExecute(email, password);
-  };
+  const handleLogin = useAsync(
+    async (e: React.FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
+      const form = e.currentTarget as HTMLFormElement;
+      const formData = new FormData(form);
+      const email = formData.get("email") as string;
+      const password = formData.get("password") as string;
+      await login(email, password);
+    },
+    {
+      successMessage: "Successfully logged in",
+      loadingMessage: "Logging in...",
+    }
+  );
 
-  const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget as HTMLFormElement;
-    const formData = new FormData(form);
-    const email = formData.get("email") as string;
-    const password = formData.get("password") as string;
-    await registerExecute(email, password);
-  };
+  const handleRegister = useAsync(
+    async (e: React.FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
+      const form = e.currentTarget as HTMLFormElement;
+      const formData = new FormData(form);
+      const email = formData.get("email") as string;
+      const password = formData.get("password") as string;
+      await register(email, password);
+    },
+    {
+      successMessage: "Successfully registered",
+      loadingMessage: "Registering...",
+    }
+  );
 
   return (
     <main className="box-layout">
@@ -74,7 +86,7 @@ const Auth = () => {
         </section>
 
         {mode === "login" && (
-          <form className="form" onSubmit={handleLogin}>
+          <form className="form" onSubmit={handleLogin.execute}>
             <Input type="text" label="Email" icon="email" name="email" />
             <Input
               type="password"
@@ -90,14 +102,14 @@ const Auth = () => {
                 color="primary"
                 icon="arrow_forward"
                 type="submit"
-                disabled={loginLoading}
+                disabled={handleLogin.loading}
               />
             </section>
           </form>
         )}
 
         {mode === "register" && (
-          <form className="form" onSubmit={handleRegister}>
+          <form className="form" onSubmit={handleRegister.execute}>
             <Input type="text" label="Email" icon="email" name="email" />
             <Input
               type="password"
@@ -119,7 +131,7 @@ const Auth = () => {
                 color="primary"
                 icon="arrow_forward"
                 type="submit"
-                disabled={registerLoading}
+                disabled={handleRegister.loading}
               />
             </section>
           </form>

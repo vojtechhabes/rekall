@@ -3,16 +3,35 @@ import Folder from "../components/design/Folder";
 import Header from "../components/design/Header";
 import Set from "../components/design/Set";
 import Modal, { ModalHandle } from "../components/design/Modal";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import ButtonList from "../components/design/ButtonList";
+import { FolderContentDto } from "../dtos/folderDtos";
+import { useFolder } from "../contexts/FolderContext";
+import useAsync from "../utils/useAsyncHook";
 
 const Dashboard = () => {
+  const { fetchFolderContent } = useFolder();
+
   const newContentModalRef = useRef<ModalHandle>(null);
   const newFolderModalRef = useRef<ModalHandle>(null);
   const newSetModalRef = useRef<ModalHandle>(null);
+
+  const [folderContent, setFolderContent] = useState<FolderContentDto | null>(
+    null
+  );
+
+  const handleFetchFolderContent = useAsync(async () => {
+    const folderContent = await fetchFolderContent("root");
+    setFolderContent(folderContent);
+  });
+
+  useEffect(() => {
+    handleFetchFolderContent.execute();
+  }, []);
+
   return (
     <>
-      <Header title="Home" />
+      <Header title="My library" />
       <main className="normal-layout">
         <section className="fab">
           <Modal
@@ -54,117 +73,58 @@ const Dashboard = () => {
           </Modal>
         </section>
 
-        <section className="normal-layout__group">
-          <h2 className="heading heading--large">Recent sets</h2>
+        {handleFetchFolderContent.loading && (
+          <article className="normal-layout__group">
+            <p className="note">Loading...</p>
+          </article>
+        )}
+        {handleFetchFolderContent.error && (
+          <article className="normal-layout__box">
+            <h2 className="heading heading--medium">Something went wrong</h2>
+            <p className="note">{handleFetchFolderContent.error.message}</p>
+          </article>
+        )}
+        {folderContent && (
+          <section className="normal-layout__group">
+            <h2 className="heading heading--medium">Folders</h2>
 
-          <ul className="library-content-list">
-            <li>
-              <Set
-                name="Set 1"
-                description="In Folder 1"
-                actionButtonIcon="school"
-                actionButtonLink="/set/learn"
-                link="/set"
-              />
-            </li>
-            <li>
-              <Set
-                name="Set 2"
-                description="In Folder 1"
-                actionButtonIcon="school"
-                actionButtonLink="/set/learn"
-                link="/set"
-              />
-            </li>
-            <li>
-              <Set
-                name="Set 3"
-                description="In Folder 1"
-                actionButtonIcon="school"
-                actionButtonLink="/set/learn"
-                link="/set"
-              />
-            </li>
-          </ul>
-        </section>
+            {folderContent.folders.length === 0 ? (
+              <p className="note">No folders found.</p>
+            ) : (
+              <ul className="library-content-list">
+                {folderContent.folders.map((folder) => (
+                  <li key={folder.id}>
+                    <Folder
+                      name={folder.name}
+                      link="/folder"
+                      customColor={folder.color ? folder.color : undefined}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
 
-        <section className="normal-layout__group">
-          <h2 className="heading heading--large">My library</h2>
+            <h2 className="heading heading--medium">Sets</h2>
 
-          <h3 className="heading heading--medium">Folders</h3>
-
-          <ul className="library-content-list">
-            <li>
-              <Folder name="Folder 1" link="/folder" customColor="red" />
-            </li>
-            <li>
-              <Folder name="Folder 2" link="/folder" customColor="orange" />
-            </li>
-            <li>
-              <Folder name="Folder 3" link="/folder" customColor="yellow" />
-            </li>
-            <li>
-              <Folder name="Folder 4" link="/folder" customColor="green" />
-            </li>
-            <li>
-              <Folder name="Folder 5" link="/folder" />
-            </li>
-          </ul>
-
-          <h3 className="heading heading--medium">Sets</h3>
-
-          <ul className="library-content-list">
-            <li>
-              <Set
-                name="Set 1"
-                description="10 cards"
-                actionButtonIcon="school"
-                actionButtonLink="/set/learn"
-                link="/set"
-                customColor="aqua"
-              />
-            </li>
-            <li>
-              <Set
-                name="Set 2"
-                description="10 cards"
-                actionButtonIcon="school"
-                actionButtonLink="/set/learn"
-                link="/set"
-                customColor="dodgerblue"
-              />
-            </li>
-            <li>
-              <Set
-                name="Set 3"
-                description="10 cards"
-                actionButtonIcon="school"
-                actionButtonLink="/set/learn"
-                link="/set"
-                customColor="purple"
-              />
-            </li>
-            <li>
-              <Set
-                name="Set 4"
-                description="10 cards"
-                actionButtonIcon="school"
-                actionButtonLink="/set/learn"
-                link="/set"
-                customColor="deeppink"
-              />
-            </li>
-            <li>
-              <Set
-                name="Set 5"
-                description="10 cards"
-                actionButtonIcon="school"
-                actionButtonLink="/set/learn"
-                link="/set"
-              />
-            </li>
-          </ul>
-        </section>
+            {folderContent.sets.length === 0 ? (
+              <p className="note">No sets found.</p>
+            ) : (
+              <ul className="library-content-list">
+                {folderContent.sets.map((set) => (
+                  <li key={set.id}>
+                    <Set
+                      name={set.name}
+                      actionButtonIcon="school"
+                      actionButtonLink="/set/learn"
+                      link="/set"
+                      customColor={set.color ? set.color : undefined}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
       </main>
     </>
   );
