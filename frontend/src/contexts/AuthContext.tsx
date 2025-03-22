@@ -43,13 +43,17 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
     method: "GET" | "POST" | "PUT" | "DELETE",
     dtoClass?: new () => B,
     body?: B,
-    retry = true
+    retry = true,
+    accessTokenOverride?: string
   ): Promise<T> => {
     const url = `${import.meta.env.VITE_API_URL}${path}`;
 
-    const headers: HeadersInit = {
+    let headers: HeadersInit = {
       "Content-Type": "application/json",
       ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+      ...(accessTokenOverride
+        ? { Authorization: `Bearer ${accessTokenOverride}` }
+        : {}),
     };
 
     const validatedBody =
@@ -67,8 +71,15 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
       const data = await response.json();
 
       if (data.code === "UNAUTHORIZED" && retry) {
-        await refreshTokenPair();
-        return apiRequest(path, method, dtoClass, body, false);
+        const newSession = await refreshTokenPair();
+        return apiRequest(
+          path,
+          method,
+          dtoClass,
+          body,
+          false,
+          newSession.accessToken
+        );
       }
 
       throw new ApiError(
@@ -92,19 +103,22 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
         "/auth/refresh",
         "POST",
         RefreshTokenDto,
-        { refreshToken: localStorage.getItem("refreshToken"), dsadsa: "dsad" },
+        { refreshToken: localStorage.getItem("refreshToken") },
         false
       );
 
       setAccessToken(response.accessToken);
       localStorage.setItem("refreshToken", response.refreshToken);
       setUser(response.user);
+
+      return response;
     } catch (error) {
       if (error instanceof ApiError && error.code === "UNAUTHORIZED") {
         setAccessToken(null);
         setUser(null);
         localStorage.removeItem("refreshToken");
       }
+      throw error;
     }
   };
 

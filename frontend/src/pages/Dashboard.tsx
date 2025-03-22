@@ -16,13 +16,12 @@ const Dashboard = () => {
   const newFolderModalRef = useRef<ModalHandle>(null);
   const newSetModalRef = useRef<ModalHandle>(null);
 
-  const [folderContent, setFolderContent] = useState<FolderContentDto | null>(
-    null
-  );
+  const [currentFolderContent, setCurrentFolderContent] =
+    useState<FolderContentDto | null>(null);
 
   const handleFetchFolderContent = useAsync(async () => {
-    const folderContent = await fetchFolderContent("root");
-    setFolderContent(folderContent);
+    const content = await fetchFolderContent("root");
+    setCurrentFolderContent(content);
   });
 
   useEffect(() => {
@@ -78,26 +77,29 @@ const Dashboard = () => {
             <p className="note">Loading...</p>
           </article>
         )}
+
         {handleFetchFolderContent.error && (
           <article className="normal-layout__box">
             <h2 className="heading heading--medium">Something went wrong</h2>
             <p className="note">{handleFetchFolderContent.error.message}</p>
           </article>
         )}
-        {folderContent && (
+
+        {currentFolderContent && (
           <section className="normal-layout__group">
             <h2 className="heading heading--medium">Folders</h2>
 
-            {folderContent.folders.length === 0 ? (
+            {currentFolderContent.folders.length === 0 ? (
               <p className="note">No folders found.</p>
             ) : (
               <ul className="library-content-list">
-                {folderContent.folders.map((folder) => (
+                {currentFolderContent.folders.map((folder) => (
                   <li key={folder.id}>
                     <Folder
                       name={folder.name}
-                      link="/folder"
+                      link={"/folder/" + folder.id}
                       customColor={folder.color ? folder.color : undefined}
+                      emoji={folder?.emoji ? folder.emoji : undefined}
                     />
                   </li>
                 ))}
@@ -106,17 +108,17 @@ const Dashboard = () => {
 
             <h2 className="heading heading--medium">Sets</h2>
 
-            {folderContent.sets.length === 0 ? (
+            {currentFolderContent.sets.length === 0 ? (
               <p className="note">No sets found.</p>
             ) : (
               <ul className="library-content-list">
-                {folderContent.sets.map((set) => (
+                {currentFolderContent.sets.map((set) => (
                   <li key={set.id}>
                     <Set
                       name={set.name}
                       actionButtonIcon="school"
                       actionButtonLink="/set/learn"
-                      link="/set"
+                      link={"/set/" + set.id}
                       customColor={set.color ? set.color : undefined}
                     />
                   </li>

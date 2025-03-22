@@ -26,7 +26,7 @@ const Router = () => {
         <Routes>
           <Route index element={<Dashboard />} />
           <Route path="search" element={<Search />} />
-          <Route path="folder" element={<FolderPage />} />
+          <Route path="folder/:folderId" element={<FolderPage />} />
           <Route path="set" element={<SetPage />} />
           <Route path="account" element={<MyAccount />} />
           <Route path="set/edit" element={<EditSet />} />
