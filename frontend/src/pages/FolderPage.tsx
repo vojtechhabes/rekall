@@ -6,94 +6,58 @@ import Set from "../components/design/Set";
 import Button from "../components/design/Button";
 import { useFolder } from "../contexts/FolderContext";
 import useAsync from "../utils/useAsyncHook";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { FolderContentDto, ResponseFolderDto } from "../dtos/folderDtos";
-import ButtonList from "../components/design/ButtonList";
-import Modal, { ModalHandle } from "../components/design/Modal";
+import CreateContent from "../components/CreateContent";
 
 const FolderPage = () => {
   const { folderId } = useParams();
-  const { fetchFolder, fetchFolderContent } = useFolder();
-
-  const newContentModalRef = useRef<ModalHandle>(null);
-  const newFolderModalRef = useRef<ModalHandle>(null);
-  const newSetModalRef = useRef<ModalHandle>(null);
+  const { folders, folderContents, fetchFolder, fetchFolderContent } =
+    useFolder();
 
   const [currentFolder, setCurrentFolder] = useState<ResponseFolderDto | null>(
-    null
+    folders.get(folderId!) || null
   );
   const [currentFolderContent, setCurrentFolderContent] =
-    useState<FolderContentDto | null>(null);
+    useState<FolderContentDto | null>(folderContents.get(folderId!) || null);
 
   const handleFetchFolder = useAsync(async () => {
-    if (folderId) {
-      const folder = await fetchFolder(folderId);
-      setCurrentFolder(folder);
-    }
+    const folder = await fetchFolder(folderId!);
+    setCurrentFolder(folder);
   });
-
   const handleFetchFolderContent = useAsync(async () => {
-    if (folderId) {
-      const content = await fetchFolderContent(folderId);
-      setCurrentFolderContent(content);
-    }
+    const content = await fetchFolderContent(folderId!);
+    setCurrentFolderContent(content);
   });
 
   useEffect(() => {
-    handleFetchFolder.execute();
-    handleFetchFolderContent.execute();
-  }, []);
+    setCurrentFolder(folders.get(folderId!) || null);
+  }, [folderId, folders]);
+  useEffect(() => {
+    setCurrentFolderContent(folderContents.get(folderId!) || null);
+  }, [folderId, folderContents]);
+  useEffect(() => {
+    if (!currentFolder) {
+      handleFetchFolder.execute();
+    }
+  }, [currentFolder]);
+  useEffect(() => {
+    if (!currentFolderContent) {
+      handleFetchFolderContent.execute();
+    }
+  }, [currentFolderContent]);
 
   return (
     <>
       <Header title="My library" />
       <main className="normal-layout">
-        <section className="fab">
-          <Modal
-            activator={<Button icon="add" format="large" color="primary" />}
-            ref={newContentModalRef}
-          >
-            <h2 className="heading heading--large">Create new</h2>
-            <p className="note">
-              Choose which type of content you want to create.
-            </p>
-            <ButtonList
-              items={[
-                {
-                  label: "Folder",
-                  icon: "folder",
-                  onClick: () => {
-                    newContentModalRef.current?.close();
-                    newFolderModalRef.current?.open();
-                  },
-                },
-                {
-                  label: "Set",
-                  icon: "school",
-                  onClick: () => {
-                    newContentModalRef.current?.close();
-                    newSetModalRef.current?.open();
-                  },
-                },
-              ]}
-            />
-          </Modal>
-          <Modal ref={newFolderModalRef}>
-            <h2 className="heading heading--large">Create new folder</h2>
-            <p className="note">Folders are used to organize your sets.</p>
-          </Modal>
-          <Modal ref={newSetModalRef}>
-            <h2 className="heading heading--large">Create new set</h2>
-            <p className="note">Sets are used to organize your cards.</p>
-          </Modal>
-        </section>
+        <CreateContent folderId={folderId} />
 
-        {handleFetchFolder.loading ||
-          (handleFetchFolderContent.loading && (
-            <article className="normal-layout__group">
-              <p className="note">Loading...</p>
-            </article>
-          ))}
+        {(handleFetchFolder.loading || handleFetchFolderContent.loading) && (
+          <article className="normal-layout__group">
+            <p className="note">Loading...</p>
+          </article>
+        )}
 
         {handleFetchFolder.error && (
           <article className="normal-layout__group">
@@ -146,7 +110,7 @@ const FolderPage = () => {
                       name={folder.name}
                       link={"/folder/" + folder.id}
                       customColor={folder.color ? folder.color : undefined}
-                      emoji={folder?.emoji ? folder.emoji : undefined}
+                      emoji={folder.emoji ? folder.emoji : undefined}
                     />
                   </li>
                 ))}

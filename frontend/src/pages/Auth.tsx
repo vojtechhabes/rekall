@@ -14,7 +14,7 @@ const Auth = () => {
   const [mode, setMode] = useState<AuthMode>(AuthMode.Login);
 
   const handleLogin = useAsync(
-    async (e: React.FormEvent<HTMLFormElement>) => {
+    async (e: React.FormEvent) => {
       e.preventDefault();
       const form = e.currentTarget as HTMLFormElement;
       const formData = new FormData(form);
@@ -29,7 +29,7 @@ const Auth = () => {
   );
 
   const handleRegister = useAsync(
-    async (e: React.FormEvent<HTMLFormElement>) => {
+    async (e: React.FormEvent) => {
       e.preventDefault();
       const form = e.currentTarget as HTMLFormElement;
       const formData = new FormData(form);

@@ -1,23 +1,17 @@
-import Button from "../components/design/Button";
 import Folder from "../components/design/Folder";
 import Header from "../components/design/Header";
 import Set from "../components/design/Set";
-import Modal, { ModalHandle } from "../components/design/Modal";
-import { useEffect, useRef, useState } from "react";
-import ButtonList from "../components/design/ButtonList";
+import { useEffect, useState } from "react";
 import { FolderContentDto } from "../dtos/folderDtos";
 import { useFolder } from "../contexts/FolderContext";
 import useAsync from "../utils/useAsyncHook";
+import CreateContent from "../components/CreateContent";
 
 const Dashboard = () => {
-  const { fetchFolderContent } = useFolder();
-
-  const newContentModalRef = useRef<ModalHandle>(null);
-  const newFolderModalRef = useRef<ModalHandle>(null);
-  const newSetModalRef = useRef<ModalHandle>(null);
+  const { folderContents, fetchFolderContent } = useFolder();
 
   const [currentFolderContent, setCurrentFolderContent] =
-    useState<FolderContentDto | null>(null);
+    useState<FolderContentDto | null>(folderContents.get("root") || null);
 
   const handleFetchFolderContent = useAsync(async () => {
     const content = await fetchFolderContent("root");
@@ -25,52 +19,19 @@ const Dashboard = () => {
   });
 
   useEffect(() => {
-    handleFetchFolderContent.execute();
+    setCurrentFolderContent(folderContents.get("root") || null);
+  }, [folderContents]);
+  useEffect(() => {
+    if (!currentFolderContent) {
+      handleFetchFolderContent.execute();
+    }
   }, []);
 
   return (
     <>
       <Header title="My library" />
       <main className="normal-layout">
-        <section className="fab">
-          <Modal
-            activator={<Button icon="add" format="large" color="primary" />}
-            ref={newContentModalRef}
-          >
-            <h2 className="heading heading--large">Create new</h2>
-            <p className="note">
-              Choose which type of content you want to create.
-            </p>
-            <ButtonList
-              items={[
-                {
-                  label: "Folder",
-                  icon: "folder",
-                  onClick: () => {
-                    newContentModalRef.current?.close();
-                    newFolderModalRef.current?.open();
-                  },
-                },
-                {
-                  label: "Set",
-                  icon: "school",
-                  onClick: () => {
-                    newContentModalRef.current?.close();
-                    newSetModalRef.current?.open();
-                  },
-                },
-              ]}
-            />
-          </Modal>
-          <Modal ref={newFolderModalRef}>
-            <h2 className="heading heading--large">Create new folder</h2>
-            <p className="note">Folders are used to organize your sets.</p>
-          </Modal>
-          <Modal ref={newSetModalRef}>
-            <h2 className="heading heading--large">Create new set</h2>
-            <p className="note">Sets are used to organize your cards.</p>
-          </Modal>
-        </section>
+        <CreateContent />
 
         {handleFetchFolderContent.loading && (
           <article className="normal-layout__group">
@@ -99,7 +60,7 @@ const Dashboard = () => {
                       name={folder.name}
                       link={"/folder/" + folder.id}
                       customColor={folder.color ? folder.color : undefined}
-                      emoji={folder?.emoji ? folder.emoji : undefined}
+                      emoji={folder.emoji ? folder.emoji : undefined}
                     />
                   </li>
                 ))}
