@@ -13,6 +13,9 @@ interface FolderContextProps {
   fetchFolder: (folderId: string) => Promise<ResponseFolderDto>;
   fetchFolderContent: (folderId: string) => Promise<FolderContentDto>;
   createFolder: (data: CreateFolderDto) => Promise<ResponseFolderDto>;
+  fetchFolderPath: (
+    folder: ResponseFolderDto | null
+  ) => Promise<ResponseFolderDto[] | undefined>;
 }
 
 const FolderContext = createContext<FolderContextProps | null>(null);
@@ -28,10 +31,6 @@ const FolderProvider = ({ children }: { children: ReactNode }) => {
   >(new Map());
 
   const fetchFolder = async (folderId: string): Promise<ResponseFolderDto> => {
-    if (folders.has(folderId)) {
-      return folders.get(folderId)!;
-    }
-
     const folder = await apiRequest<ResponseFolderDto>(
       `/folder/${folderId}`,
       "GET"
@@ -43,16 +42,30 @@ const FolderProvider = ({ children }: { children: ReactNode }) => {
   const fetchFolderContent = async (
     folderId: string
   ): Promise<FolderContentDto> => {
-    if (folderContents.has(folderId)) {
-      return folderContents.get(folderId)!;
-    }
-
     const folderContent = await apiRequest<FolderContentDto>(
       `/folder/${folderId}/content`,
       "GET"
     );
     setFolderContents((prev) => new Map(prev).set(folderId, folderContent));
     return folderContent;
+  };
+
+  const fetchFolderPath = async (folder: ResponseFolderDto | null) => {
+    if (!folder) return;
+
+    const path: ResponseFolderDto[] = [];
+    let current = folder;
+
+    while (current.parentFolderId) {
+      const parent =
+        folders.get(current.parentFolderId) ||
+        (await fetchFolder(current.parentFolderId));
+      if (!parent) break;
+      path.unshift(parent);
+      current = parent;
+    }
+
+    return path;
   };
 
   const createFolder = async (
@@ -87,6 +100,7 @@ const FolderProvider = ({ children }: { children: ReactNode }) => {
         fetchFolder,
         fetchFolderContent,
         createFolder,
+        fetchFolderPath,
       }}
     >
       {children}

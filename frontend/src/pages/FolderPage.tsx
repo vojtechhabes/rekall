@@ -12,14 +12,22 @@ import CreateContent from "../components/CreateContent";
 
 const FolderPage = () => {
   const { folderId } = useParams();
-  const { folders, folderContents, fetchFolder, fetchFolderContent } =
-    useFolder();
+  const {
+    folders,
+    folderContents,
+    fetchFolder,
+    fetchFolderContent,
+    fetchFolderPath,
+  } = useFolder();
 
   const [currentFolder, setCurrentFolder] = useState<ResponseFolderDto | null>(
     folders.get(folderId!) || null
   );
   const [currentFolderContent, setCurrentFolderContent] =
     useState<FolderContentDto | null>(folderContents.get(folderId!) || null);
+  const [currentFolderPath, setCurrentFolderPath] = useState<
+    ResponseFolderDto[] | null
+  >(null);
 
   const handleFetchFolder = useAsync(async () => {
     const folder = await fetchFolder(folderId!);
@@ -28,6 +36,10 @@ const FolderPage = () => {
   const handleFetchFolderContent = useAsync(async () => {
     const content = await fetchFolderContent(folderId!);
     setCurrentFolderContent(content);
+  });
+  const handleFetchFolderPath = useAsync(async (folder: ResponseFolderDto) => {
+    const path = await fetchFolderPath(folder);
+    setCurrentFolderPath(path || null);
   });
 
   useEffect(() => {
@@ -46,6 +58,11 @@ const FolderPage = () => {
       handleFetchFolderContent.execute();
     }
   }, [currentFolderContent]);
+  useEffect(() => {
+    if (currentFolder) {
+      handleFetchFolderPath.execute(currentFolder);
+    }
+  }, [currentFolder]);
 
   return (
     <>
@@ -53,28 +70,40 @@ const FolderPage = () => {
       <main className="normal-layout">
         <CreateContent folderId={folderId} />
 
-        {(handleFetchFolder.loading || handleFetchFolderContent.loading) && (
+        {(handleFetchFolder.loading ||
+          handleFetchFolderContent.loading ||
+          handleFetchFolderPath.loading) && (
           <article className="normal-layout__group">
             <p className="note">Loading...</p>
           </article>
         )}
 
         {handleFetchFolder.error && (
-          <article className="normal-layout__group">
-            <p className="note">Error: {handleFetchFolder.error}</p>
+          <article className="normal-layout__box">
+            <h2 className="heading heading--medium">Something went wrong</h2>
+            <p className="note">{handleFetchFolder.error.message}</p>
           </article>
         )}
 
-        {currentFolder && (
+        {handleFetchFolderPath.error && (
+          <article className="normal-layout__box">
+            <h2 className="heading heading--medium">Something went wrong</h2>
+            <p className="note">{handleFetchFolderPath.error.message}</p>
+          </article>
+        )}
+
+        {currentFolder && currentFolderPath && (
           <section className="folder-navigation">
             <nav>
               <ul className="folder-navigation__path-list">
                 <li className="folder-navigation__path-item">
                   <Link to="/">Home</Link>
                 </li>
-                <li className="folder-navigation__path-item">
-                  <Link to="/folder">Another folder</Link>
-                </li>
+                {currentFolderPath.map((folder) => (
+                  <li key={folder.id} className="folder-navigation__path-item">
+                    <Link to={`/folder/${folder.id}`}>{folder.name}</Link>
+                  </li>
+                ))}
               </ul>
             </nav>
             <div className="folder-navigation__title-container">
@@ -91,8 +120,9 @@ const FolderPage = () => {
         )}
 
         {handleFetchFolderContent.error && (
-          <article className="normal-layout__group">
-            <p className="note">Error: {handleFetchFolderContent.error}</p>
+          <article className="normal-layout__box">
+            <h2 className="heading heading--medium">Something went wrong</h2>
+            <p className="note">{handleFetchFolderContent.error.message}</p>
           </article>
         )}
 
