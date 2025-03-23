@@ -1,7 +1,7 @@
 import Button from "./Button";
 
 interface HeaderProps {
-  title: string;
+  title?: string;
   backLink?: string;
 }
 
@@ -19,7 +19,9 @@ const Header = ({ title, backLink }: HeaderProps) => {
             />
           </section>
         )}
-        <h1 className="heading heading--medium header__title">{title}</h1>
+        {title && (
+          <h1 className="heading heading--medium header__title">{title}</h1>
+        )}
         <section className="header__actions header__actions--right">
           <Button
             icon="search"

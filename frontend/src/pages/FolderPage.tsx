@@ -51,6 +51,8 @@ const FolderPage = () => {
   useEffect(() => {
     if (!currentFolder) {
       handleFetchFolder.execute();
+    } else {
+      handleFetchFolderPath.execute(currentFolder);
     }
   }, [currentFolder]);
   useEffect(() => {
@@ -58,11 +60,6 @@ const FolderPage = () => {
       handleFetchFolderContent.execute();
     }
   }, [currentFolderContent]);
-  useEffect(() => {
-    if (currentFolder) {
-      handleFetchFolderPath.execute(currentFolder);
-    }
-  }, [currentFolder]);
 
   return (
     <>

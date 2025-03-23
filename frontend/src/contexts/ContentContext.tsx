@@ -6,11 +6,13 @@ import {
 } from "../dtos/folderDtos";
 import { useAuth } from "./AuthContext";
 import { CreateSetDto, ResponseSetDto } from "../dtos/setDtos";
+import { ResponseCardDto } from "../dtos/cardDtos";
 
 interface ContentContextProps {
   folders: Map<string, ResponseFolderDto>;
   folderContents: Map<string, FolderContentDto>;
   sets: Map<string, ResponseSetDto>;
+  cards: Map<string, ResponseCardDto[]>;
 
   fetchFolder: (folderId: string) => Promise<ResponseFolderDto>;
   fetchFolderContent: (folderId: string) => Promise<FolderContentDto>;
@@ -19,7 +21,10 @@ interface ContentContextProps {
     folder: ResponseFolderDto | null
   ) => Promise<ResponseFolderDto[] | undefined>;
 
+  fetchSet: (setId: string) => Promise<ResponseSetDto>;
   createSet: (data: CreateSetDto) => Promise<ResponseSetDto>;
+
+  fetchCards: (setId: string) => Promise<ResponseCardDto[]>;
 }
 
 const ContentContext = createContext<ContentContextProps | null>(null);
@@ -34,6 +39,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
     Map<string, FolderContentDto>
   >(new Map());
   const [sets, setSets] = useState<Map<string, ResponseSetDto>>(new Map());
+  const [cards, setCards] = useState<Map<string, ResponseCardDto[]>>(new Map());
 
   const fetchFolder = async (folderId: string): Promise<ResponseFolderDto> => {
     const folder = await apiRequest<ResponseFolderDto>(
@@ -96,6 +102,12 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
     return folder;
   };
 
+  const fetchSet = async (setId: string): Promise<ResponseSetDto> => {
+    const set = await apiRequest<ResponseSetDto>(`/set/${setId}`, "GET");
+    setSets((prev) => new Map(prev).set(setId, set));
+    return set;
+  };
+
   const createSet = async (data: CreateSetDto): Promise<ResponseSetDto> => {
     const set = await apiRequest<ResponseSetDto>(
       `/set`,
@@ -117,19 +129,32 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
     return set;
   };
 
+  const fetchCards = async (setId: string): Promise<ResponseCardDto[]> => {
+    const cards = await apiRequest<ResponseCardDto[]>(
+      `/set/${setId}/card`,
+      "GET"
+    );
+    setCards((prev) => new Map(prev).set(setId, cards));
+    return cards;
+  };
+
   return (
     <ContentContext.Provider
       value={{
         folders,
         folderContents,
         sets,
+        cards,
 
         fetchFolder,
         fetchFolderContent,
         createFolder,
         fetchFolderPath,
 
+        fetchSet,
         createSet,
+
+        fetchCards,
       }}
     >
       {children}
