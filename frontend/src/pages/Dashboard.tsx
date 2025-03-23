@@ -3,12 +3,12 @@ import Header from "../components/design/Header";
 import Set from "../components/design/Set";
 import { useEffect, useState } from "react";
 import { FolderContentDto } from "../dtos/folderDtos";
-import { useFolder } from "../contexts/FolderContext";
+import { useContent } from "../contexts/ContentContext";
 import useAsync from "../utils/useAsyncHook";
 import CreateContent from "../components/CreateContent";
 
 const Dashboard = () => {
-  const { folderContents, fetchFolderContent } = useFolder();
+  const { folderContents, fetchFolderContent } = useContent();
 
   const [currentFolderContent, setCurrentFolderContent] =
     useState<FolderContentDto | null>(folderContents.get("root") || null);

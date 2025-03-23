@@ -5,10 +5,12 @@ import {
   ResponseFolderDto,
 } from "../dtos/folderDtos";
 import { useAuth } from "./AuthContext";
+import { CreateSetDto, ResponseSetDto } from "../dtos/setDtos";
 
-interface FolderContextProps {
+interface ContentContextProps {
   folders: Map<string, ResponseFolderDto>;
   folderContents: Map<string, FolderContentDto>;
+  sets: Map<string, ResponseSetDto>;
 
   fetchFolder: (folderId: string) => Promise<ResponseFolderDto>;
   fetchFolderContent: (folderId: string) => Promise<FolderContentDto>;
@@ -16,11 +18,13 @@ interface FolderContextProps {
   fetchFolderPath: (
     folder: ResponseFolderDto | null
   ) => Promise<ResponseFolderDto[] | undefined>;
+
+  createSet: (data: CreateSetDto) => Promise<ResponseSetDto>;
 }
 
-const FolderContext = createContext<FolderContextProps | null>(null);
+const ContentContext = createContext<ContentContextProps | null>(null);
 
-const FolderProvider = ({ children }: { children: ReactNode }) => {
+const ContentProvider = ({ children }: { children: ReactNode }) => {
   const { apiRequest } = useAuth();
 
   const [folders, setFolders] = useState<Map<string, ResponseFolderDto>>(
@@ -29,6 +33,7 @@ const FolderProvider = ({ children }: { children: ReactNode }) => {
   const [folderContents, setFolderContents] = useState<
     Map<string, FolderContentDto>
   >(new Map());
+  const [sets, setSets] = useState<Map<string, ResponseSetDto>>(new Map());
 
   const fetchFolder = async (folderId: string): Promise<ResponseFolderDto> => {
     const folder = await apiRequest<ResponseFolderDto>(
@@ -91,29 +96,53 @@ const FolderProvider = ({ children }: { children: ReactNode }) => {
     return folder;
   };
 
+  const createSet = async (data: CreateSetDto): Promise<ResponseSetDto> => {
+    const set = await apiRequest<ResponseSetDto>(
+      `/set`,
+      "POST",
+      CreateSetDto,
+      data
+    );
+    setSets((prev) => new Map(prev).set(set.id, set));
+
+    setFolderContents((prev) => {
+      const content = prev.get(data.parentFolderId || "root");
+      if (content) {
+        content.sets.push(set);
+        return new Map(prev).set(data.parentFolderId || "root", content);
+      }
+      return prev;
+    });
+
+    return set;
+  };
+
   return (
-    <FolderContext.Provider
+    <ContentContext.Provider
       value={{
         folders,
         folderContents,
+        sets,
 
         fetchFolder,
         fetchFolderContent,
         createFolder,
         fetchFolderPath,
+
+        createSet,
       }}
     >
       {children}
-    </FolderContext.Provider>
+    </ContentContext.Provider>
   );
 };
 
-const useFolder = (): FolderContextProps => {
-  const context = useContext(FolderContext);
+const useContent = (): ContentContextProps => {
+  const context = useContext(ContentContext);
   if (!context) {
-    throw new Error("useFolder must be used within a FolderProvider");
+    throw new Error("useContent must be used within a ContentProvider");
   }
   return context;
 };
 
-export { FolderProvider, useFolder };
+export { ContentProvider, useContent };

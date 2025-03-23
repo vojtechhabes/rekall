@@ -4,7 +4,7 @@ import Folder from "../components/design/Folder";
 import Header from "../components/design/Header";
 import Set from "../components/design/Set";
 import Button from "../components/design/Button";
-import { useFolder } from "../contexts/FolderContext";
+import { useContent } from "../contexts/ContentContext";
 import useAsync from "../utils/useAsyncHook";
 import { useEffect, useState } from "react";
 import { FolderContentDto, ResponseFolderDto } from "../dtos/folderDtos";
@@ -18,7 +18,7 @@ const FolderPage = () => {
     fetchFolder,
     fetchFolderContent,
     fetchFolderPath,
-  } = useFolder();
+  } = useContent();
 
   const [currentFolder, setCurrentFolder] = useState<ResponseFolderDto | null>(
     folders.get(folderId!) || null

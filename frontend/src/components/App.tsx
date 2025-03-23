@@ -2,13 +2,13 @@ import Router from "./Router";
 import { Toaster } from "react-hot-toast";
 
 import { AuthProvider } from "../contexts/AuthContext";
-import { FolderProvider } from "../contexts/FolderContext";
+import { ContentProvider } from "../contexts/ContentContext";
 
 const App = () => {
   return (
     <>
       <AuthProvider>
-        <FolderProvider>
+        <ContentProvider>
           <Toaster
             toastOptions={{
               style: {
@@ -35,7 +35,7 @@ const App = () => {
             }}
           />
           <Router />
-        </FolderProvider>
+        </ContentProvider>
       </AuthProvider>
     </>
   );
