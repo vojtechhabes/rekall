@@ -11,7 +11,7 @@ import { ResponseCardDto } from "../dtos/cardDtos";
 
 const SetPage = () => {
   const { setId } = useParams();
-  const { sets, cards, fetchSet, fetchCards } = useContent();
+  const { sets, cards, fetchSet, updateSet, fetchCards } = useContent();
 
   const [currentSet, setCurrentSet] = useState<ResponseSetDto | null>(
     sets.get(setId!) || null
@@ -30,17 +30,36 @@ const SetPage = () => {
     setCurrentCards(cards);
   });
 
+  const handleUpdateSet = useAsync(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      const form = e.currentTarget as HTMLFormElement;
+      const formData = new FormData(form);
+      const name = formData.get("name") as string;
+      const color = (formData.get("color") || null) as string | null;
+
+      await updateSet(setId!, { name, color });
+    },
+    {
+      successMessage: "Set updated",
+      loadingMessage: "Updating set...",
+    }
+  );
+
   useEffect(() => {
     setCurrentSet(sets.get(setId!) || null);
   }, [setId, sets]);
+
   useEffect(() => {
     setCurrentCards(cards.get(setId!) || null);
   }, [setId, cards]);
+
   useEffect(() => {
     if (!currentSet) {
       handleFetchSet.execute();
     }
   }, [currentSet]);
+
   useEffect(() => {
     if (!currentCards) {
       handleFetchCards.execute();
@@ -91,20 +110,32 @@ const SetPage = () => {
             <div className="normal-layout__column">
               <article className="normal-layout__box">
                 <h2 className="heading heading--medium">Edit details</h2>
-                <section className="form">
+                <form className="form" onSubmit={handleUpdateSet.execute}>
                   <Input
                     label="Name"
                     icon="title"
                     type="text"
+                    name="name"
                     defaultValue={currentSet.name}
                   />
                   <Input
                     label="Color"
                     icon="palette"
                     type="text"
+                    name="color"
                     defaultValue={currentSet.color || ""}
                   />
-                </section>
+                  <section className="actions">
+                    <Button
+                      label="Save"
+                      format="normal"
+                      color="primary"
+                      type="submit"
+                      icon="done"
+                      disabled={handleUpdateSet.loading}
+                    />
+                  </section>
+                </form>
               </article>
             </div>
             <div className="normal-layout__column">

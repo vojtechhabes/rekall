@@ -20,7 +20,7 @@ interface AuthContextProps {
   accessToken: string | null;
   apiRequest: <T = void, B extends object = object>(
     path: string,
-    method: "GET" | "POST" | "PUT" | "DELETE",
+    method: "GET" | "POST" | "PUT" | "DELETE" | "PATCH",
     dtoClass?: new () => B,
     body?: B
   ) => Promise<T>;
@@ -40,7 +40,7 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const apiRequest = async <T = void, B extends object = object>(
     path: string,
-    method: "GET" | "POST" | "PUT" | "DELETE",
+    method: "GET" | "POST" | "PUT" | "DELETE" | "PATCH",
     dtoClass?: new () => B,
     body?: B,
     retry = true,

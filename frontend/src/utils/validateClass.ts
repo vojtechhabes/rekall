@@ -16,9 +16,9 @@ const validateClass = async <T extends object>(object: T): Promise<void> => {
     throw new ApiError(
       400,
       "VALIDATION_ERROR",
-      `Validation of ${
-        details.length <= 1 ? `property` : `properties`
-      } ${details.map((e) => e.property).join(", ")} failed due to invalid ${
+      `${details.length <= 1 ? `Property` : `Properties`} ${details
+        .map((e) => e.property)
+        .join(", ")} ${details.length <= 1 ? `has` : `have`} invalid ${
         details.length <= 1 ? `value` : `values`
       }.`,
       details

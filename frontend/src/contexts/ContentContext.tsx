@@ -5,7 +5,7 @@ import {
   ResponseFolderDto,
 } from "../dtos/folderDtos";
 import { useAuth } from "./AuthContext";
-import { CreateSetDto, ResponseSetDto } from "../dtos/setDtos";
+import { CreateSetDto, ResponseSetDto, UpdateSetDto } from "../dtos/setDtos";
 import { ResponseCardDto } from "../dtos/cardDtos";
 
 interface ContentContextProps {
@@ -23,6 +23,7 @@ interface ContentContextProps {
 
   fetchSet: (setId: string) => Promise<ResponseSetDto>;
   createSet: (data: CreateSetDto) => Promise<ResponseSetDto>;
+  updateSet: (setId: string, data: UpdateSetDto) => Promise<ResponseSetDto>;
 
   fetchCards: (setId: string) => Promise<ResponseCardDto[]>;
 }
@@ -129,6 +130,31 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
     return set;
   };
 
+  const updateSet = async (
+    setId: string,
+    data: UpdateSetDto
+  ): Promise<ResponseSetDto> => {
+    const set = await apiRequest<ResponseSetDto>(
+      `/set/${setId}`,
+      "PATCH",
+      UpdateSetDto,
+      data
+    );
+    setSets((prev) => new Map(prev).set(setId, set));
+    setFolderContents((prev) => {
+      const content = prev.get(set.parentFolderId || "root");
+      if (content) {
+        const index = content.sets.findIndex((s) => s.id === setId);
+        if (index !== -1) {
+          content.sets[index] = set;
+          return new Map(prev).set(set.parentFolderId || "root", content);
+        }
+      }
+      return prev;
+    });
+    return set;
+  };
+
   const fetchCards = async (setId: string): Promise<ResponseCardDto[]> => {
     const cards = await apiRequest<ResponseCardDto[]>(
       `/set/${setId}/card`,
@@ -153,6 +179,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
 
         fetchSet,
         createSet,
+        updateSet,
 
         fetchCards,
       }}
