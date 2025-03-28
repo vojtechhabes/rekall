@@ -20,7 +20,9 @@
     @include flex-column-large;
     max-width: $modal-max-width;
     width: 100%;
+    max-height: 90%;
     position: relative;
+    overflow-y: auto;
   }
 
   &__close {

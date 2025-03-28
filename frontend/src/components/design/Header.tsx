@@ -30,7 +30,7 @@ const Header = ({ title, backLink }: HeaderProps) => {
             to="/search"
           />
           <Button
-            icon="more_vert"
+            icon="account_circle"
             format="small"
             color="background"
             to="/account"

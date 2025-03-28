@@ -6,7 +6,7 @@ import {
 } from "../dtos/folderDtos";
 import { useAuth } from "./AuthContext";
 import { CreateSetDto, ResponseSetDto, UpdateSetDto } from "../dtos/setDtos";
-import { ResponseCardDto } from "../dtos/cardDtos";
+import { CreateCardDto, ResponseCardDto } from "../dtos/cardDtos";
 
 interface ContentContextProps {
   folders: Map<string, ResponseFolderDto>;
@@ -26,6 +26,7 @@ interface ContentContextProps {
   updateSet: (setId: string, data: UpdateSetDto) => Promise<ResponseSetDto>;
 
   fetchCards: (setId: string) => Promise<ResponseCardDto[]>;
+  createCard: (setId: string, data: CreateCardDto) => Promise<void>;
 }
 
 const ContentContext = createContext<ContentContextProps | null>(null);
@@ -164,6 +165,27 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
     return cards;
   };
 
+  const createCard = async (
+    setId: string,
+    data: CreateCardDto
+  ): Promise<void> => {
+    const card = await apiRequest<ResponseCardDto>(
+      `/set/${setId}/card`,
+      "POST",
+      CreateCardDto,
+      data
+    );
+    setCards((prev) => {
+      const existingCards = prev.get(setId) || [];
+      if (data.order !== undefined) {
+        existingCards.splice(data.order, 0, card);
+      } else {
+        existingCards.push(card);
+      }
+      return new Map(prev).set(setId, existingCards);
+    });
+  };
+
   return (
     <ContentContext.Provider
       value={{
@@ -182,6 +204,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
         updateSet,
 
         fetchCards,
+        createCard,
       }}
     >
       {children}
