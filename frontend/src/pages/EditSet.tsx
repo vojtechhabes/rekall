@@ -1,6 +1,5 @@
 import Button from "../components/design/Button";
 import Header from "../components/design/Header";
-import TextareaAutosize from "react-textarea-autosize";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
 import { useContent } from "../contexts/ContentContext";
