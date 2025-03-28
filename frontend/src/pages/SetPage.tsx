@@ -82,7 +82,7 @@ const SetPage = () => {
             icon="more_vert"
             format="large"
             color="secondary"
-            to="/set/edit"
+            to={`/set/${setId}/edit`}
           />
           <Button
             icon="school"
@@ -98,10 +98,15 @@ const SetPage = () => {
           </article>
         )}
 
-        {handleFetchSet.error && (
+        {(handleFetchSet.error || handleFetchCards.error) && (
           <article className="normal-layout__box">
             <h2 className="heading heading--medium">Something went wrong</h2>
-            <p className="note">{handleFetchSet.error.message}</p>
+            {handleFetchSet.error && (
+              <p className="note">{handleFetchSet.error.message}</p>
+            )}
+            {handleFetchCards.error && (
+              <p className="note">{handleFetchCards.error.message}</p>
+            )}
           </article>
         )}
 
@@ -165,13 +170,6 @@ const SetPage = () => {
               </article>
             </div>
           </section>
-        )}
-
-        {handleFetchCards.error && (
-          <article className="normal-layout__box">
-            <h2 className="heading heading--medium">Something went wrong</h2>
-            <p className="note">{handleFetchCards.error.message}</p>
-          </article>
         )}
 
         {currentCards && (

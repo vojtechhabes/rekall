@@ -29,7 +29,7 @@ const Router = () => {
           <Route path="folder/:folderId" element={<FolderPage />} />
           <Route path="set/:setId" element={<SetPage />} />
           <Route path="account" element={<MyAccount />} />
-          <Route path="set/edit" element={<EditSet />} />
+          <Route path="set/:setId/edit" element={<EditSet />} />
           <Route path="set/learn" element={<LearnSet />} />
         </Routes>
       </BrowserRouter>
