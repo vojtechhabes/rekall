@@ -8,6 +8,9 @@ import useAsync from "../utils/useAsyncHook";
 import { ResponseCardDto, UpdateCardDto } from "../dtos/cardDtos";
 import Modal, { ModalHandle } from "../components/design/Modal";
 import Textarea from "../components/design/Textarea";
+import { DndContext } from "@dnd-kit/core";
+import { SortableContext } from "@dnd-kit/sortable";
+import SortableCard from "../components/design/SortableCard";
 
 const EditSet = () => {
   const { setId } = useParams();
@@ -173,47 +176,43 @@ const EditSet = () => {
               <p className="note">There are no cards here.</p>
             ) : (
               <ul className="cards-edit-list">
-                {currentCards.map((card, index) => (
-                  <li key={card.id}>
-                    <article className="cards-edit-list__card">
-                      <Textarea
-                        label="Front"
-                        defaultValue={card.front}
-                        name="front"
-                        onChange={(e) => handleDebounceUpdateCard(e, card.id)}
-                      />
-                      <Textarea
-                        label="Back"
-                        defaultValue={card.back}
-                        name="back"
-                        onChange={(e) => handleDebounceUpdateCard(e, card.id)}
-                      />
-                      <section className="cards-edit-list__actions">
-                        <Button
-                          format="normal"
-                          color="secondary"
-                          icon="delete"
-                        />
-                        <Button
-                          format="normal"
-                          color="secondary"
-                          icon="drag_indicator"
-                        />
-                      </section>
-                      <button
-                        className="button button--primary button--small cards-edit-list__add-card"
-                        onClick={() => {
+                <DndContext
+                  onDragEnd={(e) => {
+                    const { active, over } = e;
+                    if (active.id !== over?.id) {
+                      const newIndex = currentCards.findIndex(
+                        (card) => card.id === over?.id
+                      );
+                      const updatedCards = [...currentCards];
+                      const draggedCard = updatedCards.splice(
+                        currentCards.findIndex((card) => card.id === active.id),
+                        1
+                      )[0];
+                      updatedCards.splice(newIndex, 0, draggedCard);
+                      setCurrentCards(updatedCards);
+                      handleUpdateCard.execute(active.id as string, {
+                        order: newIndex,
+                      });
+                    }
+                  }}
+                >
+                  <SortableContext items={currentCards.map((card) => card.id)}>
+                    {currentCards.map((card, index) => (
+                      <SortableCard
+                        key={card.id}
+                        id={card.id}
+                        front={card.front}
+                        back={card.back}
+                        index={index}
+                        onUpdate={handleDebounceUpdateCard}
+                        onAddAfter={() => {
                           setAddOrder(index + 1);
                           newCardModalRef.current?.open();
                         }}
-                      >
-                        <i className="material-symbols-rounded button__icon">
-                          add
-                        </i>
-                      </button>
-                    </article>
-                  </li>
-                ))}
+                      />
+                    ))}
+                  </SortableContext>
+                </DndContext>
               </ul>
             )}
           </section>
