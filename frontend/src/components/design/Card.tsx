@@ -1,40 +1,108 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Button from "./Button";
+import Modal, { ModalHandle } from "./Modal";
+import Textarea from "./Textarea";
+import { useContent } from "../../contexts/ContentContext";
+import useAsync from "../../utils/useAsyncHook";
 
 interface SmallCardProps {
+  setId?: string;
+  cardId?: string;
   frontText: string;
   backText: string;
   size: "small" | "large";
 }
 
-const Card = ({ frontText, backText, size }: SmallCardProps) => {
+const Card = ({ setId, cardId, frontText, backText, size }: SmallCardProps) => {
+  const { updateCard } = useContent();
+
   const [cardFlipped, setCardFlipped] = useState(false);
+
+  const updateCardModalRef = useRef<ModalHandle>(null);
+
+  const handleUpdateCard = useAsync(async (e: React.FormEvent) => {
+    e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement;
+    const formData = new FormData(form);
+    const front = formData.get("front") as string;
+    const back = formData.get("back") as string;
+
+    await updateCard(setId!, cardId!, { front, back });
+
+    updateCardModalRef.current?.close();
+  });
+
   return (
-    <article
-      className={`card ${cardFlipped ? "card--flipped" : ""} card--${size}`}
-      onClick={() => setCardFlipped(!cardFlipped)}
-    >
-      <div className="card__content">
-        <section className="card__front">
-          <p className="card__text">{frontText}</p>
-          <section
-            className="card__actions"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Button icon="edit" format="small" color="container" />
+    <>
+      <article
+        className={`card ${cardFlipped ? "card--flipped" : ""} card--${size}`}
+        onClick={() => setCardFlipped(!cardFlipped)}
+      >
+        <div className="card__content">
+          <section className="card__front">
+            <p className="card__text">{frontText}</p>
+            {setId && cardId && (
+              <section
+                className="card__actions"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Button
+                  icon="edit"
+                  format="small"
+                  color="container"
+                  onClick={() => updateCardModalRef.current?.open()}
+                />
+              </section>
+            )}
           </section>
-        </section>
-        <section className="card__back">
-          <p className="card__text">{backText}</p>
-          <section
-            className="card__actions"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Button icon="edit" format="small" color="container" />
+          <section className="card__back">
+            <p className="card__text">{backText}</p>
+            {setId && cardId && (
+              <section
+                className="card__actions"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Button
+                  icon="edit"
+                  format="small"
+                  color="container"
+                  onClick={() => updateCardModalRef.current?.open()}
+                />
+              </section>
+            )}
           </section>
-        </section>
-      </div>
-    </article>
+        </div>
+      </article>
+      {setId && cardId && (
+        <Modal ref={updateCardModalRef}>
+          <h2 className="heading heading--medium">Edit card</h2>
+          <p className="note">Change the front and back content of the card.</p>
+          <form className="form" onSubmit={handleUpdateCard.execute}>
+            <Textarea
+              label="Front"
+              name="front"
+              required
+              defaultValue={frontText}
+            />
+            <Textarea
+              label="Back"
+              name="back"
+              required
+              defaultValue={backText}
+            />
+            <section className="actions">
+              <Button
+                type="submit"
+                format="normal"
+                color="primary"
+                label="Save"
+                icon="done"
+              />
+            </section>
+          </form>
+        </Modal>
+      )}
+    </>
   );
 };
 

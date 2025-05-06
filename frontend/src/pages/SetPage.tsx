@@ -182,6 +182,8 @@ const SetPage = () => {
                 {currentCards.map((card) => (
                   <li key={card.id}>
                     <Card
+                      setId={setId!}
+                      cardId={card.id}
                       frontText={card.front}
                       backText={card.back}
                       size="small"
