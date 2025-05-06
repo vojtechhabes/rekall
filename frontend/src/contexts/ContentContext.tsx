@@ -6,7 +6,11 @@ import {
 } from "../dtos/folderDtos";
 import { useAuth } from "./AuthContext";
 import { CreateSetDto, ResponseSetDto, UpdateSetDto } from "../dtos/setDtos";
-import { CreateCardDto, ResponseCardDto } from "../dtos/cardDtos";
+import {
+  CreateCardDto,
+  ResponseCardDto,
+  UpdateCardDto,
+} from "../dtos/cardDtos";
 
 interface ContentContextProps {
   folders: Map<string, ResponseFolderDto>;
@@ -27,6 +31,11 @@ interface ContentContextProps {
 
   fetchCards: (setId: string) => Promise<ResponseCardDto[]>;
   createCard: (setId: string, data: CreateCardDto) => Promise<void>;
+  updateCard: (
+    setId: string,
+    cardId: string,
+    data: UpdateCardDto
+  ) => Promise<ResponseCardDto>;
 }
 
 const ContentContext = createContext<ContentContextProps | null>(null);
@@ -186,6 +195,36 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
     });
   };
 
+  const updateCard = async (
+    setId: string,
+    cardId: string,
+    data: UpdateCardDto
+  ): Promise<ResponseCardDto> => {
+    const card = await apiRequest<ResponseCardDto>(
+      `/card/${cardId}`,
+      "PATCH",
+      UpdateCardDto,
+      data
+    );
+    setCards((prev) => {
+      const existingCards = prev.get(setId) || [];
+      const index = existingCards.findIndex((c) => c.id === cardId);
+      if (index !== -1) {
+        existingCards[index] = { ...existingCards[index], ...data };
+        if (data.order !== undefined) {
+          const validOrder = Math.min(
+            Math.max(data.order, 0),
+            existingCards.length - 1
+          );
+          existingCards.splice(index, 1);
+          existingCards.splice(validOrder, 0, card);
+        }
+      }
+      return new Map(prev).set(setId, existingCards);
+    });
+    return card;
+  };
+
   return (
     <ContentContext.Provider
       value={{
@@ -205,6 +244,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
 
         fetchCards,
         createCard,
+        updateCard,
       }}
     >
       {children}

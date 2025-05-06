@@ -1,17 +1,18 @@
 import Button from "../components/design/Button";
 import Header from "../components/design/Header";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { useParams } from "react-router";
 import { useContent } from "../contexts/ContentContext";
 import { ResponseSetDto } from "../dtos/setDtos";
 import useAsync from "../utils/useAsyncHook";
-import { ResponseCardDto } from "../dtos/cardDtos";
+import { ResponseCardDto, UpdateCardDto } from "../dtos/cardDtos";
 import Modal, { ModalHandle } from "../components/design/Modal";
 import Textarea from "../components/design/Textarea";
 
 const EditSet = () => {
   const { setId } = useParams();
-  const { sets, cards, fetchSet, fetchCards, createCard } = useContent();
+  const { sets, cards, fetchSet, fetchCards, createCard, updateCard } =
+    useContent();
 
   const newCardModalRef = useRef<ModalHandle>(null);
 
@@ -22,6 +23,10 @@ const EditSet = () => {
     cards.get(setId!) || null
   );
   const [addOrder, setAddOrder] = useState<number | null>(null);
+
+  const debounceTimeouts = useRef<
+    Map<string, Map<string, ReturnType<typeof setTimeout>>>
+  >(new Map());
 
   const handleFetchSet = useAsync(async () => {
     const set = await fetchSet(setId!);
@@ -51,6 +56,37 @@ const EditSet = () => {
     }
   );
 
+  const handleUpdateCard = useAsync(
+    async (cardId: string, data: UpdateCardDto) => {
+      await updateCard(setId!, cardId, data);
+    }
+  );
+
+  const handleDebounceUpdateCard = useCallback(
+    (e: React.ChangeEvent<HTMLTextAreaElement>, cardId: string) => {
+      const value = e.currentTarget.value;
+      const name = e.currentTarget.name;
+
+      if (!debounceTimeouts.current.has(cardId)) {
+        debounceTimeouts.current.set(cardId, new Map());
+      }
+
+      const cardMap = debounceTimeouts.current.get(cardId)!;
+      const existingTimeout = cardMap.get(name);
+
+      if (existingTimeout) clearTimeout(existingTimeout);
+
+      const timeoutId = setTimeout(() => {
+        handleUpdateCard.execute(cardId, { [name]: value });
+        cardMap.delete(name);
+        if (cardMap.size === 0) debounceTimeouts.current.delete(cardId);
+      }, 1000);
+
+      cardMap.set(name, timeoutId);
+    },
+    []
+  );
+
   useEffect(() => {
     setCurrentSet(sets.get(setId!) || null);
   }, [setId, sets]);
@@ -70,6 +106,15 @@ const EditSet = () => {
       handleFetchCards.execute();
     }
   }, [currentCards]);
+
+  useEffect(() => {
+    return () => {
+      debounceTimeouts.current.forEach((fieldMap) =>
+        fieldMap.forEach(clearTimeout)
+      );
+      debounceTimeouts.current.clear();
+    };
+  }, []);
 
   return (
     <>
@@ -131,8 +176,18 @@ const EditSet = () => {
                 {currentCards.map((card, index) => (
                   <li key={card.id}>
                     <article className="cards-edit-list__card">
-                      <Textarea label="Front" defaultValue={card.front} />
-                      <Textarea label="Back" defaultValue={card.back} />
+                      <Textarea
+                        label="Front"
+                        defaultValue={card.front}
+                        name="front"
+                        onChange={(e) => handleDebounceUpdateCard(e, card.id)}
+                      />
+                      <Textarea
+                        label="Back"
+                        defaultValue={card.back}
+                        name="back"
+                        onChange={(e) => handleDebounceUpdateCard(e, card.id)}
+                      />
                       <section className="cards-edit-list__actions">
                         <Button
                           format="normal"
