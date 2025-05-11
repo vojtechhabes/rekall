@@ -1,19 +1,23 @@
 import Button from "../components/design/Button";
 import Modal, { ModalHandle } from "../components/design/Modal";
+import ButtonListModal, {
+  ButtonListModalHandle,
+} from "../components/design/ButtonListModal";
 import { useRef } from "react";
-import ButtonList from "../components/design/ButtonList";
 import { useContent } from "../contexts/ContentContext";
 import useAsync from "../utils/useAsyncHook";
 import Input from "../components/design/Input";
 
 interface CreateContentProps {
   folderId?: string;
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 }
 
-const CreateContent = ({ folderId }: CreateContentProps) => {
+const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
   const { createFolder, createSet } = useContent();
+  const HeadingTag = `h${headingLevel}` as keyof JSX.IntrinsicElements;
 
-  const newContentModalRef = useRef<ModalHandle>(null);
+  const newContentModalRef = useRef<ButtonListModalHandle>(null);
   const newFolderModalRef = useRef<ModalHandle>(null);
   const newSetModalRef = useRef<ModalHandle>(null);
 
@@ -63,35 +67,35 @@ const CreateContent = ({ folderId }: CreateContentProps) => {
 
   return (
     <section className="fab">
-      <Modal
+      <ButtonListModal
         activator={<Button icon="add" format="large" color="primary" />}
         ref={newContentModalRef}
-      >
-        <h2 className="heading heading--large">Create new</h2>
-        <p className="note">Choose which type of content you want to create.</p>
-        <ButtonList
-          items={[
-            {
-              label: "Folder",
-              icon: "folder",
-              onClick: () => {
-                newContentModalRef.current?.close();
-                newFolderModalRef.current?.open();
-              },
+        title="Create new"
+        description="Choose which type of content you want to create."
+        headingLevel={headingLevel}
+        items={[
+          {
+            label: "Folder",
+            icon: "folder",
+            onClick: () => {
+              newContentModalRef.current?.close();
+              newFolderModalRef.current?.open();
             },
-            {
-              label: "Set",
-              icon: "school",
-              onClick: () => {
-                newContentModalRef.current?.close();
-                newSetModalRef.current?.open();
-              },
+          },
+          {
+            label: "Set",
+            icon: "school",
+            onClick: () => {
+              newContentModalRef.current?.close();
+              newSetModalRef.current?.open();
             },
-          ]}
-        />
-      </Modal>
+          },
+        ]}
+      />
       <Modal ref={newFolderModalRef}>
-        <h2 className="heading heading--large">Create new folder</h2>
+        <HeadingTag className="heading heading--large">
+          Create new folder
+        </HeadingTag>
         <p className="note">Folders are used to organize your sets.</p>
         <form className="form" onSubmit={handleCreateFolder.execute}>
           <Input type="text" name="name" label="Name" icon="title" required />
@@ -109,7 +113,9 @@ const CreateContent = ({ folderId }: CreateContentProps) => {
         </form>
       </Modal>
       <Modal ref={newSetModalRef}>
-        <h2 className="heading heading--large">Create new set</h2>
+        <HeadingTag className="heading heading--large">
+          Create new set
+        </HeadingTag>
         <p className="note">Sets are used to organize your cards.</p>
         <form className="form" onSubmit={handleCreateSet.execute}>
           <Input type="text" name="name" label="Name" icon="title" required />

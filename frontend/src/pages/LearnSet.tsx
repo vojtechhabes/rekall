@@ -1,12 +1,15 @@
 import Button from "../components/design/Button";
 import Header from "../components/design/Header";
 import Card from "../components/design/Card";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
 import { useContent } from "../contexts/ContentContext";
 import { ResponseSetDto } from "../dtos/setDtos";
 import { ResponseCardDto } from "../dtos/cardDtos";
 import useAsync from "../utils/useAsyncHook";
+import ButtonListModal, {
+  ButtonListModalHandle,
+} from "../components/design/ButtonListModal";
 
 enum LearningMode {
   Sort,
@@ -23,6 +26,8 @@ const LearnSet = () => {
   const [currentCards, setCurrentCards] = useState<ResponseCardDto[] | null>(
     cards.get(setId!) || null
   );
+
+  const moreModalRef = useRef<ButtonListModalHandle>(null);
 
   const [queue, setQueue] = useState<ResponseCardDto[]>([]);
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
@@ -72,6 +77,13 @@ const LearnSet = () => {
     setQueue(stillLearning);
     setStillLearning([]);
     setCurrentCardIndex(0);
+  };
+
+  const handleChangeLearningMode = () => {
+    handleResetLearning();
+    setLearningMode(
+      learningMode === LearningMode.Sort ? LearningMode.View : LearningMode.Sort
+    );
   };
 
   useEffect(() => {
@@ -241,7 +253,38 @@ const LearnSet = () => {
                   )}
                 </section>
 
-                <Button icon="more_vert" format="normal" color="background" />
+                <ButtonListModal
+                  activator={
+                    <Button
+                      icon="more_vert"
+                      format="normal"
+                      color="background"
+                    />
+                  }
+                  title="Learn options"
+                  description="Change settings related to your learning experience."
+                  ref={moreModalRef}
+                  items={[
+                    {
+                      label:
+                        learningMode === LearningMode.Sort
+                          ? "Sorting On"
+                          : "Sorting Off",
+                      icon:
+                        learningMode === LearningMode.Sort
+                          ? "filter_list"
+                          : "filter_list_off",
+                      onClick: () => {
+                        handleChangeLearningMode();
+                      },
+                    },
+                    {
+                      label: "Fullscreen",
+                      icon: "fullscreen",
+                      onClick: () => {},
+                    },
+                  ]}
+                />
               </section>
             </>
           )}

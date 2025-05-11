@@ -3,6 +3,7 @@ import {
   CreateFolderDto,
   FolderContentDto,
   ResponseFolderDto,
+  UpdateFolderDto,
 } from "../dtos/folderDtos";
 import { useAuth } from "./AuthContext";
 import { CreateSetDto, ResponseSetDto, UpdateSetDto } from "../dtos/setDtos";
@@ -21,6 +22,10 @@ interface ContentContextProps {
   fetchFolder: (folderId: string) => Promise<ResponseFolderDto>;
   fetchFolderContent: (folderId: string) => Promise<FolderContentDto>;
   createFolder: (data: CreateFolderDto) => Promise<ResponseFolderDto>;
+  updateFolder: (
+    folderId: string,
+    data: UpdateFolderDto
+  ) => Promise<ResponseFolderDto>;
   fetchFolderPath: (
     folder: ResponseFolderDto | null
   ) => Promise<ResponseFolderDto[] | undefined>;
@@ -110,6 +115,31 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
       return prev;
     });
 
+    return folder;
+  };
+
+  const updateFolder = async (
+    folderId: string,
+    data: UpdateFolderDto
+  ): Promise<ResponseFolderDto> => {
+    const folder = await apiRequest<ResponseFolderDto>(
+      `/folder/${folderId}`,
+      "PATCH",
+      UpdateFolderDto,
+      data
+    );
+    setFolders((prev) => new Map(prev).set(folderId, folder));
+    setFolderContents((prev) => {
+      const content = prev.get(folder.parentFolderId || "root");
+      if (content) {
+        const index = content.folders.findIndex((f) => f.id === folderId);
+        if (index !== -1) {
+          content.folders[index] = folder;
+          return new Map(prev).set(folder.parentFolderId || "root", content);
+        }
+      }
+      return prev;
+    });
     return folder;
   };
 
@@ -236,6 +266,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
         fetchFolder,
         fetchFolderContent,
         createFolder,
+        updateFolder,
         fetchFolderPath,
 
         fetchSet,

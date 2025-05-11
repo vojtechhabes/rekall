@@ -12,7 +12,7 @@ const Header = ({ title, backLink }: HeaderProps) => {
         {backLink && (
           <section className="header__actions header__actions--left">
             <Button
-              icon="arrow_back"
+              icon={backLink === "/" ? "home" : "arrow_back"}
               format="small"
               color="background"
               to={backLink}

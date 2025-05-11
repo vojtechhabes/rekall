@@ -6,9 +6,14 @@ import Set from "../components/design/Set";
 import Button from "../components/design/Button";
 import { useContent } from "../contexts/ContentContext";
 import useAsync from "../utils/useAsyncHook";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FolderContentDto, ResponseFolderDto } from "../dtos/folderDtos";
 import CreateContent from "../components/CreateContent";
+import ButtonListModal, {
+  ButtonListModalHandle,
+} from "../components/design/ButtonListModal";
+import Modal, { ModalHandle } from "../components/design/Modal";
+import Input from "../components/design/Input";
 
 const FolderPage = () => {
   const { folderId } = useParams();
@@ -18,6 +23,7 @@ const FolderPage = () => {
     fetchFolder,
     fetchFolderContent,
     fetchFolderPath,
+    updateFolder,
   } = useContent();
 
   const [currentFolder, setCurrentFolder] = useState<ResponseFolderDto | null>(
@@ -29,18 +35,42 @@ const FolderPage = () => {
     ResponseFolderDto[] | null
   >(null);
 
+  const folderDetailsModalRef = useRef<ButtonListModalHandle>(null);
+  const editFolderModalRef = useRef<ModalHandle>(null);
+
   const handleFetchFolder = useAsync(async () => {
     const folder = await fetchFolder(folderId!);
     setCurrentFolder(folder);
   });
+
   const handleFetchFolderContent = useAsync(async () => {
     const content = await fetchFolderContent(folderId!);
     setCurrentFolderContent(content);
   });
+
   const handleFetchFolderPath = useAsync(async (folder: ResponseFolderDto) => {
     const path = await fetchFolderPath(folder);
     setCurrentFolderPath(path || null);
   });
+
+  const handleUpdateFolder = useAsync(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      const form = e.currentTarget as HTMLFormElement;
+      const formData = new FormData(form);
+      const name = formData.get("name") as string;
+      const color = (formData.get("color") || null) as string | null;
+      const emoji = (formData.get("emoji") || null) as string | null;
+
+      await updateFolder(folderId!, { name, color, emoji });
+
+      editFolderModalRef.current?.close();
+    },
+    {
+      successMessage: "Folder updated",
+      loadingMessage: "Updating folder...",
+    }
+  );
 
   useEffect(() => {
     setCurrentFolder(folders.get(folderId!) || null);
@@ -65,7 +95,7 @@ const FolderPage = () => {
     <>
       <Header title="My library" />
       <main className="normal-layout">
-        <CreateContent folderId={folderId} />
+        <CreateContent folderId={folderId} headingLevel={3} />
 
         {(handleFetchFolder.loading ||
           handleFetchFolderContent.loading ||
@@ -98,20 +128,80 @@ const FolderPage = () => {
                 </li>
                 {currentFolderPath.map((folder) => (
                   <li key={folder.id} className="folder-navigation__path-item">
-                    <Link to={`/folder/${folder.id}`}>{folder.name}</Link>
+                    <Link to={`/folder/${folder.id}`}>
+                      {folder.emoji ? folder.emoji + " " : ""}
+                      {folder.name}
+                    </Link>
                   </li>
                 ))}
               </ul>
             </nav>
             <div className="folder-navigation__title-container">
               <h2 className="heading heading--large folder-navigation__title">
+                {currentFolder.emoji ? currentFolder.emoji + " " : ""}
                 {currentFolder.name}
               </h2>
-              <Button
-                icon="arrow_drop_down"
-                format="small"
-                color="background"
+              <ButtonListModal
+                headingLevel={3}
+                activator={
+                  <Button icon="more_vert" format="small" color="background" />
+                }
+                ref={folderDetailsModalRef}
+                title="Folder options"
+                description="Manage details of your folder."
+                items={[
+                  {
+                    label: "Delete",
+                    icon: "delete",
+                  },
+                  {
+                    label: "Edit",
+                    icon: "edit",
+                    onClick: () => {
+                      folderDetailsModalRef.current?.close();
+                      editFolderModalRef.current?.open();
+                    },
+                  },
+                ]}
               />
+
+              <Modal ref={editFolderModalRef}>
+                <h3 className="heading heading--large">Edit folder</h3>
+                <p className="note">Edit the details of your folder.</p>
+                <form className="form" onSubmit={handleUpdateFolder.execute}>
+                  <Input
+                    type="text"
+                    name="name"
+                    label="Name"
+                    icon="title"
+                    required
+                    defaultValue={currentFolder.name}
+                  />
+                  <Input
+                    type="text"
+                    name="emoji"
+                    label="Emoji"
+                    icon="emoji_emotions"
+                    defaultValue={currentFolder.emoji || ""}
+                  />
+                  <Input
+                    type="text"
+                    name="color"
+                    label="Color"
+                    icon="palette"
+                    defaultValue={currentFolder.color || ""}
+                  />
+                  <section className="actions">
+                    <Button
+                      type="submit"
+                      color="primary"
+                      format="normal"
+                      icon="done"
+                      label="Save"
+                    />
+                  </section>
+                </form>
+              </Modal>
             </div>
           </section>
         )}
@@ -155,7 +245,7 @@ const FolderPage = () => {
                     <Set
                       name={set.name}
                       actionButtonIcon="school"
-                      actionButtonLink="/set/learn"
+                      actionButtonLink={"/set/" + set.id + "/learn"}
                       link={"/set/" + set.id}
                       customColor={set.color ? set.color : undefined}
                     />

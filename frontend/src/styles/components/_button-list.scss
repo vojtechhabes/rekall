@@ -14,6 +14,10 @@
     padding: $sp-150;
     width: 100%;
     border: $stroke-width solid var(--color-normal-stroke);
+
+    &:hover {
+      text-decoration: none;
+    }
   }
 
   &__icon {

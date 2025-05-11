@@ -33,7 +33,9 @@ const Set = ({
         {description && <span className="set__description">{description}</span>}
       </div>
       <section className="set__actions" onClick={(e) => e.stopPropagation()}>
+        {/*
         <Button icon="more_vert" format="small" color="transparent" />
+        */}
         <Button
           icon={actionButtonIcon}
           format="normal"

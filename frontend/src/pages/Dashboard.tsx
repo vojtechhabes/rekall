@@ -78,7 +78,7 @@ const Dashboard = () => {
                     <Set
                       name={set.name}
                       actionButtonIcon="school"
-                      actionButtonLink="/set/learn"
+                      actionButtonLink={"/set/" + set.id + "/learn"}
                       link={"/set/" + set.id}
                       customColor={set.color ? set.color : undefined}
                     />

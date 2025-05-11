@@ -8,6 +8,7 @@ import { useContent } from "../contexts/ContentContext";
 import { ResponseSetDto } from "../dtos/setDtos";
 import useAsync from "../utils/useAsyncHook";
 import { ResponseCardDto } from "../dtos/cardDtos";
+import ButtonListModal from "../components/design/ButtonListModal";
 
 const SetPage = () => {
   const { setId } = useParams();
@@ -78,11 +79,23 @@ const SetPage = () => {
       />
       <main className="normal-layout">
         <section className="fab">
-          <Button
-            icon="more_vert"
-            format="large"
-            color="secondary"
-            to={`/set/${setId}/edit`}
+          <ButtonListModal
+            activator={
+              <Button icon="more_vert" format="large" color="secondary" />
+            }
+            title="Set options"
+            description="Manage details of your set."
+            items={[
+              {
+                label: "Delete",
+                icon: "delete",
+              },
+              {
+                label: "Edit cards",
+                icon: "edit",
+                to: `/set/${setId}/edit`,
+              },
+            ]}
           />
           <Button
             icon="school"
