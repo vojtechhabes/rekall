@@ -18,5 +18,6 @@ folderRouter.get(
   folderController.findContent
 );
 folderRouter.patch("/:folderId", authMiddleware, folderController.update);
+folderRouter.delete("/:folderId", authMiddleware, folderController.delete);
 
 export default folderRouter;

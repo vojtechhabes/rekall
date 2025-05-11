@@ -14,7 +14,7 @@ class Folder extends BaseEntity {
   @Property({ nullable: true })
   emoji: string | null = null;
 
-  @ManyToOne(() => Folder, { nullable: true })
+  @ManyToOne(() => Folder, { nullable: true, deleteRule: "cascade" })
   parentFolder: Folder | null = null;
 
   @ManyToOne(() => User)

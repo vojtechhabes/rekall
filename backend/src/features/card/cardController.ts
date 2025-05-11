@@ -44,6 +44,16 @@ const cardController = {
 
     res.json(await useDto(ResponseCardDto, updatedCard));
   },
+
+  delete: async (req: AuthRequest, res: Response) => {
+    const card = await cardService.find(req.params.cardId);
+    if (card.owner.id !== req.user!.id) {
+      throw new AppNotFoundError("Card");
+    }
+    await cardService.delete(card);
+
+    res.sendStatus(204);
+  },
 };
 
 export default wrapAsync(cardController);

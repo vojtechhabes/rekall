@@ -47,6 +47,11 @@ class SetService extends BaseService {
     await em.persistAndFlush(set);
     return set;
   }
+
+  async delete(set: Set): Promise<void> {
+    const em = this.getEntityManager();
+    await em.removeAndFlush(set);
+  }
 }
 
 export default SetService;

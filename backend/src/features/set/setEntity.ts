@@ -12,10 +12,10 @@ class Set extends BaseEntity {
   @Property({ nullable: true })
   color: string | null = null;
 
-  @ManyToOne(() => Folder, { nullable: true })
+  @ManyToOne(() => Folder, { nullable: true, deleteRule: "cascade" })
   parentFolder: Folder | null = null;
 
-  @ManyToOne(() => User)
+  @ManyToOne(() => User, { deleteRule: "cascade" })
   owner!: User;
 }
 

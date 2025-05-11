@@ -101,6 +101,17 @@ const folderController = {
       })
     );
   },
+
+  delete: async (req: AuthRequest, res: Response) => {
+    const folder = await folderService.findById(req.params.folderId);
+    if (folder.owner.id !== req.user!.id) {
+      throw new AppNotFoundError("Folder");
+    }
+
+    await folderService.delete(folder);
+
+    res.sendStatus(204);
+  },
 };
 
 export default wrapAsync(folderController);

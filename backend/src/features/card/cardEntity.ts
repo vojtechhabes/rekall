@@ -15,10 +15,10 @@ class Card extends BaseEntity {
   @Property()
   order!: number;
 
-  @ManyToOne(() => Set)
+  @ManyToOne(() => Set, { deleteRule: "cascade" })
   set!: Set;
 
-  @ManyToOne(() => User)
+  @ManyToOne(() => User, { deleteRule: "cascade" })
   owner!: User;
 }
 

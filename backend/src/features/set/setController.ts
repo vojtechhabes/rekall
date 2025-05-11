@@ -79,6 +79,16 @@ const setController = {
       })
     );
   },
+
+  delete: async (req: AuthRequest, res: Response) => {
+    const set = await setService.find(req.params.setId);
+    if (set.owner.id !== req.user!.id) {
+      throw new AppNotFoundError("Set");
+    }
+
+    await setService.delete(set);
+    res.sendStatus(204);
+  },
 };
 
 export default wrapAsync(setController);

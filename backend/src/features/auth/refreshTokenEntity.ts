@@ -8,7 +8,7 @@ class RefreshToken extends BaseEntity {
   @Unique()
   tokenHash!: string;
 
-  @ManyToOne(() => User)
+  @ManyToOne(() => User, { deleteRule: "cascade" })
   user!: User;
 
   @Property()

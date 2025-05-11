@@ -46,6 +46,11 @@ class FolderService extends BaseService {
     await em.persistAndFlush(folder);
     return folder;
   }
+
+  async delete(folder: Folder): Promise<void> {
+    const em = this.getEntityManager();
+    await em.removeAndFlush(folder);
+  }
 }
 
 export default FolderService;

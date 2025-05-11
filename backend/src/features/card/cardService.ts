@@ -81,6 +81,19 @@ class CardService extends BaseService {
     await em.persistAndFlush(card);
     return card;
   }
+
+  async delete(card: Card): Promise<void> {
+    const em = this.getEntityManager();
+    const cards = await em.find(Card, { set: card.set.id });
+
+    for (const c of cards) {
+      if (c.order > card.order) {
+        c.order -= 1;
+      }
+    }
+
+    await em.removeAndFlush(card);
+  }
 }
 
 export default CardService;
