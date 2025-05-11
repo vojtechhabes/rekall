@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Button from "./Button";
 import Modal, { ModalHandle } from "./Modal";
 import Textarea from "./Textarea";
@@ -17,6 +17,14 @@ const Card = ({ setId, cardId, frontText, backText, size }: SmallCardProps) => {
   const { updateCard } = useContent();
 
   const [cardFlipped, setCardFlipped] = useState(false);
+  const [animateFlip, setAnimateFlip] = useState(true);
+
+  useEffect(() => {
+    setAnimateFlip(false);
+    setCardFlipped(false);
+    const timer = setTimeout(() => setAnimateFlip(true), 50);
+    return () => clearTimeout(timer);
+  }, [cardId]);
 
   const updateCardModalRef = useRef<ModalHandle>(null);
 
@@ -35,8 +43,13 @@ const Card = ({ setId, cardId, frontText, backText, size }: SmallCardProps) => {
   return (
     <>
       <article
-        className={`card ${cardFlipped ? "card--flipped" : ""} card--${size}`}
-        onClick={() => setCardFlipped(!cardFlipped)}
+        className={`card ${cardFlipped ? "card--flipped" : ""} ${
+          !animateFlip ? "card--no-animation" : ""
+        } card--${size}`}
+        onClick={() => {
+          setAnimateFlip(true);
+          setCardFlipped(!cardFlipped);
+        }}
       >
         <div className="card__content">
           <section className="card__front">

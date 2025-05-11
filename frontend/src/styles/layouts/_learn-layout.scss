@@ -32,6 +32,7 @@
     height: 100%;
     background-color: var(--color-primary);
     border-radius: $br-normal;
+    transition: width 0.2s ease-in-out;
   }
 
   &__actions {
@@ -41,6 +42,13 @@
 
   &__card-actions {
     @include flex-row-small;
+  }
+
+  &__box {
+    @include box;
+    @include flex-column-large;
+    margin: auto;
+    width: fit-content;
   }
 }
 

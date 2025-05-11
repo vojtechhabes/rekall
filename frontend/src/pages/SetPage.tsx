@@ -88,7 +88,7 @@ const SetPage = () => {
             icon="school"
             format="large"
             color="primary"
-            to="/set/learn"
+            to={`/set/${setId}/learn`}
           />
         </section>
 

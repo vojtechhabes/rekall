@@ -1,31 +1,252 @@
 import Button from "../components/design/Button";
 import Header from "../components/design/Header";
 import Card from "../components/design/Card";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router";
+import { useContent } from "../contexts/ContentContext";
+import { ResponseSetDto } from "../dtos/setDtos";
+import { ResponseCardDto } from "../dtos/cardDtos";
+import useAsync from "../utils/useAsyncHook";
+
+enum LearningMode {
+  Sort,
+  View,
+}
 
 const LearnSet = () => {
+  const { setId } = useParams();
+  const { sets, cards, fetchSet, fetchCards } = useContent();
+
+  const [currentSet, setCurrentSet] = useState<ResponseSetDto | null>(
+    sets.get(setId!) || null
+  );
+  const [currentCards, setCurrentCards] = useState<ResponseCardDto[] | null>(
+    cards.get(setId!) || null
+  );
+
+  const [queue, setQueue] = useState<ResponseCardDto[]>([]);
+  const [currentCardIndex, setCurrentCardIndex] = useState(0);
+  const [stillLearning, setStillLearning] = useState<ResponseCardDto[]>([]);
+  const [learned, setLearned] = useState<ResponseCardDto[]>([]);
+
+  const [learningMode, setLearningMode] = useState(LearningMode.Sort);
+
+  const handleFetchSet = useAsync(async () => {
+    const set = await fetchSet(setId!);
+    setCurrentSet(set);
+  });
+
+  const handleFetchCards = useAsync(async () => {
+    const cards = await fetchCards(setId!);
+    setCurrentCards(cards);
+  });
+
+  const handleNextCard = () => {
+    setCurrentCardIndex(currentCardIndex + 1);
+  };
+
+  const handlePreviousCard = () => {
+    if (currentCardIndex > 0) {
+      setCurrentCardIndex(currentCardIndex - 1);
+    }
+  };
+
+  const handleLearned = () => {
+    setLearned((prev) => [...prev, queue[currentCardIndex]]);
+    handleNextCard();
+  };
+
+  const handleStillLearning = () => {
+    setStillLearning((prev) => [...prev, queue[currentCardIndex]]);
+    handleNextCard();
+  };
+
+  const handleResetLearning = () => {
+    setStillLearning([]);
+    setLearned([]);
+    setQueue(currentCards!);
+    setCurrentCardIndex(0);
+  };
+
+  const handleKeepLearning = () => {
+    setQueue(stillLearning);
+    setStillLearning([]);
+    setCurrentCardIndex(0);
+  };
+
+  useEffect(() => {
+    setCurrentSet(sets.get(setId!) || null);
+  }, [setId, sets]);
+
+  useEffect(() => {
+    setCurrentCards(cards.get(setId!) || null);
+    setQueue(cards.get(setId!) || []);
+  }, [setId, cards]);
+
+  useEffect(() => {
+    if (!currentSet) {
+      handleFetchSet.execute();
+    }
+  }, [currentSet]);
+
+  useEffect(() => {
+    if (!currentCards) {
+      handleFetchCards.execute();
+    }
+  }, [currentCards]);
   return (
     <>
-      <Header title="Example set" backLink="/set" />
-      <main className="learn-layout">
-        <section className="learn-layout__progress-container">
-          <div className="learn-layout__progress">
-            <div
-              className="learn-layout__progress-bar"
-              style={{ width: "10%" }}
-            ></div>
-          </div>
-          <p className="learn-layout__progress-text">1/10</p>
-        </section>
-        <Card frontText="Front text" backText="Back text" size="large" />
-        <section className="learn-layout__actions">
-          <Button icon="undo" format="normal" color="background" />
-          <section className="learn-layout__card-actions">
-            <Button icon="close" format="normal" color="danger" />
-            <Button icon="done" format="normal" color="success" />
+      <Header title={currentSet?.name} backLink={`/set/${setId}`} />
+
+      {(handleFetchSet.loading || handleFetchCards.loading) && (
+        <main className="normal-layout">
+          <article className="normal-layout__group">
+            <p className="note">Loading...</p>
+          </article>
+        </main>
+      )}
+
+      {(handleFetchSet.error || handleFetchCards.error) && (
+        <main className="normal-layout">
+          <article className="normal-layout__box">
+            <h2 className="heading heading--medium">Something went wrong</h2>
+            {handleFetchSet.error && (
+              <p className="note">{handleFetchSet.error.message}</p>
+            )}
+            {handleFetchCards.error && (
+              <p className="note">{handleFetchCards.error.message}</p>
+            )}
+          </article>
+        </main>
+      )}
+
+      {currentCards && queue.length > 0 && (
+        <main className="learn-layout">
+          <section className="learn-layout__progress-container">
+            <div className="learn-layout__progress">
+              <div
+                className="learn-layout__progress-bar"
+                style={{
+                  width: `${
+                    (Math.abs(queue.length - currentCards.length) +
+                      currentCardIndex) /
+                    (currentCards.length / 100)
+                  }%`,
+                }}
+              ></div>
+            </div>
+            <p className="learn-layout__progress-text">
+              {Math.min(
+                Math.abs(queue.length - currentCards.length) +
+                  currentCardIndex +
+                  1,
+                currentCards.length
+              )}
+              /{currentCards.length}
+            </p>
           </section>
-          <Button icon="more_vert" format="normal" color="background" />
-        </section>
-      </main>
+          {currentCardIndex >= queue.length ? (
+            <article className="learn-layout__box">
+              {learningMode === LearningMode.View ||
+              stillLearning.length === 0 ? (
+                <>
+                  <h2 className="heading heading--medium">Great job!</h2>
+                  <p className="note">
+                    You have learned all {currentCards.length} cards in this
+                    set.
+                  </p>
+                  <section className="actions">
+                    <Button
+                      icon="refresh"
+                      format="normal"
+                      color="primary"
+                      label="Learn again"
+                      onClick={handleResetLearning}
+                    />
+                  </section>
+                </>
+              ) : (
+                <>
+                  <h2 className="heading heading--medium">Almost there!</h2>
+                  <p className="note">
+                    You have learned {learned.length} cards and still need to
+                    learn {stillLearning.length} cards.
+                  </p>
+                  <section className="actions">
+                    <Button
+                      icon="refresh"
+                      format="normal"
+                      color="secondary"
+                      onClick={handleResetLearning}
+                    />
+                    <Button
+                      icon="arrow_forward"
+                      format="normal"
+                      color="primary"
+                      label="Keep learning"
+                      onClick={handleKeepLearning}
+                    />
+                  </section>
+                </>
+              )}
+            </article>
+          ) : (
+            <>
+              <Card
+                cardId={queue[currentCardIndex].id}
+                frontText={queue[currentCardIndex].front}
+                backText={queue[currentCardIndex].back}
+                setId={setId!}
+                size="large"
+              />
+              <section className="learn-layout__actions">
+                <Button icon="undo" format="normal" color="background" />
+                <section className="learn-layout__card-actions">
+                  {learningMode === LearningMode.View ? (
+                    <>
+                      <Button
+                        icon="arrow_back"
+                        format="normal"
+                        color="secondary"
+                        onClick={handlePreviousCard}
+                      />
+                      <Button
+                        icon={
+                          currentCardIndex === queue.length - 1
+                            ? "done"
+                            : "arrow_forward"
+                        }
+                        format="normal"
+                        color="secondary"
+                        onClick={handleNextCard}
+                      />
+                    </>
+                  ) : (
+                    <>
+                      <p className="note">{stillLearning.length}</p>
+                      <Button
+                        icon="close"
+                        format="normal"
+                        color="danger"
+                        onClick={handleStillLearning}
+                      />
+                      <Button
+                        icon="done"
+                        format="normal"
+                        color="success"
+                        onClick={handleLearned}
+                      />
+                      <p className="note">{learned.length}</p>
+                    </>
+                  )}
+                </section>
+
+                <Button icon="more_vert" format="normal" color="background" />
+              </section>
+            </>
+          )}
+        </main>
+      )}
     </>
   );
 };
