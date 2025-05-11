@@ -14,8 +14,15 @@ import SortableCard from "../components/design/SortableCard";
 
 const EditSet = () => {
   const { setId } = useParams();
-  const { sets, cards, fetchSet, fetchCards, createCard, updateCard } =
-    useContent();
+  const {
+    sets,
+    cards,
+    fetchSet,
+    fetchCards,
+    createCard,
+    updateCard,
+    deleteCard,
+  } = useContent();
 
   const newCardModalRef = useRef<ModalHandle>(null);
 
@@ -56,6 +63,16 @@ const EditSet = () => {
     {
       successMessage: "Card created",
       loadingMessage: "Creating card...",
+    }
+  );
+
+  const handleDeleteCard = useAsync(
+    async (cardId: string) => {
+      await deleteCard(setId!, cardId);
+    },
+    {
+      successMessage: "Card deleted",
+      loadingMessage: "Deleting card...",
     }
   );
 
@@ -205,6 +222,9 @@ const EditSet = () => {
                         back={card.back}
                         index={index}
                         onUpdate={handleDebounceUpdateCard}
+                        onDelete={() => {
+                          handleDeleteCard.execute(card.id);
+                        }}
                         onAddAfter={() => {
                           setAddOrder(index + 1);
                           newCardModalRef.current?.open();

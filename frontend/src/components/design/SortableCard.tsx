@@ -8,7 +8,7 @@ interface SortableCardProps {
   front: string;
   back: string;
   onUpdate: (e: React.ChangeEvent<HTMLTextAreaElement>, id: string) => void;
-  onDelete?: (id: string) => void;
+  onDelete: (id: string) => void;
   onAddAfter: () => void;
   index: number;
 }
@@ -53,14 +53,12 @@ const SortableCard = ({
           onChange={(e) => onUpdate(e, id)}
         />
         <section className="cards-edit-list__actions">
-          {onDelete && (
-            <Button
-              format="normal"
-              color="secondary"
-              icon="delete"
-              onClick={() => onDelete(id)}
-            />
-          )}
+          <Button
+            format="normal"
+            color="secondary"
+            icon="delete"
+            onClick={() => onDelete(id)}
+          />
           <Button
             format="normal"
             color="secondary"

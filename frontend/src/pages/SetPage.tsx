@@ -2,17 +2,25 @@ import Button from "../components/design/Button";
 import Header from "../components/design/Header";
 import Input from "../components/design/Input";
 import Card from "../components/design/Card";
-import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate, useParams } from "react-router";
 import { useContent } from "../contexts/ContentContext";
 import { ResponseSetDto } from "../dtos/setDtos";
 import useAsync from "../utils/useAsyncHook";
 import { ResponseCardDto } from "../dtos/cardDtos";
-import ButtonListModal from "../components/design/ButtonListModal";
+import ButtonListModal, {
+  ButtonListModalHandle,
+} from "../components/design/ButtonListModal";
+import Modal, { ModalHandle } from "../components/design/Modal";
 
 const SetPage = () => {
   const { setId } = useParams();
-  const { sets, cards, fetchSet, updateSet, fetchCards } = useContent();
+  const { sets, cards, fetchSet, updateSet, fetchCards, deleteSet } =
+    useContent();
+  const navigate = useNavigate();
+
+  const deleteConfirmModalRef = useRef<ModalHandle>(null);
+  const setDetailsModalRef = useRef<ButtonListModalHandle>(null);
 
   const [currentSet, setCurrentSet] = useState<ResponseSetDto | null>(
     sets.get(setId!) || null
@@ -44,6 +52,22 @@ const SetPage = () => {
     {
       successMessage: "Set updated",
       loadingMessage: "Updating set...",
+    }
+  );
+
+  const handleDeleteSet = useAsync(
+    async () => {
+      const parentFolderId = currentSet?.parentFolderId;
+      await deleteSet(setId!);
+      if (parentFolderId) {
+        navigate("/folder/" + parentFolderId);
+      } else {
+        navigate("/");
+      }
+    },
+    {
+      successMessage: "Set deleted",
+      loadingMessage: "Deleting set...",
     }
   );
 
@@ -83,12 +107,17 @@ const SetPage = () => {
             activator={
               <Button icon="more_vert" format="large" color="secondary" />
             }
+            ref={setDetailsModalRef}
             title="Set options"
             description="Manage details of your set."
             items={[
               {
                 label: "Delete",
                 icon: "delete",
+                onClick: () => {
+                  setDetailsModalRef.current?.close();
+                  deleteConfirmModalRef.current?.open();
+                },
               },
               {
                 label: "Edit cards",
@@ -103,6 +132,23 @@ const SetPage = () => {
             color="primary"
             to={`/set/${setId}/learn`}
           />
+
+          <Modal ref={deleteConfirmModalRef}>
+            <h3 className="heading heading--large">Delete set</h3>
+            <p className="note">
+              Are you sure you want to delete this set? This action cannot be
+              undone.
+            </p>
+            <section className="actions">
+              <Button
+                color="danger"
+                format="normal"
+                icon="delete"
+                label="Delete"
+                onClick={handleDeleteSet.execute}
+              />
+            </section>
+          </Modal>
         </section>
 
         {(handleFetchSet.loading || handleFetchCards.loading) && (

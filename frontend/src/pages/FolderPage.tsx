@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { Link } from "react-router";
 import Folder from "../components/design/Folder";
 import Header from "../components/design/Header";
@@ -24,7 +24,9 @@ const FolderPage = () => {
     fetchFolderContent,
     fetchFolderPath,
     updateFolder,
+    deleteFolder,
   } = useContent();
+  const navigate = useNavigate();
 
   const [currentFolder, setCurrentFolder] = useState<ResponseFolderDto | null>(
     folders.get(folderId!) || null
@@ -37,6 +39,7 @@ const FolderPage = () => {
 
   const folderDetailsModalRef = useRef<ButtonListModalHandle>(null);
   const editFolderModalRef = useRef<ModalHandle>(null);
+  const deleteConfirmModalRef = useRef<ModalHandle>(null);
 
   const handleFetchFolder = useAsync(async () => {
     const folder = await fetchFolder(folderId!);
@@ -69,6 +72,22 @@ const FolderPage = () => {
     {
       successMessage: "Folder updated",
       loadingMessage: "Updating folder...",
+    }
+  );
+
+  const handleDeleteFolder = useAsync(
+    async () => {
+      const parentFolderId = currentFolder?.parentFolderId;
+      await deleteFolder(folderId!);
+      if (parentFolderId) {
+        navigate("/folder/" + parentFolderId);
+      } else {
+        navigate("/");
+      }
+    },
+    {
+      successMessage: "Folder deleted",
+      loadingMessage: "Deleting folder...",
     }
   );
 
@@ -153,6 +172,10 @@ const FolderPage = () => {
                   {
                     label: "Delete",
                     icon: "delete",
+                    onClick: () => {
+                      folderDetailsModalRef.current?.close();
+                      deleteConfirmModalRef.current?.open();
+                    },
                   },
                   {
                     label: "Edit",
@@ -201,6 +224,23 @@ const FolderPage = () => {
                     />
                   </section>
                 </form>
+              </Modal>
+
+              <Modal ref={deleteConfirmModalRef}>
+                <h3 className="heading heading--large">Delete folder</h3>
+                <p className="note">
+                  Are you sure you want to delete this folder? This action
+                  cannot be undone.
+                </p>
+                <section className="actions">
+                  <Button
+                    color="danger"
+                    format="normal"
+                    icon="delete"
+                    label="Delete"
+                    onClick={handleDeleteFolder.execute}
+                  />
+                </section>
               </Modal>
             </div>
           </section>

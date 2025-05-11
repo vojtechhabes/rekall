@@ -29,10 +29,12 @@ interface ContentContextProps {
   fetchFolderPath: (
     folder: ResponseFolderDto | null
   ) => Promise<ResponseFolderDto[] | undefined>;
+  deleteFolder: (folderId: string) => Promise<void>;
 
   fetchSet: (setId: string) => Promise<ResponseSetDto>;
   createSet: (data: CreateSetDto) => Promise<ResponseSetDto>;
   updateSet: (setId: string, data: UpdateSetDto) => Promise<ResponseSetDto>;
+  deleteSet: (setId: string) => Promise<void>;
 
   fetchCards: (setId: string) => Promise<ResponseCardDto[]>;
   createCard: (setId: string, data: CreateCardDto) => Promise<void>;
@@ -41,6 +43,7 @@ interface ContentContextProps {
     cardId: string,
     data: UpdateCardDto
   ) => Promise<ResponseCardDto>;
+  deleteCard: (setId: string, cardId: string) => Promise<void>;
 }
 
 const ContentContext = createContext<ContentContextProps | null>(null);
@@ -255,6 +258,84 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
     return card;
   };
 
+  const deleteFolder = async (folderId: string): Promise<void> => {
+    const folder = folders.get(folderId);
+    const parentFolderId = folder?.parentFolderId || "root";
+
+    await apiRequest<void>(`/folder/${folderId}`, "DELETE");
+
+    setFolders((prev) => {
+      const newFolders = new Map(prev);
+      newFolders.delete(folderId);
+      return newFolders;
+    });
+
+    setFolderContents((prev) => {
+      const newFolderContents = new Map(prev);
+      const parentContent = newFolderContents.get(parentFolderId);
+
+      if (parentContent) {
+        parentContent.folders = parentContent.folders.filter(
+          (f) => f.id !== folderId
+        );
+        newFolderContents.set(parentFolderId, parentContent);
+      }
+
+      newFolderContents.delete(folderId);
+
+      return newFolderContents;
+    });
+  };
+
+  const deleteSet = async (setId: string): Promise<void> => {
+    const set = sets.get(setId);
+    const parentFolderId = set?.parentFolderId || "root";
+
+    await apiRequest<void>(`/set/${setId}`, "DELETE");
+
+    setSets((prev) => {
+      const newSets = new Map(prev);
+      newSets.delete(setId);
+      return newSets;
+    });
+
+    setFolderContents((prev) => {
+      const newFolderContents = new Map(prev);
+      const parentContent = newFolderContents.get(parentFolderId);
+
+      if (parentContent) {
+        parentContent.sets = parentContent.sets.filter((s) => s.id !== setId);
+        newFolderContents.set(parentFolderId, parentContent);
+      }
+
+      return newFolderContents;
+    });
+
+    setCards((prev) => {
+      const newCards = new Map(prev);
+      newCards.delete(setId);
+      return newCards;
+    });
+  };
+
+  const deleteCard = async (setId: string, cardId: string): Promise<void> => {
+    await apiRequest<void>(`/card/${cardId}`, "DELETE");
+
+    setCards((prev) => {
+      const newCards = new Map(prev);
+      const setCards = newCards.get(setId);
+
+      if (setCards) {
+        newCards.set(
+          setId,
+          setCards.filter((card) => card.id !== cardId)
+        );
+      }
+
+      return newCards;
+    });
+  };
+
   return (
     <ContentContext.Provider
       value={{
@@ -268,14 +349,17 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
         createFolder,
         updateFolder,
         fetchFolderPath,
+        deleteFolder,
 
         fetchSet,
         createSet,
         updateSet,
+        deleteSet,
 
         fetchCards,
         createCard,
         updateCard,
+        deleteCard,
       }}
     >
       {children}
