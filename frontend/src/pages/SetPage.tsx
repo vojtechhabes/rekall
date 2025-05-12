@@ -58,12 +58,12 @@ const SetPage = () => {
   const handleDeleteSet = useAsync(
     async () => {
       const parentFolderId = currentSet?.parentFolderId;
-      await deleteSet(setId!);
       if (parentFolderId) {
         navigate("/folder/" + parentFolderId);
       } else {
         navigate("/");
       }
+      await deleteSet(setId!);
     },
     {
       successMessage: "Set deleted",

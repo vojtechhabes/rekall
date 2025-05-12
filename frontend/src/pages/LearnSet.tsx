@@ -132,6 +132,26 @@ const LearnSet = () => {
         </main>
       )}
 
+      {currentCards && queue.length === 0 && (
+        <main className="normal-layout">
+          <article className="normal-layout__box">
+            <h2 className="heading heading--medium">No cards to learn</h2>
+            <p className="note">
+              There are no cards in this set. Please add some cards to learn.
+            </p>
+            <section className="actions">
+              <Button
+                icon="edit"
+                format="normal"
+                color="primary"
+                label="Edit set"
+                to={`/set/${setId}/edit`}
+              />
+            </section>
+          </article>
+        </main>
+      )}
+
       {currentCards && queue.length > 0 && (
         <main className="learn-layout">
           <section className="learn-layout__progress-container">

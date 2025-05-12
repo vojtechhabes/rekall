@@ -78,12 +78,12 @@ const FolderPage = () => {
   const handleDeleteFolder = useAsync(
     async () => {
       const parentFolderId = currentFolder?.parentFolderId;
-      await deleteFolder(folderId!);
       if (parentFolderId) {
         navigate("/folder/" + parentFolderId);
       } else {
         navigate("/");
       }
+      await deleteFolder(folderId!);
     },
     {
       successMessage: "Folder deleted",
