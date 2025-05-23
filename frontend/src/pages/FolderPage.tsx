@@ -15,6 +15,7 @@ import ButtonListModal, {
 import Modal, { ModalHandle } from "../components/design/Modal";
 import Input from "../components/design/Input";
 import EmojiPicker from "../components/design/EmojiPicker";
+import ColorSelect from "../components/ColorSelect";
 
 const FolderPage = () => {
   const { folderId } = useParams();
@@ -45,6 +46,9 @@ const FolderPage = () => {
   const [selectedEmoji, setSelectedEmoji] = useState<string | null>(
     currentFolder?.emoji || null
   );
+  const [selectedColor, setSelectedColor] = useState<string | null>(
+    currentFolder?.color || null
+  );
 
   const handleFetchFolder = useAsync(async () => {
     const folder = await fetchFolder(folderId!);
@@ -67,9 +71,12 @@ const FolderPage = () => {
       const form = e.currentTarget as HTMLFormElement;
       const formData = new FormData(form);
       const name = formData.get("name") as string;
-      const color = (formData.get("color") || null) as string | null;
 
-      await updateFolder(folderId!, { name, color, emoji: selectedEmoji });
+      await updateFolder(folderId!, {
+        name,
+        color: selectedColor,
+        emoji: selectedEmoji,
+      });
 
       editFolderModalRef.current?.close();
     },
@@ -220,12 +227,9 @@ const FolderPage = () => {
                       defaultValue={currentFolder.name || ""}
                     />
                   </div>
-                  <Input
-                    type="text"
-                    name="color"
-                    label="Color"
-                    icon="palette"
-                    defaultValue={currentFolder.color || ""}
+                  <ColorSelect
+                    selectedColor={selectedColor}
+                    onColorSelect={setSelectedColor}
                   />
                   <section className="actions">
                     <Button

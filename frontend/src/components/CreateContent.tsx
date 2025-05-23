@@ -8,6 +8,7 @@ import { useContent } from "../contexts/ContentContext";
 import useAsync from "../utils/useAsyncHook";
 import Input from "../components/design/Input";
 import EmojiPicker from "../components/design/EmojiPicker";
+import ColorSelect from "./ColorSelect";
 
 interface CreateContentProps {
   folderId?: string;
@@ -19,6 +20,7 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
   const HeadingTag = `h${headingLevel}` as keyof JSX.IntrinsicElements;
 
   const [selectedEmoji, setSelectedEmoji] = useState<string | null>(null);
+  const [selectedColor, setSelectedColor] = useState<string | null>(null);
 
   const newContentModalRef = useRef<ButtonListModalHandle>(null);
   const newFolderModalRef = useRef<ModalHandle>(null);
@@ -30,12 +32,11 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
       const form = e.currentTarget as HTMLFormElement;
       const formData = new FormData(form);
       const name = formData.get("name") as string;
-      const color = (formData.get("color") as string) || null;
 
       await createFolder({
         name,
         emoji: selectedEmoji,
-        color,
+        color: selectedColor,
         parentFolderId: folderId || null,
       });
       newFolderModalRef.current?.close();
@@ -54,11 +55,10 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
       const form = e.currentTarget as HTMLFormElement;
       const formData = new FormData(form);
       const name = formData.get("name") as string;
-      const color = (formData.get("color") as string) || null;
 
       await createSet({
         name,
-        color,
+        color: selectedColor,
         parentFolderId: folderId || null,
       });
       newSetModalRef.current?.close();
@@ -109,7 +109,10 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
             />
             <Input type="text" name="name" label="Name" icon="title" required />
           </div>
-          <Input type="text" name="color" label="Color" icon="palette" />
+          <ColorSelect
+            selectedColor={selectedColor}
+            onColorSelect={setSelectedColor}
+          />
           <section className="actions">
             <Button
               type="submit"
@@ -128,7 +131,10 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
         <p className="note">Sets are used to organize your cards.</p>
         <form className="form" onSubmit={handleCreateSet.execute}>
           <Input type="text" name="name" label="Name" icon="title" required />
-          <Input type="text" name="color" label="Color" icon="palette" />
+          <ColorSelect
+            selectedColor={selectedColor}
+            onColorSelect={setSelectedColor}
+          />
           <section className="actions">
             <Button
               type="submit"

@@ -9,6 +9,44 @@
   }
 }
 
+.color-select {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: $sp-100;
+  overflow-x: auto;
+
+  &__button {
+    position: relative;
+    min-width: 1.7rem;
+    width: 1.7rem;
+    min-height: 1.7rem;
+    height: 1.7rem;
+    border-radius: $br-circle;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.25rem;
+      left: 0.25rem;
+      bottom: 0.25rem;
+      right: 0.25rem;
+      aspect-ratio: 1/1;
+      border-radius: 50%;
+      background-color: #ffffff;
+      transform: scale(0);
+      transition: opacity $transition-duration, transform $transition-duration;
+    }
+
+    &--active {
+      &::before {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  }
+}
+
 .emoji-picker {
   &__activator {
     padding: $sp-050 $sp-100;

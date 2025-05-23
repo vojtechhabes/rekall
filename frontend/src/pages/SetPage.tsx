@@ -12,6 +12,7 @@ import ButtonListModal, {
   ButtonListModalHandle,
 } from "../components/design/ButtonListModal";
 import Modal, { ModalHandle } from "../components/design/Modal";
+import ColorSelect from "../components/ColorSelect";
 
 const SetPage = () => {
   const { setId } = useParams();
@@ -27,6 +28,10 @@ const SetPage = () => {
   );
   const [currentCards, setCurrentCards] = useState<ResponseCardDto[] | null>(
     cards.get(setId!) || null
+  );
+
+  const [selectedColor, setSelectedColor] = useState<string | null>(
+    currentSet?.color || null
   );
 
   const handleFetchSet = useAsync(async () => {
@@ -45,9 +50,8 @@ const SetPage = () => {
       const form = e.currentTarget as HTMLFormElement;
       const formData = new FormData(form);
       const name = formData.get("name") as string;
-      const color = (formData.get("color") || null) as string | null;
 
-      await updateSet(setId!, { name, color });
+      await updateSet(setId!, { name, color: selectedColor });
     },
     {
       successMessage: "Set updated",
@@ -73,6 +77,7 @@ const SetPage = () => {
 
   useEffect(() => {
     setCurrentSet(sets.get(setId!) || null);
+    setSelectedColor(sets.get(setId!)?.color || null);
   }, [setId, sets]);
 
   useEffect(() => {
@@ -182,12 +187,9 @@ const SetPage = () => {
                     name="name"
                     defaultValue={currentSet.name}
                   />
-                  <Input
-                    label="Color"
-                    icon="palette"
-                    type="text"
-                    name="color"
-                    defaultValue={currentSet.color || ""}
+                  <ColorSelect
+                    selectedColor={selectedColor}
+                    onColorSelect={setSelectedColor}
                   />
                   <section className="actions">
                     <Button
