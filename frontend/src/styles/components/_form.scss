@@ -10,29 +10,41 @@
 }
 
 .emoji-picker {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  border: $stroke-width solid var(--color-container-stroke);
-  border-radius: $br-normal;
-  font-size: $fs-medium;
-
   &__activator {
-    width: 100%;
     padding: $sp-050 $sp-100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: $stroke-width solid var(--color-container-stroke);
+    border-radius: $br-normal;
+    font-size: $fs-medium;
+    transition: border-color $transition-duration;
+
+    &--active {
+      border-color: var(--color-primary);
+    }
   }
 
   &__popup-container {
-    position: absolute;
-    top: 50%;
-    left: calc(100% + #{$sp-050});
-    transform: translateY(-50%);
+    position: fixed;
+    top: 0;
+    left: 0;
     z-index: 10;
 
     em-emoji-picker {
-      height: 6rem;
+      --border-radius: #{$br-normal};
+      --category-icon-size: #{$fs-normal};
+      --color-border-over: rgba(0, 0, 0, 0.1);
+      --color-border: #{$color-normal-stroke};
+      --font-family: #{$font-family};
+      --font-size: #{$fs-normal};
+      --rgb-accent: 219, 219, 219;
+      --rgb-background: 22, 22, 22;
+      --rgb-color: 219, 219, 219;
+      --rgb-input: 63, 63, 63;
+      --shadow: none;
+      border: $stroke-width solid var(--color-normal-stroke);
+      height: 18rem;
     }
   }
 }

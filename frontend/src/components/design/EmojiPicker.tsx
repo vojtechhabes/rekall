@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Picker from "@emoji-mart/react";
 import data from "@emoji-mart/data";
 
@@ -14,16 +14,55 @@ const EmojiPicker = ({
   onEmojiSelect,
 }: EmojiPickerProps) => {
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [popupPosition, setPopupPosition] = useState({ top: 0, left: 0 });
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const pickerRef = useRef<HTMLDivElement>(null);
 
   const handleEmojiClick = (emoji: { native: string }) => {
     setShowEmojiPicker(false);
     onEmojiSelect(emoji.native);
   };
 
+  useEffect(() => {
+    if (showEmojiPicker && buttonRef.current) {
+      const buttonRect = buttonRef.current.getBoundingClientRect();
+      setPopupPosition({
+        top: buttonRect.bottom + window.scrollY + 8,
+        left: buttonRect.left + window.scrollX,
+      });
+    }
+  }, [showEmojiPicker]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        showEmojiPicker &&
+        buttonRef.current &&
+        pickerRef.current &&
+        !buttonRef.current.contains(event.target as Node) &&
+        !pickerRef.current.contains(event.target as Node)
+      ) {
+        setShowEmojiPicker(false);
+      }
+    };
+
+    if (showEmojiPicker) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showEmojiPicker]);
+
   return (
     <section className="emoji-picker">
       <button
-        className="emoji-picker__activator"
+        ref={buttonRef}
+        className={
+          "emoji-picker__activator" +
+          (showEmojiPicker ? " emoji-picker__activator--active" : "")
+        }
         type="button"
         onClick={() => setShowEmojiPicker(!showEmojiPicker)}
       >
@@ -31,14 +70,21 @@ const EmojiPicker = ({
       </button>
 
       {showEmojiPicker && (
-        <div className="emoji-picker__popup-container">
+        <div
+          ref={pickerRef}
+          className="emoji-picker__popup-container"
+          style={{
+            top: `${popupPosition.top}px`,
+            left: `${popupPosition.left}px`,
+          }}
+        >
           <Picker
             data={data}
             onEmojiSelect={handleEmojiClick}
             emojiButtonRadius="0.7rem"
             dynamicWidth={false}
             maxFrequentRows={2}
-            perLine={6}
+            perLine={7}
             previewPosition="none"
             skinTonePosition="none"
             theme="dark"
