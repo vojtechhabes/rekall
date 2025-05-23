@@ -6,7 +6,7 @@ import Set from "../components/design/Set";
 import Button from "../components/design/Button";
 import { useContent } from "../contexts/ContentContext";
 import useAsync from "../utils/useAsyncHook";
-import { useEffect, useRef, useState } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
 import { FolderContentDto, ResponseFolderDto } from "../dtos/folderDtos";
 import CreateContent from "../components/CreateContent";
 import ButtonListModal, {
@@ -42,7 +42,9 @@ const FolderPage = () => {
   const editFolderModalRef = useRef<ModalHandle>(null);
   const deleteConfirmModalRef = useRef<ModalHandle>(null);
 
-  const [selectedEmoji, setSelectedEmoji] = useState<string>("");
+  const [selectedEmoji, setSelectedEmoji] = useState<string | null>(
+    currentFolder?.emoji || null
+  );
 
   const handleFetchFolder = useAsync(async () => {
     const folder = await fetchFolder(folderId!);
@@ -86,6 +88,8 @@ const FolderPage = () => {
         navigate("/");
       }
       await deleteFolder(folderId!);
+
+      deleteConfirmModalRef.current?.close();
     },
     {
       successMessage: "Folder deleted",
@@ -95,7 +99,7 @@ const FolderPage = () => {
 
   useEffect(() => {
     setCurrentFolder(folders.get(folderId!) || null);
-    setSelectedEmoji(folders.get(folderId!)?.emoji || "📁");
+    setSelectedEmoji(folders.get(folderId!)?.emoji || null);
   }, [folderId, folders]);
   useEffect(() => {
     setCurrentFolderContent(folderContents.get(folderId!) || null);
@@ -142,7 +146,14 @@ const FolderPage = () => {
         )}
 
         {currentFolder && currentFolderPath && (
-          <section className="folder-navigation">
+          <section
+            className="folder-navigation"
+            style={
+              currentFolder.color
+                ? ({ "--custom-color": currentFolder.color } as CSSProperties)
+                : {}
+            }
+          >
             <nav>
               <ul className="folder-navigation__path-list">
                 <li className="folder-navigation__path-item">
@@ -166,7 +177,7 @@ const FolderPage = () => {
               <ButtonListModal
                 headingLevel={3}
                 activator={
-                  <Button icon="more_vert" format="small" color="background" />
+                  <Button icon="more_vert" format="small" color="transparent" />
                 }
                 ref={folderDetailsModalRef}
                 title="Folder options"
@@ -198,8 +209,7 @@ const FolderPage = () => {
                   <div className="form__group">
                     <EmojiPicker
                       selectedEmoji={selectedEmoji}
-                      defaultEmoji="📁"
-                      onEmojiSelect={(emoji) => setSelectedEmoji(emoji)}
+                      onEmojiSelect={setSelectedEmoji}
                     />
                     <Input
                       type="text"

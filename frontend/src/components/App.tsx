@@ -32,6 +32,7 @@ const App = () => {
                 },
               },
               duration: 3000,
+              position: "bottom-center",
             }}
           />
           <Router />

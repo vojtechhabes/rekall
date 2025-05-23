@@ -1,11 +1,12 @@
 import { useState, useRef, useEffect } from "react";
 import Picker from "@emoji-mart/react";
 import data from "@emoji-mart/data";
+import Button from "./Button";
 
 interface EmojiPickerProps {
-  selectedEmoji: string;
+  selectedEmoji: string | null;
   defaultEmoji?: string;
-  onEmojiSelect: (emoji: string) => void;
+  onEmojiSelect: (emoji: string | null) => void;
 }
 
 const EmojiPicker = ({
@@ -18,9 +19,9 @@ const EmojiPicker = ({
   const buttonRef = useRef<HTMLButtonElement>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
 
-  const handleEmojiClick = (emoji: { native: string }) => {
+  const handleEmojiClick = (emoji: { native: string } | null) => {
     setShowEmojiPicker(false);
-    onEmojiSelect(emoji.native);
+    onEmojiSelect(emoji ? emoji.native : null);
   };
 
   useEffect(() => {
@@ -78,6 +79,15 @@ const EmojiPicker = ({
             left: `${popupPosition.left}px`,
           }}
         >
+          <Button
+            icon="refresh"
+            format="normal"
+            color="primary"
+            onClick={() => {
+              setShowEmojiPicker(false);
+              onEmojiSelect(null);
+            }}
+          />
           <Picker
             data={data}
             onEmojiSelect={handleEmojiClick}

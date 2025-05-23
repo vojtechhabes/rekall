@@ -31,6 +31,13 @@
     left: 0;
     z-index: 10;
 
+    .button {
+      position: absolute;
+      bottom: $sp-200;
+      right: $sp-200;
+      z-index: 20;
+    }
+
     em-emoji-picker {
       --border-radius: #{$br-normal};
       --category-icon-size: #{$fs-normal};

@@ -18,7 +18,7 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
   const { createFolder, createSet } = useContent();
   const HeadingTag = `h${headingLevel}` as keyof JSX.IntrinsicElements;
 
-  const [selectedEmoji, setSelectedEmoji] = useState<string>("");
+  const [selectedEmoji, setSelectedEmoji] = useState<string | null>(null);
 
   const newContentModalRef = useRef<ButtonListModalHandle>(null);
   const newFolderModalRef = useRef<ModalHandle>(null);
@@ -105,8 +105,7 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
           <div className="form__group">
             <EmojiPicker
               selectedEmoji={selectedEmoji}
-              defaultEmoji="📁"
-              onEmojiSelect={(emoji) => setSelectedEmoji(emoji)}
+              onEmojiSelect={setSelectedEmoji}
             />
             <Input type="text" name="name" label="Name" icon="title" required />
           </div>

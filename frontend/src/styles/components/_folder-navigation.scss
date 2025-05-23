@@ -1,10 +1,25 @@
 @use "../base/variables" as *;
 @use "../mixins/flex-boxes" as *;
+@use "../mixins/box" as *;
 
 .folder-navigation {
-  display: flex;
-  flex-direction: column;
-  gap: $sp-100;
+  --custom-color: var(--color-container);
+  --background-color: color-mix(
+    in srgb,
+    var(--color-container) 86%,
+    var(--custom-color) 14%
+  );
+  --stroke-color: color-mix(
+    in srgb,
+    var(--color-normal-stroke) 100%,
+    var(--custom-color) 16%
+  );
+
+  @include box;
+  @include flex-column-normal;
+
+  background-color: var(--background-color);
+  border-color: var(--stroke-color);
 
   &__path-list {
     @include flex-row-small;
@@ -28,5 +43,8 @@
 
   &__title-container {
     @include flex-row-small;
+    .button {
+      margin-top: $sp-050;
+    }
   }
 }
