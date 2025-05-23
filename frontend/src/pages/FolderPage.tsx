@@ -14,6 +14,7 @@ import ButtonListModal, {
 } from "../components/design/ButtonListModal";
 import Modal, { ModalHandle } from "../components/design/Modal";
 import Input from "../components/design/Input";
+import EmojiPicker from "../components/design/EmojiPicker";
 
 const FolderPage = () => {
   const { folderId } = useParams();
@@ -41,6 +42,8 @@ const FolderPage = () => {
   const editFolderModalRef = useRef<ModalHandle>(null);
   const deleteConfirmModalRef = useRef<ModalHandle>(null);
 
+  const [selectedEmoji, setSelectedEmoji] = useState<string>("");
+
   const handleFetchFolder = useAsync(async () => {
     const folder = await fetchFolder(folderId!);
     setCurrentFolder(folder);
@@ -63,9 +66,8 @@ const FolderPage = () => {
       const formData = new FormData(form);
       const name = formData.get("name") as string;
       const color = (formData.get("color") || null) as string | null;
-      const emoji = (formData.get("emoji") || null) as string | null;
 
-      await updateFolder(folderId!, { name, color, emoji });
+      await updateFolder(folderId!, { name, color, emoji: selectedEmoji });
 
       editFolderModalRef.current?.close();
     },
@@ -93,6 +95,7 @@ const FolderPage = () => {
 
   useEffect(() => {
     setCurrentFolder(folders.get(folderId!) || null);
+    setSelectedEmoji(folders.get(folderId!)?.emoji || "📁");
   }, [folderId, folders]);
   useEffect(() => {
     setCurrentFolderContent(folderContents.get(folderId!) || null);
@@ -192,21 +195,21 @@ const FolderPage = () => {
                 <h3 className="heading heading--large">Edit folder</h3>
                 <p className="note">Edit the details of your folder.</p>
                 <form className="form" onSubmit={handleUpdateFolder.execute}>
-                  <Input
-                    type="text"
-                    name="name"
-                    label="Name"
-                    icon="title"
-                    required
-                    defaultValue={currentFolder.name}
-                  />
-                  <Input
-                    type="text"
-                    name="emoji"
-                    label="Emoji"
-                    icon="emoji_emotions"
-                    defaultValue={currentFolder.emoji || ""}
-                  />
+                  <div className="form__group">
+                    <EmojiPicker
+                      selectedEmoji={selectedEmoji}
+                      defaultEmoji="📁"
+                      onEmojiSelect={(emoji) => setSelectedEmoji(emoji)}
+                    />
+                    <Input
+                      type="text"
+                      name="name"
+                      label="Name"
+                      icon="title"
+                      required
+                      defaultValue={currentFolder.name || ""}
+                    />
+                  </div>
                   <Input
                     type="text"
                     name="color"

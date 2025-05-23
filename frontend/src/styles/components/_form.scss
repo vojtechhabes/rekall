@@ -3,6 +3,38 @@
 
 .form {
   @include flex-column-normal;
+
+  &__group {
+    @include flex-row-normal;
+  }
+}
+
+.emoji-picker {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: $stroke-width solid var(--color-container-stroke);
+  border-radius: $br-normal;
+  font-size: $fs-medium;
+
+  &__activator {
+    width: 100%;
+    padding: $sp-050 $sp-100;
+  }
+
+  &__popup-container {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + #{$sp-050});
+    transform: translateY(-50%);
+    z-index: 10;
+
+    em-emoji-picker {
+      height: 6rem;
+    }
+  }
 }
 
 .input-container {
@@ -13,6 +45,7 @@
   background-color: var(--color-container);
   transition: border-color $transition-duration;
   cursor: text;
+  width: 100%;
 
   &:focus-within {
     border-color: var(--color-primary);

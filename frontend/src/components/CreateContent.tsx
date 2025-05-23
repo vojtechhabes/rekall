@@ -3,10 +3,11 @@ import Modal, { ModalHandle } from "../components/design/Modal";
 import ButtonListModal, {
   ButtonListModalHandle,
 } from "../components/design/ButtonListModal";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useContent } from "../contexts/ContentContext";
 import useAsync from "../utils/useAsyncHook";
 import Input from "../components/design/Input";
+import EmojiPicker from "../components/design/EmojiPicker";
 
 interface CreateContentProps {
   folderId?: string;
@@ -16,6 +17,8 @@ interface CreateContentProps {
 const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
   const { createFolder, createSet } = useContent();
   const HeadingTag = `h${headingLevel}` as keyof JSX.IntrinsicElements;
+
+  const [selectedEmoji, setSelectedEmoji] = useState<string>("");
 
   const newContentModalRef = useRef<ButtonListModalHandle>(null);
   const newFolderModalRef = useRef<ModalHandle>(null);
@@ -27,16 +30,17 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
       const form = e.currentTarget as HTMLFormElement;
       const formData = new FormData(form);
       const name = formData.get("name") as string;
-      const emoji = (formData.get("emoji") as string) || null;
       const color = (formData.get("color") as string) || null;
 
       await createFolder({
         name,
-        emoji,
+        emoji: selectedEmoji,
         color,
         parentFolderId: folderId || null,
       });
       newFolderModalRef.current?.close();
+
+      setSelectedEmoji("");
     },
     {
       successMessage: "Folder created successfully",
@@ -98,8 +102,14 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
         </HeadingTag>
         <p className="note">Folders are used to organize your sets.</p>
         <form className="form" onSubmit={handleCreateFolder.execute}>
-          <Input type="text" name="name" label="Name" icon="title" required />
-          <Input type="text" name="emoji" label="Emoji" icon="emoji_emotions" />
+          <div className="form__group">
+            <EmojiPicker
+              selectedEmoji={selectedEmoji}
+              defaultEmoji="📁"
+              onEmojiSelect={(emoji) => setSelectedEmoji(emoji)}
+            />
+            <Input type="text" name="name" label="Name" icon="title" required />
+          </div>
           <Input type="text" name="color" label="Color" icon="palette" />
           <section className="actions">
             <Button
