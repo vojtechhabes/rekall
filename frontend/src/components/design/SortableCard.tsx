@@ -55,13 +55,13 @@ const SortableCard = ({
         <section className="cards-edit-list__actions">
           <Button
             format="normal"
-            color="secondary"
+            color="background"
             icon="delete"
             onClick={() => onDelete(id)}
           />
           <Button
             format="normal"
-            color="secondary"
+            color="background"
             icon="drag_indicator"
             {...attributes}
             {...listeners}

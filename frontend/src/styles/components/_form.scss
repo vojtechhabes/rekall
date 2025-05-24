@@ -5,11 +5,12 @@
   @include flex-column-normal;
 
   &__group {
-    @include flex-row-normal;
+    @include flex-row-small;
   }
 }
 
 .color-select {
+  margin-top: $sp-100;
   display: flex;
   justify-content: space-between;
   width: 100%;
@@ -54,7 +55,7 @@
     justify-content: center;
     align-items: center;
     border: $stroke-width solid var(--color-container-stroke);
-    border-radius: $br-normal;
+    border-radius: $br-circle;
     font-size: $fs-medium;
     transition: border-color $transition-duration;
 
@@ -88,7 +89,6 @@
       --rgb-color: 219, 219, 219;
       --rgb-input: 63, 63, 63;
       --shadow: none;
-      border: $stroke-width solid var(--color-normal-stroke);
       height: 18rem;
     }
   }
@@ -98,7 +98,7 @@
   @include flex-row-tiny;
   padding: 0 $sp-100;
   border: $stroke-width solid var(--color-container-stroke);
-  border-radius: $br-normal;
+  border-radius: $br-pill;
   background-color: var(--color-container);
   transition: border-color $transition-duration;
   cursor: text;
@@ -165,7 +165,7 @@
   display: flex;
   flex-direction: column;
   gap: $sp-050;
-  border: $stroke-width solid var(--color-normal-stroke);
+  border: $stroke-width solid transparent;
   transition: border-color $transition-duration;
 
   &:focus-within {

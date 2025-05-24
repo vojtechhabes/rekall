@@ -4,8 +4,7 @@
   display: flex;
   gap: $sp-050;
   background-color: var(--color-background);
-  border: $stroke-width solid var(--color-normal-stroke);
-  border-radius: $br-normal;
+  border-radius: $br-pill;
   padding: $sp-050;
 
   &__tab {

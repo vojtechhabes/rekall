@@ -208,7 +208,7 @@ const LearnSet = () => {
                     <Button
                       icon="refresh"
                       format="normal"
-                      color="secondary"
+                      color="background"
                       onClick={handleResetLearning}
                     />
                     <Button
@@ -239,7 +239,7 @@ const LearnSet = () => {
                       <Button
                         icon="arrow_back"
                         format="normal"
-                        color="secondary"
+                        color="container"
                         onClick={handlePreviousCard}
                       />
                       <Button
@@ -249,7 +249,7 @@ const LearnSet = () => {
                             : "arrow_forward"
                         }
                         format="normal"
-                        color="secondary"
+                        color="container"
                         onClick={handleNextCard}
                       />
                     </>

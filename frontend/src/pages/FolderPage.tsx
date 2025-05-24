@@ -107,6 +107,7 @@ const FolderPage = () => {
   useEffect(() => {
     setCurrentFolder(folders.get(folderId!) || null);
     setSelectedEmoji(folders.get(folderId!)?.emoji || null);
+    setSelectedColor(folders.get(folderId!)?.color || null);
   }, [folderId, folders]);
   useEffect(() => {
     setCurrentFolderContent(folderContents.get(folderId!) || null);

@@ -24,14 +24,13 @@
     flex: 1;
     height: $sp-100;
     background-color: var(--color-container);
-    border-radius: $br-normal;
-    border: $stroke-width solid var(--color-normal-stroke);
+    border-radius: $br-pill;
   }
 
   &__progress-bar {
     height: 100%;
     background-color: var(--color-primary);
-    border-radius: $br-normal;
+    border-radius: $br-pill;
     transition: width 0.2s ease-in-out;
   }
 

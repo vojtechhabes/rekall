@@ -61,7 +61,7 @@
   &--normal {
     gap: $sp-050;
     padding: $sp-100 $sp-200;
-    border-radius: $br-normal;
+    border-radius: $br-pill;
   }
 
   &--normal:not(:has(&__text)) {
@@ -75,7 +75,7 @@
   &--small {
     gap: $sp-050;
     padding: $sp-050 $sp-100;
-    border-radius: $br-small;
+    border-radius: $br-pill;
   }
 
   &--small:not(:has(&__text)) {
@@ -89,7 +89,7 @@
   &--large {
     gap: $sp-050;
     padding: $sp-200 $sp-250;
-    border-radius: $br-large;
+    border-radius: $br-pill;
   }
 
   &--large:not(:has(&__text)) {

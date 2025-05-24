@@ -17,7 +17,6 @@ const App = () => {
                 borderRadius: "1rem",
                 padding: "0.75rem",
                 boxShadow: "none",
-                border: "0.06rem solid var(--color-normal-stroke)",
               },
               success: {
                 iconTheme: {
