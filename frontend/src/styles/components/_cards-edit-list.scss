@@ -8,13 +8,14 @@
   &__card {
     @include box;
     @include flex-row-normal;
-    align-items: flex-end;
+    align-items: initial;
     position: relative;
     padding: $sp-150;
   }
 
   &__actions {
     @include flex-column-small;
+    margin-top: auto;
   }
 
   &__add-card {
@@ -40,6 +41,8 @@
 
     &__actions {
       @include flex-row-small;
+      margin-top: 0;
+      margin-left: auto;
     }
   }
 }
