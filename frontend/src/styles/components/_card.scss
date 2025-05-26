@@ -83,10 +83,12 @@
   &--large &__text {
     font-size: $fs-medium;
     font-weight: $fw-medium;
+    white-space: pre-wrap;
   }
 
   &--small &__text {
     font-size: $fs-normal;
     font-weight: $fw-medium;
+    white-space: pre-wrap;
   }
 }

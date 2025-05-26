@@ -19,12 +19,38 @@ const Card = ({ setId, cardId, frontText, backText, size }: SmallCardProps) => {
   const [cardFlipped, setCardFlipped] = useState(false);
   const [animateFlip, setAnimateFlip] = useState(true);
 
+  const frontTextRef = useRef<HTMLParagraphElement>(null);
+  const backTextRef = useRef<HTMLParagraphElement>(null);
+
+  const adjustFontSize = (element: HTMLElement) => {
+    const parent = element.parentElement as HTMLElement;
+    let fontSize = size === "small" ? 1 : 1.4;
+    element.style.fontSize = `${fontSize}rem`;
+
+    while (
+      element.scrollHeight > parent.clientHeight ||
+      element.scrollWidth > parent.clientWidth
+    ) {
+      fontSize -= 0.05;
+      element.style.fontSize = `${fontSize}rem`;
+    }
+  };
+
   useEffect(() => {
     setAnimateFlip(false);
     setCardFlipped(false);
     const timer = setTimeout(() => setAnimateFlip(true), 50);
     return () => clearTimeout(timer);
   }, [cardId]);
+
+  useEffect(() => {
+    if (frontTextRef.current) {
+      adjustFontSize(frontTextRef.current);
+    }
+    if (backTextRef.current) {
+      adjustFontSize(backTextRef.current);
+    }
+  }, [frontText, backText, size]);
 
   const updateCardModalRef = useRef<ModalHandle>(null);
 
@@ -53,7 +79,9 @@ const Card = ({ setId, cardId, frontText, backText, size }: SmallCardProps) => {
       >
         <div className="card__content">
           <section className="card__front">
-            <p className="card__text">{frontText}</p>
+            <p ref={frontTextRef} className="card__text">
+              {frontText}
+            </p>
             {setId && cardId && (
               <section
                 className="card__actions"
@@ -69,7 +97,9 @@ const Card = ({ setId, cardId, frontText, backText, size }: SmallCardProps) => {
             )}
           </section>
           <section className="card__back">
-            <p className="card__text">{backText}</p>
+            <p ref={backTextRef} className="card__text">
+              {backText}
+            </p>
             {setId && cardId && (
               <section
                 className="card__actions"
