@@ -10,6 +10,10 @@ import useAsync from "../utils/useAsyncHook";
 import ButtonListModal, {
   ButtonListModalHandle,
 } from "../components/design/ButtonListModal";
+import gsap from "gsap";
+import { Draggable } from "gsap/Draggable";
+
+gsap.registerPlugin(Draggable);
 
 enum LearningMode {
   Sort,
@@ -28,6 +32,7 @@ const LearnSet = () => {
   );
 
   const moreModalRef = useRef<ButtonListModalHandle>(null);
+  const cardRef = useRef<HTMLElement>(null);
 
   const [queue, setQueue] = useState<ResponseCardDto[]>([]);
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
@@ -57,13 +62,19 @@ const LearnSet = () => {
   };
 
   const handleLearned = () => {
-    setLearned((prev) => [...prev, queue[currentCardIndex]]);
-    handleNextCard();
+    animateCardOffScreen("right");
+    setTimeout(() => {
+      setLearned((prev) => [...prev, queue[currentCardIndex]]);
+      handleNextCard();
+    }, 50);
   };
 
   const handleStillLearning = () => {
-    setStillLearning((prev) => [...prev, queue[currentCardIndex]]);
-    handleNextCard();
+    animateCardOffScreen("left");
+    setTimeout(() => {
+      setStillLearning((prev) => [...prev, queue[currentCardIndex]]);
+      handleNextCard();
+    }, 50);
   };
 
   const handleResetLearning = () => {
@@ -106,6 +117,53 @@ const LearnSet = () => {
       handleFetchCards.execute();
     }
   }, [currentCards]);
+
+  const animateCardOffScreen = (direction: "left" | "right") => {
+    const xOffset =
+      direction === "right" ? window.innerWidth : -window.innerWidth;
+    gsap.to(cardRef.current, {
+      x: xOffset,
+      opacity: 0,
+      duration: 0.5,
+      y: 50,
+      rotation: direction === "right" ? 40 : -40,
+      onComplete: () => {
+        gsap.set(cardRef.current, { x: 0, opacity: 1, y: 0, rotation: 0 });
+      },
+    });
+  };
+
+  useEffect(() => {
+    if (!cardRef.current || queue.length === 0) return;
+
+    const draggableInstance = Draggable.create(cardRef.current, {
+      bounds: {
+        minX: -window.innerWidth,
+        maxX: window.innerWidth,
+        minY: -window.innerHeight,
+        maxY: window.innerHeight,
+      },
+      inertia: true,
+      onDragEnd: function () {
+        const threshold = 150;
+        if (this.endX > threshold) {
+          handleLearned();
+        } else if (this.endX < -threshold) {
+          handleStillLearning();
+        } else {
+          gsap.to(cardRef.current, { x: 0, y: 0, duration: 0.2, rotation: 0 });
+        }
+      },
+      onDrag: function () {
+        const rotation = this.x / 10;
+        gsap.to(cardRef.current, { rotation, duration: 0.1 });
+      },
+    });
+
+    return () => {
+      draggableInstance[0].kill();
+    };
+  }, [currentCardIndex, cardRef, queue]);
   return (
     <>
       <Header title={currentSet?.name} backLink={`/set/${setId}`} />
@@ -230,6 +288,7 @@ const LearnSet = () => {
                 backText={queue[currentCardIndex].back}
                 setId={setId!}
                 size="large"
+                ref={cardRef}
               />
               <section className="learn-layout__actions">
                 <Button icon="undo" format="normal" color="background" />

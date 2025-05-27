@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+#root:has(.learn-layout) {
+  overflow: hidden;
+}
+
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,

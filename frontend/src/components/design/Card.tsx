@@ -1,11 +1,11 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, forwardRef } from "react";
 import Button from "./Button";
 import Modal, { ModalHandle } from "./Modal";
 import Textarea from "./Textarea";
 import { useContent } from "../../contexts/ContentContext";
 import useAsync from "../../utils/useAsyncHook";
 
-interface SmallCardProps {
+interface CardProps {
   setId?: string;
   cardId?: string;
   frontText: string;
@@ -13,140 +13,145 @@ interface SmallCardProps {
   size: "small" | "large";
 }
 
-const Card = ({ setId, cardId, frontText, backText, size }: SmallCardProps) => {
-  const { updateCard } = useContent();
+const Card = forwardRef<HTMLElement, CardProps>(
+  ({ setId, cardId, frontText, backText, size }: CardProps, ref) => {
+    const { updateCard } = useContent();
 
-  const [cardFlipped, setCardFlipped] = useState(false);
-  const [animateFlip, setAnimateFlip] = useState(true);
+    const [cardFlipped, setCardFlipped] = useState(false);
+    const [animateFlip, setAnimateFlip] = useState(true);
 
-  const frontTextRef = useRef<HTMLParagraphElement>(null);
-  const backTextRef = useRef<HTMLParagraphElement>(null);
+    const frontTextRef = useRef<HTMLParagraphElement>(null);
+    const backTextRef = useRef<HTMLParagraphElement>(null);
 
-  const adjustFontSize = (element: HTMLElement) => {
-    const parent = element.parentElement as HTMLElement;
-    let fontSize = size === "small" ? 1 : 1.4;
-    element.style.fontSize = `${fontSize}rem`;
-
-    while (
-      element.scrollHeight > parent.clientHeight ||
-      element.scrollWidth > parent.clientWidth
-    ) {
-      fontSize -= 0.05;
+    const adjustFontSize = (element: HTMLElement) => {
+      const parent = element.parentElement as HTMLElement;
+      let fontSize = size === "small" ? 1 : 1.4;
       element.style.fontSize = `${fontSize}rem`;
-    }
-  };
 
-  useEffect(() => {
-    setAnimateFlip(false);
-    setCardFlipped(false);
-    const timer = setTimeout(() => setAnimateFlip(true), 50);
-    return () => clearTimeout(timer);
-  }, [cardId]);
+      while (
+        element.scrollHeight > parent.clientHeight ||
+        element.scrollWidth > parent.clientWidth
+      ) {
+        fontSize -= 0.05;
+        element.style.fontSize = `${fontSize}rem`;
+      }
+    };
 
-  useEffect(() => {
-    if (frontTextRef.current) {
-      adjustFontSize(frontTextRef.current);
-    }
-    if (backTextRef.current) {
-      adjustFontSize(backTextRef.current);
-    }
-  }, [frontText, backText, size]);
+    useEffect(() => {
+      setAnimateFlip(false);
+      setCardFlipped(false);
+      const timer = setTimeout(() => setAnimateFlip(true), 50);
+      return () => clearTimeout(timer);
+    }, [cardId]);
 
-  const updateCardModalRef = useRef<ModalHandle>(null);
+    useEffect(() => {
+      if (frontTextRef.current) {
+        adjustFontSize(frontTextRef.current);
+      }
+      if (backTextRef.current) {
+        adjustFontSize(backTextRef.current);
+      }
+    }, [frontText, backText, size]);
 
-  const handleUpdateCard = useAsync(async (e: React.FormEvent) => {
-    e.preventDefault();
-    const form = e.currentTarget as HTMLFormElement;
-    const formData = new FormData(form);
-    const front = formData.get("front") as string;
-    const back = formData.get("back") as string;
+    const updateCardModalRef = useRef<ModalHandle>(null);
 
-    await updateCard(setId!, cardId!, { front, back });
+    const handleUpdateCard = useAsync(async (e: React.FormEvent) => {
+      e.preventDefault();
+      const form = e.currentTarget as HTMLFormElement;
+      const formData = new FormData(form);
+      const front = formData.get("front") as string;
+      const back = formData.get("back") as string;
 
-    updateCardModalRef.current?.close();
-  });
+      await updateCard(setId!, cardId!, { front, back });
 
-  return (
-    <>
-      <article
-        className={`card ${cardFlipped ? "card--flipped" : ""} ${
-          !animateFlip ? "card--no-animation" : ""
-        } card--${size}`}
-        onClick={() => {
-          setAnimateFlip(true);
-          setCardFlipped(!cardFlipped);
-        }}
-      >
-        <div className="card__content">
-          <section className="card__front">
-            <p ref={frontTextRef} className="card__text">
-              {frontText}
-            </p>
-            {setId && cardId && (
-              <section
-                className="card__actions"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Button
-                  icon="edit"
-                  format="small"
-                  color="container"
-                  onClick={() => updateCardModalRef.current?.open()}
-                />
-              </section>
-            )}
-          </section>
-          <section className="card__back">
-            <p ref={backTextRef} className="card__text">
-              {backText}
-            </p>
-            {setId && cardId && (
-              <section
-                className="card__actions"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Button
-                  icon="edit"
-                  format="small"
-                  color="container"
-                  onClick={() => updateCardModalRef.current?.open()}
-                />
-              </section>
-            )}
-          </section>
-        </div>
-      </article>
-      {setId && cardId && (
-        <Modal ref={updateCardModalRef}>
-          <h2 className="heading heading--medium">Edit card</h2>
-          <p className="note">Change the front and back content of the card.</p>
-          <form className="form" onSubmit={handleUpdateCard.execute}>
-            <Textarea
-              label="Front"
-              name="front"
-              required
-              defaultValue={frontText}
-            />
-            <Textarea
-              label="Back"
-              name="back"
-              required
-              defaultValue={backText}
-            />
-            <section className="actions">
-              <Button
-                type="submit"
-                format="normal"
-                color="primary"
-                label="Save"
-                icon="done"
-              />
+      updateCardModalRef.current?.close();
+    });
+
+    return (
+      <>
+        <article
+          className={`card ${cardFlipped ? "card--flipped" : ""} ${
+            !animateFlip ? "card--no-animation" : ""
+          } card--${size}`}
+          onClick={() => {
+            setAnimateFlip(true);
+            setCardFlipped(!cardFlipped);
+          }}
+          ref={ref}
+        >
+          <div className="card__content">
+            <section className="card__front">
+              <p ref={frontTextRef} className="card__text">
+                {frontText}
+              </p>
+              {setId && cardId && (
+                <section
+                  className="card__actions"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Button
+                    icon="edit"
+                    format="small"
+                    color="container"
+                    onClick={() => updateCardModalRef.current?.open()}
+                  />
+                </section>
+              )}
             </section>
-          </form>
-        </Modal>
-      )}
-    </>
-  );
-};
+            <section className="card__back">
+              <p ref={backTextRef} className="card__text">
+                {backText}
+              </p>
+              {setId && cardId && (
+                <section
+                  className="card__actions"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Button
+                    icon="edit"
+                    format="small"
+                    color="container"
+                    onClick={() => updateCardModalRef.current?.open()}
+                  />
+                </section>
+              )}
+            </section>
+          </div>
+        </article>
+        {setId && cardId && (
+          <Modal ref={updateCardModalRef}>
+            <h2 className="heading heading--medium">Edit card</h2>
+            <p className="note">
+              Change the front and back content of the card.
+            </p>
+            <form className="form" onSubmit={handleUpdateCard.execute}>
+              <Textarea
+                label="Front"
+                name="front"
+                required
+                defaultValue={frontText}
+              />
+              <Textarea
+                label="Back"
+                name="back"
+                required
+                defaultValue={backText}
+              />
+              <section className="actions">
+                <Button
+                  type="submit"
+                  format="normal"
+                  color="primary"
+                  label="Save"
+                  icon="done"
+                />
+              </section>
+            </form>
+          </Modal>
+        )}
+      </>
+    );
+  }
+);
 
 export default Card;
