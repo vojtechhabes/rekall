@@ -10,7 +10,7 @@
   &__tab {
     flex: 1;
     padding: $sp-100 $sp-200;
-    border-radius: 0.5rem;
+    border-radius: $br-pill;
     cursor: pointer;
     transition: background-color $transition-duration;
     font-weight: $fw-medium;

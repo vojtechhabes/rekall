@@ -129,6 +129,25 @@ class AuthService extends BaseService {
 
     return user;
   }
+
+  async updatePassword(user: User, newPassword: string): Promise<User> {
+    const passwordHash = await this.hashPassword(newPassword);
+    const em = this.getEntityManager();
+    wrap(user).assign({ passwordHash });
+    const refreshTokens = await em.find(RefreshToken, { user });
+    for (const token of refreshTokens) {
+      em.remove(token);
+    }
+    await em.persistAndFlush(user);
+    return user;
+  }
+
+  async updateEmail(user: User, newEmail: string): Promise<User> {
+    const em = this.getEntityManager();
+    wrap(user).assign({ email: newEmail });
+    await em.persistAndFlush(user);
+    return user;
+  }
 }
 
 export default AuthService;

@@ -26,18 +26,30 @@ class SetService extends BaseService {
 
   async findAllByFolder(folder: Folder | null): Promise<Set[]> {
     const em = this.getEntityManager();
-    const sets = await em.find(Set, {
-      parentFolder: folder ? folder.id : null,
-    });
+    const sets = await em.find(
+      Set,
+      {
+        parentFolder: folder ? folder.id : null,
+      },
+      {
+        orderBy: { name: "asc" },
+      }
+    );
     return sets;
   }
 
   async findAllRootByOwner(owner: User): Promise<Set[]> {
     const em = this.getEntityManager();
-    const sets = await em.find(Set, {
-      owner: owner.id,
-      parentFolder: null,
-    });
+    const sets = await em.find(
+      Set,
+      {
+        owner: owner.id,
+        parentFolder: null,
+      },
+      {
+        orderBy: { name: "asc" },
+      }
+    );
     return sets;
   }
 

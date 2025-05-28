@@ -31,6 +31,25 @@ class RefreshTokenDto {
   refreshToken!: string;
 }
 
+class UpdatePasswordDto {
+  @IsString()
+  @Length(8, 100)
+  newPassword!: string;
+
+  @IsString()
+  @Length(8, 100)
+  password!: string;
+}
+
+class UpdateEmailDto {
+  @IsEmail()
+  newEmail!: string;
+
+  @IsString()
+  @Length(8, 100)
+  password!: string;
+}
+
 class ResponseUserDto extends BaseResponseDto {
   @IsEmail()
   email!: string;
@@ -55,6 +74,8 @@ export {
   RegisterDto,
   LoginDto,
   RefreshTokenDto,
+  UpdatePasswordDto,
+  UpdateEmailDto,
   ResponseAuthDto,
   ResponseUserDto,
 };

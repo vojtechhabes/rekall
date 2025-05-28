@@ -29,6 +29,14 @@ export class ApiError {
   }
 }
 
+export class NormalError {
+  message: string;
+
+  constructor(message: string) {
+    this.message = message;
+  }
+}
+
 export interface ValidatorOptions {
   skipMissingProperties?: boolean;
   whitelist?: boolean;

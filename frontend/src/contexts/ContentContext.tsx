@@ -113,6 +113,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
       const content = prev.get(folder.parentFolderId || "root");
       if (content) {
         content.folders.push(folder);
+        content.folders.sort((a, b) => a.name.localeCompare(b.name));
         return new Map(prev).set(folder.parentFolderId || "root", content);
       }
       return prev;
@@ -165,6 +166,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
       const content = prev.get(data.parentFolderId || "root");
       if (content) {
         content.sets.push(set);
+        content.sets.sort((a, b) => a.name.localeCompare(b.name));
         return new Map(prev).set(data.parentFolderId || "root", content);
       }
       return prev;

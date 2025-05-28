@@ -11,6 +11,8 @@ import {
   ResponseAuthDto,
   ResponseUserDto,
   RegisterDto,
+  UpdatePasswordDto,
+  UpdateEmailDto,
 } from "../dtos/authDtos";
 import useDto from "../utils/useDto";
 import { ApiError } from "../utils/types";
@@ -30,6 +32,8 @@ interface AuthContextProps {
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  updatePassword: (oldPassword: string, newPassword: string) => Promise<void>;
+  updateEmail: (password: string, newEmail: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
@@ -156,6 +160,29 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
     localStorage.removeItem("refreshToken");
   };
 
+  const updatePassword = async (oldPassword: string, newPassword: string) => {
+    await apiRequest("/auth/password", "PUT", UpdatePasswordDto, {
+      password: oldPassword,
+      newPassword: newPassword,
+    });
+
+    setAccessToken(null);
+    setUser(null);
+    localStorage.removeItem("refreshToken");
+  };
+
+  const updateEmail = async (password: string, newEmail: string) => {
+    await apiRequest("/auth/email", "PUT", UpdateEmailDto, {
+      password,
+      newEmail,
+    });
+
+    setUser((prevUser) => {
+      if (!prevUser) return null;
+      return { ...prevUser, email: newEmail };
+    });
+  };
+
   useEffect(() => {
     if (localStorage.getItem("refreshToken")) {
       refreshTokenPair();
@@ -173,6 +200,8 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
         login,
         register,
         logout,
+        updatePassword,
+        updateEmail,
       }}
     >
       {children}

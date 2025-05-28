@@ -34,7 +34,7 @@ const ColorSelect = ({ selectedColor, onColorSelect }: ColorSelectProps) => {
   };
 
   const colors = [
-    "#F04141",
+    "#E61C1C",
     "#FF7A17",
     "#F7CB11",
     "#25BA20",

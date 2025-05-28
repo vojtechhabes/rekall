@@ -25,18 +25,30 @@ class FolderService extends BaseService {
 
   async findAllByFolder(parentFolder: Folder | null): Promise<Folder[]> {
     const em = this.getEntityManager();
-    const folders = await em.find(Folder, {
-      parentFolder: parentFolder ? parentFolder.id : null,
-    });
+    const folders = await em.find(
+      Folder,
+      {
+        parentFolder: parentFolder ? parentFolder.id : null,
+      },
+      {
+        orderBy: { name: "asc" },
+      }
+    );
     return folders;
   }
 
   async findAllRootByOwner(owner: User): Promise<Folder[]> {
     const em = this.getEntityManager();
-    const folders = await em.find(Folder, {
-      owner: owner.id,
-      parentFolder: null,
-    });
+    const folders = await em.find(
+      Folder,
+      {
+        owner: owner.id,
+        parentFolder: null,
+      },
+      {
+        orderBy: { name: "asc" },
+      }
+    );
     return folders;
   }
 

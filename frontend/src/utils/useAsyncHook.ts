@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { ApiError } from "./types";
+import { ApiError, NormalError } from "./types";
 import toast from "react-hot-toast";
 
 const useAsync = <T, A extends any[]>(
@@ -33,7 +33,7 @@ const useAsync = <T, A extends any[]>(
         return result;
       } catch (err) {
         setError(err);
-        if (err instanceof ApiError) {
+        if (err instanceof ApiError || err instanceof NormalError) {
           if (toastId) {
             toast.error(err.message, { id: toastId });
           } else {

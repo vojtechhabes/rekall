@@ -4,10 +4,11 @@ import Input from "../components/design/Input";
 import { useAuth } from "../contexts/AuthContext";
 import { useNavigate } from "react-router";
 import useAsync from "../utils/useAsyncHook";
+import { NormalError } from "../utils/types";
 
 const MyAccount = () => {
   const navigate = useNavigate();
-  const { logout } = useAuth();
+  const { logout, updateEmail, updatePassword, user } = useAuth();
 
   const handleLogout = useAsync(
     async () => {
@@ -19,6 +20,50 @@ const MyAccount = () => {
       loadingMessage: "Logging out...",
     }
   );
+
+  const handleUpdatePassword = useAsync(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      const form = e.currentTarget as HTMLFormElement;
+      const formData = new FormData(form);
+      const oldPassword = formData.get("oldPassword") as string;
+      const newPassword = formData.get("newPassword") as string;
+      const repeatNewPassword = formData.get("repeatNewPassword") as string;
+
+      if (newPassword !== repeatNewPassword) {
+        throw new NormalError("New passwords do not match");
+      }
+
+      await updatePassword(oldPassword, newPassword);
+      navigate("/");
+    },
+    {
+      successMessage: "Password changed successfully",
+      loadingMessage: "Changing password...",
+    }
+  );
+
+  const handleUpdateEmail = useAsync(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      const form = e.currentTarget as HTMLFormElement;
+      const formData = new FormData(form);
+      const password = formData.get("password") as string;
+      const newEmail = formData.get("newEmail") as string;
+
+      await updateEmail(password, newEmail);
+
+      const passwordInput = form.elements.namedItem(
+        "password"
+      ) as HTMLInputElement;
+      if (passwordInput) passwordInput.value = "";
+    },
+    {
+      successMessage: "Email changed successfully",
+      loadingMessage: "Changing email...",
+    }
+  );
+
   return (
     <>
       <Header title="My account" backLink="/" />
@@ -31,13 +76,27 @@ const MyAccount = () => {
                 Change your password to keep your account secure. Remember to
                 use a strong password.
               </p>
-              <form className="form">
-                <Input label="Old password" icon="lock" type="password" />
-                <Input label="New password" icon="lock" type="password" />
+              <form className="form" onSubmit={handleUpdatePassword.execute}>
+                <Input
+                  label="Old password"
+                  icon="lock"
+                  type="password"
+                  name="oldPassword"
+                  required
+                />
+                <Input
+                  label="New password"
+                  icon="lock"
+                  type="password"
+                  name="newPassword"
+                  required
+                />
                 <Input
                   label="Repeat new password"
                   icon="lock"
                   type="password"
+                  name="repeatNewPassword"
+                  required
                 />
                 <section className="actions">
                   <Button
@@ -46,6 +105,7 @@ const MyAccount = () => {
                     color="primary"
                     icon="done"
                     type="submit"
+                    disabled={handleUpdatePassword.loading}
                   />
                 </section>
               </form>
@@ -58,8 +118,22 @@ const MyAccount = () => {
                 Your email is used for login and password recovery. Make sure to
                 use an email you have access to.
               </p>
-              <form className="form">
-                <Input label="New email" icon="email" type="email" />
+              <form className="form" onSubmit={handleUpdateEmail.execute}>
+                <Input
+                  label="New email"
+                  icon="email"
+                  type="email"
+                  name="newEmail"
+                  defaultValue={user?.email || ""}
+                  required
+                />
+                <Input
+                  label="Password for confirmation"
+                  icon="lock"
+                  type="password"
+                  name="password"
+                  required
+                />
                 <section className="actions">
                   <Button
                     label="Change"
@@ -67,6 +141,7 @@ const MyAccount = () => {
                     color="primary"
                     icon="done"
                     type="submit"
+                    disabled={handleUpdateEmail.loading}
                   />
                 </section>
               </form>
