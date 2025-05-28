@@ -1,4 +1,10 @@
-import { createContext, useContext, ReactNode, useState } from "react";
+import {
+  createContext,
+  useContext,
+  ReactNode,
+  useState,
+  useEffect,
+} from "react";
 import {
   CreateFolderDto,
   FolderContentDto,
@@ -49,7 +55,7 @@ interface ContentContextProps {
 const ContentContext = createContext<ContentContextProps | null>(null);
 
 const ContentProvider = ({ children }: { children: ReactNode }) => {
-  const { apiRequest } = useAuth();
+  const { apiRequest, user } = useAuth();
 
   const [folders, setFolders] = useState<Map<string, ResponseFolderDto>>(
     new Map()
@@ -337,6 +343,16 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
       return newCards;
     });
   };
+
+  useEffect(() => {
+    if (!user) {
+      setFolders(new Map());
+      setFolderContents(new Map());
+      setSets(new Map());
+      setCards(new Map());
+      return;
+    }
+  }, [user]);
 
   return (
     <ContentContext.Provider

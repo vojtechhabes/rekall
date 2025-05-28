@@ -273,43 +273,48 @@ const FolderPage = () => {
 
         {currentFolderContent && (
           <section className="normal-layout__group">
-            <h3 className="heading heading--medium">Folders</h3>
+            {currentFolderContent.folders.length === 0 &&
+              currentFolderContent.sets.length === 0 && (
+                <p className="note">
+                  This folder is empty! Add content using the "+" button.
+                </p>
+              )}
 
-            {currentFolderContent.folders.length === 0 ? (
-              <p className="note">No folders found.</p>
-            ) : (
-              <ul className="library-content-list">
-                {currentFolderContent.folders.map((folder) => (
-                  <li key={folder.id}>
-                    <Folder
-                      name={folder.name}
-                      link={"/folder/" + folder.id}
-                      customColor={folder.color ? folder.color : undefined}
-                      emoji={folder.emoji ? folder.emoji : undefined}
-                    />
-                  </li>
-                ))}
-              </ul>
+            {currentFolderContent.folders.length !== 0 && (
+              <>
+                <h3 className="heading heading--medium">Folders</h3>
+                <ul className="library-content-list">
+                  {currentFolderContent.folders.map((folder) => (
+                    <li key={folder.id}>
+                      <Folder
+                        name={folder.name}
+                        link={"/folder/" + folder.id}
+                        customColor={folder.color ? folder.color : undefined}
+                        emoji={folder.emoji ? folder.emoji : undefined}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
 
-            <h3 className="heading heading--medium">Sets</h3>
-
-            {currentFolderContent.sets.length === 0 ? (
-              <p className="note">No sets found.</p>
-            ) : (
-              <ul className="library-content-list">
-                {currentFolderContent.sets.map((set) => (
-                  <li key={set.id}>
-                    <Set
-                      name={set.name}
-                      actionButtonIcon="school"
-                      actionButtonLink={"/set/" + set.id + "/learn"}
-                      link={"/set/" + set.id}
-                      customColor={set.color ? set.color : undefined}
-                    />
-                  </li>
-                ))}
-              </ul>
+            {currentFolderContent.sets.length !== 0 && (
+              <>
+                <h3 className="heading heading--medium">Sets</h3>
+                <ul className="library-content-list">
+                  {currentFolderContent.sets.map((set) => (
+                    <li key={set.id}>
+                      <Set
+                        name={set.name}
+                        actionButtonIcon="school"
+                        actionButtonLink={"/set/" + set.id + "/learn"}
+                        link={"/set/" + set.id}
+                        customColor={set.color ? set.color : undefined}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
           </section>
         )}
