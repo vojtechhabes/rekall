@@ -7,7 +7,11 @@ import Card from "../features/card/cardEntity.js";
 
 const orm = await MikroORM.init({
   entities: [User, RefreshToken, Set, Card],
-  dbName: "flashcards",
+  dbName: process.env.DB_NAME || "flashcards",
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT ? Number(process.env.DB_PORT) : undefined,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
 });
 
 export default orm;

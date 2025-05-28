@@ -13,9 +13,9 @@ import { RegisterDto } from "./authDtos.js";
 import { BaseService } from "../../utils/bases.js";
 
 class AuthService extends BaseService {
-  static saltRounds = 12;
-  static accessTokenSecret = "access-token-secret";
-  static accessTokenExpirySeconds = 15 * 60;
+  static saltRounds = Number(process.env.AUTH_SALT_ROUNDS) || 12;
+  static accessTokenSecret = process.env.ACCESS_TOKEN_SECRET || "access-token-secret";
+  static accessTokenExpirySeconds = Number(process.env.ACCESS_TOKEN_EXPIRY_SECONDS) || 15 * 60;
 
   // PASSWORDS
 
