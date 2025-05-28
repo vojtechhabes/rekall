@@ -7,9 +7,6 @@ import { useContent } from "../contexts/ContentContext";
 import { ResponseSetDto } from "../dtos/setDtos";
 import { ResponseCardDto } from "../dtos/cardDtos";
 import useAsync from "../utils/useAsyncHook";
-import ButtonListModal, {
-  ButtonListModalHandle,
-} from "../components/design/ButtonListModal";
 import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
 import confetti from "canvas-confetti";
@@ -32,7 +29,6 @@ const LearnSet = () => {
     cards.get(setId!) || null
   );
 
-  const moreModalRef = useRef<ButtonListModalHandle>(null);
   const cardRef = useRef<HTMLElement>(null);
 
   const [queue, setQueue] = useState<ResponseCardDto[]>([]);
@@ -64,9 +60,10 @@ const LearnSet = () => {
       setActionsDisabled(false);
       if (
         currentCardIndex + 1 >= queue.length &&
-        learningMode === LearningMode.Sort &&
-        stillLearning.length === 0 &&
-        animation === "right"
+        ((learningMode === LearningMode.Sort &&
+          stillLearning.length === 0 &&
+          animation === "right") ||
+          learningMode === LearningMode.View)
       ) {
         handleConfetti();
       }
@@ -451,10 +448,7 @@ const LearnSet = () => {
                         format="normal"
                         color="container"
                         onClick={() => handleNextCard()}
-                        disabled={
-                          currentCardIndex === queue.length - 1 ||
-                          actionsDisabled
-                        }
+                        disabled={actionsDisabled}
                       />
                     </>
                   ) : (
@@ -479,37 +473,16 @@ const LearnSet = () => {
                   )}
                 </section>
 
-                <ButtonListModal
-                  activator={
-                    <Button
-                      icon="more_vert"
-                      format="normal"
-                      color="background"
-                    />
+                <Button
+                  icon={
+                    learningMode === LearningMode.Sort
+                      ? "filter_list"
+                      : "filter_list_off"
                   }
-                  title="Learn options"
-                  description="Change settings related to your learning experience."
-                  ref={moreModalRef}
-                  items={[
-                    {
-                      label:
-                        learningMode === LearningMode.Sort
-                          ? "Sorting On"
-                          : "Sorting Off",
-                      icon:
-                        learningMode === LearningMode.Sort
-                          ? "filter_list"
-                          : "filter_list_off",
-                      onClick: () => {
-                        handleChangeLearningMode();
-                      },
-                    },
-                    {
-                      label: "Fullscreen",
-                      icon: "fullscreen",
-                      onClick: () => {},
-                    },
-                  ]}
+                  format="normal"
+                  color="background"
+                  onClick={handleChangeLearningMode}
+                  disabled={actionsDisabled}
                 />
               </section>
             </>
