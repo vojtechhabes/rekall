@@ -39,6 +39,10 @@ const LearnSet = () => {
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [stillLearning, setStillLearning] = useState<ResponseCardDto[]>([]);
   const [learned, setLearned] = useState<ResponseCardDto[]>([]);
+  const [actionsHistory, setActionsHistory] = useState<
+    ("learned" | "stillLearning")[]
+  >([]);
+  const [actionsDisabled, setActionsDisabled] = useState(false);
 
   const [learningMode, setLearningMode] = useState(LearningMode.Sort);
 
@@ -54,11 +58,15 @@ const LearnSet = () => {
 
   const handleNextCard = (animation: "left" | "right" = "right") => {
     animateCardOffScreen(animation);
+    setActionsDisabled(true);
     setTimeout(() => {
       setCurrentCardIndex(currentCardIndex + 1);
+      setActionsDisabled(false);
       if (
         currentCardIndex + 1 >= queue.length &&
-        (learningMode === LearningMode.View || stillLearning.length === 0)
+        learningMode === LearningMode.Sort &&
+        stillLearning.length === 0 &&
+        animation === "right"
       ) {
         handleConfetti();
       }
@@ -67,24 +75,29 @@ const LearnSet = () => {
 
   const handlePreviousCard = (animation: "left" | "right" = "left") => {
     if (currentCardIndex > 0) {
+      setActionsDisabled(true);
       animateCardOffScreen(animation);
       setTimeout(() => {
         setCurrentCardIndex(currentCardIndex - 1);
+        setActionsDisabled(false);
       }, 400);
     }
   };
 
   const handleLearned = () => {
+    setActionsHistory((prev) => [...prev, "learned"]);
     setLearned((prev) => [...prev, queue[currentCardIndex]]);
     handleNextCard("right");
   };
 
   const handleStillLearning = () => {
+    setActionsHistory((prev) => [...prev, "stillLearning"]);
     setStillLearning((prev) => [...prev, queue[currentCardIndex]]);
     handleNextCard("left");
   };
 
   const handleResetLearning = () => {
+    setActionsHistory([]);
     setStillLearning([]);
     setLearned([]);
     setQueue(currentCards!);
@@ -92,6 +105,7 @@ const LearnSet = () => {
   };
 
   const handleKeepLearning = () => {
+    setActionsHistory([]);
     setQueue(stillLearning);
     setStillLearning([]);
     setCurrentCardIndex(0);
@@ -102,6 +116,19 @@ const LearnSet = () => {
     setLearningMode(
       learningMode === LearningMode.Sort ? LearningMode.View : LearningMode.Sort
     );
+  };
+
+  const undoLastAction = () => {
+    if (actionsHistory.length === 0) return;
+    const lastAction = actionsHistory[actionsHistory.length - 1];
+    if (lastAction === "learned") {
+      setLearned((prev) => prev.slice(0, -1));
+      setCurrentCardIndex(currentCardIndex - 1);
+    } else if (lastAction === "stillLearning") {
+      setStillLearning((prev) => prev.slice(0, -1));
+      setCurrentCardIndex(currentCardIndex - 1);
+    }
+    setActionsHistory((prev) => prev.slice(0, -1));
   };
 
   useEffect(() => {
@@ -352,7 +379,13 @@ const LearnSet = () => {
                 ref={cardRef}
               />
               <section className="learn-layout__actions">
-                <Button icon="undo" format="normal" color="background" />
+                <Button
+                  icon="undo"
+                  format="normal"
+                  color="background"
+                  onClick={undoLastAction}
+                  disabled={actionsDisabled || actionsHistory.length === 0}
+                />
                 <section className="learn-layout__card-actions">
                   {learningMode === LearningMode.View ? (
                     <>
@@ -361,6 +394,7 @@ const LearnSet = () => {
                         format="normal"
                         color="container"
                         onClick={() => handlePreviousCard()}
+                        disabled={currentCardIndex === 0 || actionsDisabled}
                       />
                       <Button
                         icon={
@@ -371,6 +405,10 @@ const LearnSet = () => {
                         format="normal"
                         color="container"
                         onClick={() => handleNextCard()}
+                        disabled={
+                          currentCardIndex === queue.length - 1 ||
+                          actionsDisabled
+                        }
                       />
                     </>
                   ) : (
@@ -381,12 +419,14 @@ const LearnSet = () => {
                         format="normal"
                         color="danger"
                         onClick={handleStillLearning}
+                        disabled={actionsDisabled}
                       />
                       <Button
                         icon="done"
                         format="normal"
                         color="success"
                         onClick={handleLearned}
+                        disabled={actionsDisabled}
                       />
                       <p className="note">{learned.length}</p>
                     </>

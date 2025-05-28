@@ -24,6 +24,8 @@
   &__path-list {
     @include flex-row-small;
     overflow-x: auto;
+    // dont break text
+    white-space: nowrap;
   }
 
   &__path-list::-webkit-scrollbar {
