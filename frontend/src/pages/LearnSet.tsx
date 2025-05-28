@@ -120,15 +120,57 @@ const LearnSet = () => {
 
   const undoLastAction = () => {
     if (actionsHistory.length === 0) return;
+
+    setActionsDisabled(true);
+
     const lastAction = actionsHistory[actionsHistory.length - 1];
-    if (lastAction === "learned") {
-      setLearned((prev) => prev.slice(0, -1));
+
+    const direction = lastAction === "learned" ? "right" : "left";
+
+    gsap.to(cardRef.current, {
+      x: 0,
+      y: 0,
+      rotation: 0,
+      scale: 0.8,
+      opacity: 0,
+      duration: 0.2,
+      ease: "power1.inOut",
+      onComplete: () => {
+        if (!cardRef.current) return;
+        const xOffset =
+          direction === "right" ? window.innerWidth : -window.innerWidth;
+        gsap.set(cardRef.current, {
+          x: xOffset,
+          y: 50,
+          rotation: direction === "right" ? 40 : -40,
+          scale: 1,
+          opacity: 1,
+          onComplete: () => {
+            gsap.to(cardRef.current, {
+              x: 0,
+              y: 0,
+              rotation: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.4,
+              onComplete: () => {
+                setActionsDisabled(false);
+              },
+            });
+          },
+        });
+      },
+    });
+
+    setTimeout(() => {
       setCurrentCardIndex(currentCardIndex - 1);
-    } else if (lastAction === "stillLearning") {
-      setStillLearning((prev) => prev.slice(0, -1));
-      setCurrentCardIndex(currentCardIndex - 1);
-    }
-    setActionsHistory((prev) => prev.slice(0, -1));
+      if (lastAction === "learned") {
+        setLearned((prev) => prev.slice(0, -1));
+      } else if (lastAction === "stillLearning") {
+        setStillLearning((prev) => prev.slice(0, -1));
+      }
+      setActionsHistory((prev) => prev.slice(0, -1));
+    }, 200);
   };
 
   useEffect(() => {
@@ -181,7 +223,7 @@ const LearnSet = () => {
     gsap.to(cardRef.current, {
       opacity: 1,
       scale: 1,
-      duration: 0.5,
+      duration: 0.4,
       ease: "back.out(1.7)",
     });
   };
@@ -385,6 +427,10 @@ const LearnSet = () => {
                   color="background"
                   onClick={undoLastAction}
                   disabled={actionsDisabled || actionsHistory.length === 0}
+                  style={{
+                    visibility:
+                      learningMode === LearningMode.Sort ? "visible" : "hidden",
+                  }}
                 />
                 <section className="learn-layout__card-actions">
                   {learningMode === LearningMode.View ? (
