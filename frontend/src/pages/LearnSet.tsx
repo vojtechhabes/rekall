@@ -51,30 +51,30 @@ const LearnSet = () => {
     setCurrentCards(cards);
   });
 
-  const handleNextCard = () => {
-    setCurrentCardIndex(currentCardIndex + 1);
+  const handleNextCard = (animation: "left" | "right" = "right") => {
+    animateCardOffScreen(animation);
+    setTimeout(() => {
+      setCurrentCardIndex(currentCardIndex + 1);
+    }, 400);
   };
 
-  const handlePreviousCard = () => {
+  const handlePreviousCard = (animation: "left" | "right" = "left") => {
     if (currentCardIndex > 0) {
-      setCurrentCardIndex(currentCardIndex - 1);
+      animateCardOffScreen(animation);
+      setTimeout(() => {
+        setCurrentCardIndex(currentCardIndex - 1);
+      }, 400);
     }
   };
 
   const handleLearned = () => {
-    animateCardOffScreen("right");
-    setTimeout(() => {
-      setLearned((prev) => [...prev, queue[currentCardIndex]]);
-      handleNextCard();
-    }, 50);
+    setLearned((prev) => [...prev, queue[currentCardIndex]]);
+    handleNextCard("right");
   };
 
   const handleStillLearning = () => {
-    animateCardOffScreen("left");
-    setTimeout(() => {
-      setStillLearning((prev) => [...prev, queue[currentCardIndex]]);
-      handleNextCard();
-    }, 50);
+    setStillLearning((prev) => [...prev, queue[currentCardIndex]]);
+    handleNextCard("left");
   };
 
   const handleResetLearning = () => {
@@ -127,9 +127,28 @@ const LearnSet = () => {
       duration: 0.5,
       y: 50,
       rotation: direction === "right" ? 40 : -40,
-      onComplete: () => {
-        gsap.set(cardRef.current, { x: 0, opacity: 1, y: 0, rotation: 0 });
+      onComplete: function () {
+        if (!cardRef.current) return;
+        gsap.set(cardRef.current, {
+          x: 0,
+          y: 0,
+          rotation: 0,
+        });
       },
+    });
+  };
+
+  const animateEntrance = () => {
+    gsap.set(cardRef.current, {
+      opacity: 0,
+      scale: 0.8,
+    });
+
+    gsap.to(cardRef.current, {
+      opacity: 1,
+      scale: 1,
+      duration: 0.5,
+      ease: "back.out(1.7)",
     });
   };
 
@@ -147,23 +166,50 @@ const LearnSet = () => {
       onDragEnd: function () {
         const threshold = 150;
         if (this.endX > threshold) {
-          handleLearned();
+          if (learningMode === LearningMode.Sort) {
+            handleLearned();
+          } else {
+            handleNextCard();
+          }
         } else if (this.endX < -threshold) {
-          handleStillLearning();
+          if (learningMode === LearningMode.Sort) {
+            handleStillLearning();
+          } else {
+            if (currentCardIndex > 0) {
+              handlePreviousCard();
+            } else {
+              gsap.to(cardRef.current, {
+                x: 0,
+                y: 0,
+                duration: 0.2,
+                rotation: 0,
+                opacity: 1,
+              });
+            }
+          }
         } else {
-          gsap.to(cardRef.current, { x: 0, y: 0, duration: 0.2, rotation: 0 });
+          gsap.to(cardRef.current, {
+            x: 0,
+            y: 0,
+            duration: 0.2,
+            rotation: 0,
+            opacity: 1,
+          });
         }
       },
       onDrag: function () {
         const rotation = this.x / 10;
-        gsap.to(cardRef.current, { rotation, duration: 0.1 });
+        const opacity = 1 - Math.abs(this.x / window.innerWidth);
+        gsap.to(cardRef.current, { rotation, duration: 0.1, opacity });
       },
     });
+
+    animateEntrance();
 
     return () => {
       draggableInstance[0].kill();
     };
-  }, [currentCardIndex, cardRef, queue]);
+  }, [currentCardIndex, queue]);
   return (
     <>
       <Header title={currentSet?.name} backLink={`/set/${setId}`} />
@@ -299,7 +345,7 @@ const LearnSet = () => {
                         icon="arrow_back"
                         format="normal"
                         color="container"
-                        onClick={handlePreviousCard}
+                        onClick={() => handlePreviousCard()}
                       />
                       <Button
                         icon={
@@ -309,7 +355,7 @@ const LearnSet = () => {
                         }
                         format="normal"
                         color="container"
-                        onClick={handleNextCard}
+                        onClick={() => handleNextCard()}
                       />
                     </>
                   ) : (
