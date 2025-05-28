@@ -9,7 +9,8 @@
     "start:refreshDb": "npm run build && node ./dist/server.js --refresh-db"
   },
   "author": "Vojtěch Habeš",
-  "license": "ISC",
+  "license": "UNLICENSED",
+  "private": true,
   "type": "module",
   "devDependencies": {
     "@types/bcrypt": "^5.0.2",
