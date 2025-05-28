@@ -12,6 +12,7 @@ import ButtonListModal, {
 } from "../components/design/ButtonListModal";
 import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
+import confetti from "canvas-confetti";
 
 gsap.registerPlugin(Draggable);
 
@@ -55,6 +56,12 @@ const LearnSet = () => {
     animateCardOffScreen(animation);
     setTimeout(() => {
       setCurrentCardIndex(currentCardIndex + 1);
+      if (
+        currentCardIndex + 1 >= queue.length &&
+        (learningMode === LearningMode.View || stillLearning.length === 0)
+      ) {
+        handleConfetti();
+      }
     }, 400);
   };
 
@@ -124,7 +131,7 @@ const LearnSet = () => {
     gsap.to(cardRef.current, {
       x: xOffset,
       opacity: 0,
-      duration: 0.5,
+      duration: 0.4,
       y: 50,
       rotation: direction === "right" ? 40 : -40,
       onComplete: function () {
@@ -149,6 +156,14 @@ const LearnSet = () => {
       scale: 1,
       duration: 0.5,
       ease: "back.out(1.7)",
+    });
+  };
+
+  const handleConfetti = () => {
+    confetti({
+      particleCount: 150,
+      spread: 100,
+      origin: { y: 0.85 },
     });
   };
 
