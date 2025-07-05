@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import TextareaAutosize, {
   TextareaAutosizeProps,
 } from "react-textarea-autosize";
@@ -7,10 +8,16 @@ interface TextareaProps extends TextareaAutosizeProps {
 }
 
 const Textarea = ({ label = "Label", ...rest }: TextareaProps) => {
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const handleContainerClick = () => {
+    textareaRef.current?.focus();
+  };
+
   return (
-    <section className="textarea-container">
+    <section className="textarea-container" onClick={handleContainerClick}>
       <label className="textarea-container__label">{label}</label>
-      <TextareaAutosize minRows={3} {...rest} />
+      <TextareaAutosize ref={textareaRef} minRows={3} {...rest} />
     </section>
   );
 };

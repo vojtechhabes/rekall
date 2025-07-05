@@ -43,7 +43,7 @@ interface ContentContextProps {
   deleteSet: (setId: string) => Promise<void>;
 
   fetchCards: (setId: string) => Promise<ResponseCardDto[]>;
-  createCard: (setId: string, data: CreateCardDto) => Promise<void>;
+  createCard: (setId: string, data: CreateCardDto) => Promise<ResponseCardDto>;
   updateCard: (
     setId: string,
     cardId: string,
@@ -218,7 +218,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
   const createCard = async (
     setId: string,
     data: CreateCardDto
-  ): Promise<void> => {
+  ): Promise<ResponseCardDto> => {
     const card = await apiRequest<ResponseCardDto>(
       `/set/${setId}/card`,
       "POST",
@@ -234,6 +234,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
       }
       return new Map(prev).set(setId, existingCards);
     });
+    return card;
   };
 
   const updateCard = async (
