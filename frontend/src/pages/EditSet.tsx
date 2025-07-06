@@ -61,7 +61,6 @@ const EditSet = () => {
   });
 
   const addToUndoHistory = useCallback((action: UndoAction) => {
-    console.log("Adding to undo history:", action);
     setUndoHistory((prev) => [...prev.slice(-9), action]);
   }, []);
 

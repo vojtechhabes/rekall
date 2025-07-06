@@ -1,5 +1,6 @@
 import { Entity, Property, ManyToOne } from "@mikro-orm/core";
 import { BaseEntity } from "../../utils/bases.js";
+import { VectorType } from "pgvector/mikro-orm";
 
 import Set from "../set/setEntity.js";
 import User from "../auth/userEntity.js";
@@ -14,6 +15,9 @@ class Card extends BaseEntity {
 
   @Property()
   order!: number;
+
+  @Property({ type: VectorType, length: 768, nullable: true })
+  embedding?: number[];
 
   @ManyToOne(() => Set, { deleteRule: "cascade" })
   set!: Set;

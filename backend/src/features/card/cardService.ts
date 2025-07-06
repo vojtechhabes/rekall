@@ -1,6 +1,7 @@
 import { wrap } from "@mikro-orm/core";
 import { AppNotFoundError, AppOutOfRangeError } from "../../utils/errors.js";
 import { BaseService } from "../../utils/bases.js";
+import { generateEmbedding } from "../../utils/embeddings.js";
 
 import Card from "./cardEntity.js";
 import Set from "../set/setEntity.js";
@@ -22,6 +23,12 @@ class CardService extends BaseService {
         c.order += 1;
       }
     }
+
+    data.order = newOrder;
+
+    data.embedding = await generateEmbedding(
+      (data.front || "") + "\n\n" + (data.back || "")
+    );
 
     const card = new Card();
     wrap(card).assign(data);
@@ -76,6 +83,10 @@ class CardService extends BaseService {
         }
       }
     }
+
+    data.embedding = await generateEmbedding(
+      (data.front || card.front) + "\n\n" + (data.back || card.back)
+    );
 
     wrap(card).assign(data);
     await em.persistAndFlush(card);

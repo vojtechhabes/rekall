@@ -14,4 +14,6 @@ const orm = await MikroORM.init({
   password: process.env.DB_PASSWORD,
 });
 
+await orm.em.getConnection().execute("CREATE EXTENSION IF NOT EXISTS vector");
+
 export default orm;
