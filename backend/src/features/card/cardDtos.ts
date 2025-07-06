@@ -49,4 +49,9 @@ class ResponseCardDto extends BaseResponseDto {
   back!: string;
 }
 
-export { CreateCardDto, UpdateCardDto, ResponseCardDto };
+class SearchResponseCardDto extends ResponseCardDto {
+  @IsString()
+  setId!: string;
+}
+
+export { CreateCardDto, UpdateCardDto, ResponseCardDto, SearchResponseCardDto };

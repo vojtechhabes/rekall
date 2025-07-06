@@ -1,10 +1,15 @@
-import { Request, Response } from "express";
+import { Response } from "express";
 import useDto from "../../utils/useDto.js";
 import wrapAsync from "../../utils/wrapAsync.js";
-import { AppNotFoundError } from "../../utils/errors.js";
+import { AppNotFoundError, AppBadRequestError } from "../../utils/errors.js";
 import AuthRequest from "../../types/authRequest.js";
 
-import { CreateCardDto, UpdateCardDto, ResponseCardDto } from "./cardDtos.js";
+import {
+  CreateCardDto,
+  UpdateCardDto,
+  ResponseCardDto,
+  SearchResponseCardDto,
+} from "./cardDtos.js";
 import { cardService, setService } from "../services.js";
 
 const cardController = {
@@ -53,6 +58,21 @@ const cardController = {
     await cardService.delete(card);
 
     res.sendStatus(204);
+  },
+
+  search: async (req: AuthRequest, res: Response) => {
+    const query = req.query.query as string;
+    if (!query || query.length < 3) {
+      throw new AppBadRequestError("Query must be at least 3 characters long");
+    }
+
+    const cards = await cardService.search(req.user!.id, query, 10);
+
+    const mappedCards = await Promise.all(
+      cards.map(async (card) => await useDto(SearchResponseCardDto, card))
+    );
+
+    res.json(mappedCards);
   },
 };
 

@@ -27,19 +27,18 @@ class CardService extends BaseService {
     data.order = newOrder;
 
     data.embedding = await generateEmbedding(
-      (data.front || "") + "\n\n" + (data.back || "")
+      `${data.set!.name}:\n${data.front || ""}\n${data.back || ""}`
     );
 
     const card = new Card();
     wrap(card).assign(data);
-    card.order = newOrder;
     await em.persistAndFlush(card);
     return card;
   }
 
   async find(cardId: string): Promise<Card> {
     const em = this.getEntityManager();
-    const card = await em.findOne(Card, { id: cardId });
+    const card = await em.findOne(Card, { id: cardId }, { populate: ["set"] });
     if (!card) {
       throw new AppNotFoundError("card");
     }
@@ -51,7 +50,7 @@ class CardService extends BaseService {
     const cards = await em.find(
       Card,
       { set: set.id },
-      { orderBy: { order: "ASC" } }
+      { orderBy: { order: "ASC" }, populate: ["set"] }
     );
     return cards;
   }
@@ -84,9 +83,13 @@ class CardService extends BaseService {
       }
     }
 
-    data.embedding = await generateEmbedding(
-      (data.front || card.front) + "\n\n" + (data.back || card.back)
-    );
+    if (data.front || data.back) {
+      data.embedding = await generateEmbedding(
+        `${card.set.name}:\n${data.front || card.front}\n${
+          data.back || card.back
+        }`
+      );
+    }
 
     wrap(card).assign(data);
     await em.persistAndFlush(card);
@@ -104,6 +107,42 @@ class CardService extends BaseService {
     }
 
     await em.removeAndFlush(card);
+  }
+
+  async search(
+    ownerId: string,
+    query: string,
+    limit = 10,
+    minSimilarity = 0.82
+  ): Promise<Card[]> {
+    const em = this.getEntityManager();
+    const queryEmbedding = await generateEmbedding(query);
+
+    const sql = `
+      SELECT *
+      FROM card
+      WHERE owner_id = ? AND embedding IS NOT NULL
+        AND (1 - (embedding <=> ?::vector)) > ?
+      ORDER BY embedding <=> ?::vector
+      LIMIT ?
+    `;
+    const params = [
+      ownerId,
+      `[${queryEmbedding.join(",")}]`,
+      minSimilarity,
+      `[${queryEmbedding.join(",")}]`,
+      limit,
+    ];
+    const rawCards = await em.getConnection().execute(sql, params);
+
+    return rawCards.map((rawCard: any) => {
+      const card = new Card();
+      Object.assign(card, rawCard);
+      if (rawCard.set_id) {
+        (card as any).setId = rawCard.set_id;
+      }
+      return card;
+    });
   }
 }
 

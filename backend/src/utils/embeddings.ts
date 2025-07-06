@@ -1,5 +1,5 @@
 import { pipeline, PipelineType, env } from "@huggingface/transformers";
-import path from "path";
+import path, { normalize } from "path";
 
 class EmbeddingsPipeline {
   static task: PipelineType = "feature-extraction";
@@ -22,7 +22,7 @@ const generateEmbedding = async (text: string): Promise<number[]> => {
     text = "empty";
   }
   const extractor = await EmbeddingsPipeline.getInstance();
-  const result = await extractor(text);
+  const result = await extractor(text, { pooling: "mean", normalize: true });
   return Array.from(result.data);
 };
 

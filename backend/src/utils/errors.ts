@@ -10,6 +10,12 @@ class AppError {
   }
 }
 
+class AppBadRequestError extends AppError {
+  constructor(message: string) {
+    super(400, "BAD_REQUEST", message);
+  }
+}
+
 class AppValidationError extends AppError {
   details: {
     property: string;
@@ -73,6 +79,7 @@ class AppUnauthorizedError extends AppError {
 
 export {
   AppError,
+  AppBadRequestError,
   AppValidationError,
   AppOutOfRangeError,
   AppNotFoundError,
