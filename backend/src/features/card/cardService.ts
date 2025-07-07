@@ -108,40 +108,6 @@ class CardService extends BaseService {
 
     await em.removeAndFlush(card);
   }
-
-  async search(ownerId: string, query: string): Promise<Card[]> {
-    const em = this.getEntityManager();
-    const queryEmbedding = await generateEmbedding(query);
-
-    const sql = `
-      SELECT *
-      FROM card
-      WHERE owner_id = ? AND embedding IS NOT NULL
-        AND (1 - (embedding <=> ?::vector)) > ?
-      ORDER BY embedding <=> ?::vector
-      LIMIT ?
-    `;
-    const params = [
-      ownerId,
-      `[${queryEmbedding.join(",")}]`,
-      0.81,
-      `[${queryEmbedding.join(",")}]`,
-      6,
-    ];
-    const rawCards = await em.getConnection().execute(sql, params);
-
-    const cardIds = rawCards.map((rawCard: any) => rawCard.id);
-    const cards = await em.find(
-      Card,
-      { id: { $in: cardIds } },
-      { populate: ["set"] }
-    );
-
-    const cardMap = new Map(cards.map((card) => [card.id, card]));
-    return rawCards
-      .map((rawCard: any) => cardMap.get(rawCard.id)!)
-      .filter(Boolean);
-  }
 }
 
 export default CardService;

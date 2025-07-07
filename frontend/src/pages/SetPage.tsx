@@ -166,13 +166,12 @@ const SetPage = () => {
             <h2 className="heading heading--medium">Something went wrong</h2>
             {handleFetchSet.error && (
               <p className="note">
-                While fetching set details:
-                {handleFetchSet.error.message}
+                While fetching set details: {handleFetchSet.error.message}
               </p>
             )}
             {handleFetchCards.error && (
               <p className="note">
-                While fetching cards in this set:
+                While fetching cards in this set:{" "}
                 {handleFetchCards.error.message}
               </p>
             )}

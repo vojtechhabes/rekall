@@ -42,7 +42,7 @@ const Dashboard = () => {
           <article className="normal-layout__box">
             <h2 className="heading heading--medium">Something went wrong</h2>
             <p className="note">
-              While fetching the content:
+              While fetching the content:{" "}
               {handleFetchFolderContent.error.message}
             </p>
           </article>

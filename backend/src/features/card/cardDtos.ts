@@ -5,11 +5,8 @@ import {
   Length,
   NotEquals,
   ValidateIf,
-  ValidateNested,
 } from "class-validator";
-import { Type } from "class-transformer";
 import { BaseResponseDto } from "../../utils/bases.js";
-import { ReducedSetDto } from "../set/setDtos.js";
 
 class CreateCardDto {
   @IsString()
@@ -52,10 +49,4 @@ class ResponseCardDto extends BaseResponseDto {
   back!: string;
 }
 
-class SearchResponseCardDto extends ResponseCardDto {
-  @ValidateNested()
-  @Type(() => ReducedSetDto)
-  set!: ReducedSetDto;
-}
-
-export { CreateCardDto, UpdateCardDto, ResponseCardDto, SearchResponseCardDto };
+export { CreateCardDto, UpdateCardDto, ResponseCardDto };

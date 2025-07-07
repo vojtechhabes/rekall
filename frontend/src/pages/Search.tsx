@@ -3,14 +3,19 @@ import Header from "../components/design/Header";
 import Set from "../components/design/Set";
 import { useSearchParams } from "react-router";
 import { useContent } from "../contexts/ContentContext";
-import { SearchResponseCardDto } from "../dtos/cardDtos";
+import { ResponseContentSearchDto } from "../dtos/contentSearchDtos";
 import { useEffect, useState } from "react";
 import useAsync from "../utils/useAsyncHook";
 import LoadingBox from "../components/design/LoadingBox";
+import Input from "../components/design/Input";
+import Button from "../components/design/Button";
 
 const Search = () => {
   const [searchParams] = useSearchParams();
-  const [results, setResults] = useState<SearchResponseCardDto[] | null>(null);
+  const [results, setResults] = useState<ResponseContentSearchDto | null>(null);
+  const [searchQuery, setSearchQuery] = useState<string>(
+    searchParams.get("query") || ""
+  );
   const { searchCards } = useContent();
 
   const handleFetchResults = useAsync(async () => {
@@ -19,10 +24,9 @@ const Search = () => {
   });
 
   useEffect(() => {
-    if (searchParams.get("query")) {
+    setResults(null);
+    if (searchParams.get("query") && searchParams.get("query")!.length >= 3) {
       handleFetchResults.execute();
-    } else {
-      setResults([]);
     }
   }, [searchParams]);
 
@@ -30,6 +34,25 @@ const Search = () => {
     <>
       <Header title="Search" backLink="/" />
       <main className="normal-layout">
+        <section className="search-bar">
+          <Input
+            name="query"
+            icon="search"
+            type="text"
+            placeholder="Ask about your workspace..."
+            autoFocus
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+            }}
+          />
+          <Button
+            icon="search"
+            format="normal"
+            color="primary"
+            to={`/search?query=${searchQuery.trim() || ""}`}
+          />
+        </section>
         {handleFetchResults.loading && (
           <LoadingBox message="Loading results..." />
         )}
@@ -37,59 +60,67 @@ const Search = () => {
           <article className="normal-layout__box">
             <h2 className="heading heading--medium">Something went wrong</h2>
             <p className="note">
-              While fetching search results:
-              {handleFetchResults.error.message}
+              While fetching search results: {handleFetchResults.error.message}
             </p>
           </article>
         )}
-        {results && results.length === 0 && (
-          <article className="normal-layout__box">
-            <h2 className="heading heading--medium">No results found</h2>
-            <p className="note">
-              No cards or sets matched your search query. Try a different term.
-            </p>
-          </article>
-        )}
-        {results && results.length > 0 && (
-          <section className="normal-layout__group">
-            <h2 className="heading heading--medium">Cards</h2>
+        {!handleFetchResults.loading &&
+          !handleFetchResults.error &&
+          results && (
+            <>
+              <section className="normal-layout__box">
+                <h2 className="heading heading--medium">Quick answer</h2>
+                <p>{results.quickAnswer}</p>
+              </section>
+              {results.cards.length === 0 && (
+                <p className="note">No results found for your search query.</p>
+              )}
+              {results.cards.length > 0 && (
+                <>
+                  <section className="normal-layout__group">
+                    <h2 className="heading heading--medium">Cards</h2>
 
-            <ul className="cards-list">
-              {results.map((card) => (
-                <li key={card.id}>
-                  <Card
-                    setId={card.set.id}
-                    cardId={card.id}
-                    frontText={card.front}
-                    backText={card.back}
-                    description={card.set.name}
-                    size="small"
-                    linkToSet
-                    editable={false}
-                  />
-                </li>
-              ))}
-            </ul>
+                    <ul className="cards-list">
+                      {results.cards.map((card) => (
+                        <li key={card.id}>
+                          <Card
+                            setId={card.set.id}
+                            cardId={card.id}
+                            frontText={card.front}
+                            backText={card.back}
+                            description={card.set.name}
+                            size="small"
+                            linkToSet
+                            editable={false}
+                          />
+                        </li>
+                      ))}
+                    </ul>
 
-            <h2 className="heading heading--medium">Sets</h2>
+                    <h2 className="heading heading--medium">Sets</h2>
 
-            <ul className="library-content-list">
-              {Array.from(
-                new Map(results.map((card) => [card.set.id, card.set])).values()
-              ).map((set) => (
-                <li key={set.id}>
-                  <Set
-                    name={set.name}
-                    actionButtonIcon="school"
-                    actionButtonLink={`/set/${set.id}/learn`}
-                    link={`/set/${set.id}`}
-                    customColor={set?.color ?? undefined}
-                  />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+                    <ul className="library-content-list">
+                      {Array.from(
+                        new Map(
+                          results.cards.map((card) => [card.set.id, card.set])
+                        ).values()
+                      ).map((set) => (
+                        <li key={set.id}>
+                          <Set
+                            name={set.name}
+                            actionButtonIcon="school"
+                            actionButtonLink={`/set/${set.id}/learn`}
+                            link={`/set/${set.id}`}
+                            customColor={set?.color ?? undefined}
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                </>
+              )}
+            </>
+          )}
       </main>
     </>
   );

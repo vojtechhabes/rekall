@@ -1,4 +1,6 @@
 @use "variables" as *;
+@use "../mixins/flex-boxes" as *;
+
 #root {
   padding: $sp-300;
   box-sizing: border-box;
@@ -18,4 +20,9 @@ input:-webkit-autofill:active {
 
 input:-webkit-autofill {
   -webkit-text-fill-color: var(--color-primary) !important;
+}
+
+.search-bar {
+  @include flex-row-small;
+  width: 100%;
 }

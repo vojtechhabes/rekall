@@ -145,19 +145,18 @@ const FolderPage = () => {
             <h2 className="heading heading--medium">Something went wrong</h2>)
             {handleFetchFolder.error && (
               <p className="note">
-                While fetching folder details:
-                {handleFetchFolder.error.message}
+                While fetching folder details: {handleFetchFolder.error.message}
               </p>
             )}
             {handleFetchFolderPath.error && (
               <p className="note">
-                While fetching folder path:
+                While fetching folder path:{" "}
                 {handleFetchFolderPath.error.message}
               </p>
             )}
             {handleFetchFolderContent.error && (
               <p className="note">
-                While fetching folder content:
+                While fetching folder content:{" "}
                 {handleFetchFolderContent.error.message}
               </p>
             )}
