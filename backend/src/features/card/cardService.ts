@@ -109,12 +109,7 @@ class CardService extends BaseService {
     await em.removeAndFlush(card);
   }
 
-  async search(
-    ownerId: string,
-    query: string,
-    limit = 10,
-    minSimilarity = 0.82
-  ): Promise<Card[]> {
+  async search(ownerId: string, query: string, limit = 8): Promise<Card[]> {
     const em = this.getEntityManager();
     const queryEmbedding = await generateEmbedding(query);
 
@@ -129,20 +124,23 @@ class CardService extends BaseService {
     const params = [
       ownerId,
       `[${queryEmbedding.join(",")}]`,
-      minSimilarity,
+      0.81,
       `[${queryEmbedding.join(",")}]`,
       limit,
     ];
     const rawCards = await em.getConnection().execute(sql, params);
 
-    return rawCards.map((rawCard: any) => {
-      const card = new Card();
-      Object.assign(card, rawCard);
-      if (rawCard.set_id) {
-        (card as any).setId = rawCard.set_id;
-      }
-      return card;
-    });
+    const cardIds = rawCards.map((rawCard: any) => rawCard.id);
+    const cards = await em.find(
+      Card,
+      { id: { $in: cardIds } },
+      { populate: ["set"] }
+    );
+
+    const cardMap = new Map(cards.map((card) => [card.id, card]));
+    return rawCards
+      .map((rawCard: any) => cardMap.get(rawCard.id)!)
+      .filter(Boolean);
   }
 }
 

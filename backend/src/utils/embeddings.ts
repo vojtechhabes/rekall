@@ -18,6 +18,7 @@ class EmbeddingsPipeline {
 
 const generateEmbedding = async (text: string): Promise<number[]> => {
   text = text.trim();
+  text = text.toLowerCase();
   if (!text) {
     text = "empty";
   }
