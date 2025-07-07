@@ -139,17 +139,29 @@ const FolderPage = () => {
           </article>
         )}
 
-        {handleFetchFolder.error && (
+        {(handleFetchFolder.error ||
+          handleFetchFolderPath.error ||
+          handleFetchFolderContent.error) && (
           <article className="normal-layout__box">
-            <h2 className="heading heading--medium">Something went wrong</h2>
-            <p className="note">{handleFetchFolder.error.message}</p>
-          </article>
-        )}
-
-        {handleFetchFolderPath.error && (
-          <article className="normal-layout__box">
-            <h2 className="heading heading--medium">Something went wrong</h2>
-            <p className="note">{handleFetchFolderPath.error.message}</p>
+            <h2 className="heading heading--medium">Something went wrong</h2>)
+            {handleFetchFolder.error && (
+              <p className="note">
+                While fetching folder details:
+                {handleFetchFolder.error.message}
+              </p>
+            )}
+            {handleFetchFolderPath.error && (
+              <p className="note">
+                While fetching folder path:
+                {handleFetchFolderPath.error.message}
+              </p>
+            )}
+            {handleFetchFolderContent.error && (
+              <p className="note">
+                While fetching folder content:
+                {handleFetchFolderContent.error.message}
+              </p>
+            )}
           </article>
         )}
 

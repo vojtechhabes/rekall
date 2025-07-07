@@ -37,7 +37,10 @@ const Search = () => {
         {handleFetchResults.error && (
           <article className="normal-layout__box">
             <h2 className="heading heading--medium">Something went wrong</h2>
-            <p className="note">{handleFetchResults.error.message}</p>
+            <p className="note">
+              While fetching search results:
+              {handleFetchResults.error.message}
+            </p>
           </article>
         )}
         {results && results.length === 0 && (

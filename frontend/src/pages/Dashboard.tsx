@@ -42,7 +42,10 @@ const Dashboard = () => {
         {handleFetchFolderContent.error && (
           <article className="normal-layout__box">
             <h2 className="heading heading--medium">Something went wrong</h2>
-            <p className="note">{handleFetchFolderContent.error.message}</p>
+            <p className="note">
+              While fetching the content:
+              {handleFetchFolderContent.error.message}
+            </p>
           </article>
         )}
 
