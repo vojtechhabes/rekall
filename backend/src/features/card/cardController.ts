@@ -11,6 +11,7 @@ import {
   SearchResponseCardDto,
 } from "./cardDtos.js";
 import { cardService, setService } from "../services.js";
+import { answerQuery } from "../../utils/ai.js";
 
 const cardController = {
   create: async (req: AuthRequest, res: Response) => {
@@ -67,6 +68,8 @@ const cardController = {
     }
 
     const cards = await cardService.search(req.user!.id, query);
+
+    console.log("Quick answer:", await answerQuery(query, cards));
 
     const mappedCards = await Promise.all(
       cards.map(async (card) => await useDto(SearchResponseCardDto, card))

@@ -1,7 +1,7 @@
 import { wrap } from "@mikro-orm/core";
 import { AppNotFoundError, AppOutOfRangeError } from "../../utils/errors.js";
 import { BaseService } from "../../utils/bases.js";
-import { generateEmbedding } from "../../utils/embeddings.js";
+import { generateEmbedding } from "../../utils/ai.js";
 
 import Card from "./cardEntity.js";
 import Set from "../set/setEntity.js";

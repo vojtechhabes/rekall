@@ -65,7 +65,7 @@ const Header = ({ title, backLink }: HeaderProps) => {
               type="text"
               autoFocus
               required
-              placeholder="Ask me anything..."
+              placeholder="Ask about workspace..."
               defaultValue={currentQuery}
             />
             <section className="header__search-actions">
