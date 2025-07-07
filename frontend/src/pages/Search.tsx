@@ -68,35 +68,16 @@ const Search = () => {
           !handleFetchResults.error &&
           results && (
             <>
-              <section className="normal-layout__box">
-                <h2 className="heading heading--medium">Quick answer</h2>
-                <p>{results.quickAnswer}</p>
-              </section>
               {results.cards.length === 0 && (
                 <p className="note">No results found for your search query.</p>
               )}
               {results.cards.length > 0 && (
                 <>
+                  <section className="normal-layout__box">
+                    <h2 className="heading heading--medium">Quick answer</h2>
+                    <p>{results.quickAnswer}</p>
+                  </section>
                   <section className="normal-layout__group">
-                    <h2 className="heading heading--medium">Cards</h2>
-
-                    <ul className="cards-list">
-                      {results.cards.map((card) => (
-                        <li key={card.id}>
-                          <Card
-                            setId={card.set.id}
-                            cardId={card.id}
-                            frontText={card.front}
-                            backText={card.back}
-                            description={card.set.name}
-                            size="small"
-                            linkToSet
-                            editable={false}
-                          />
-                        </li>
-                      ))}
-                    </ul>
-
                     <h2 className="heading heading--medium">Sets</h2>
 
                     <ul className="library-content-list">
@@ -112,6 +93,25 @@ const Search = () => {
                             actionButtonLink={`/set/${set.id}/learn`}
                             link={`/set/${set.id}`}
                             customColor={set?.color ?? undefined}
+                          />
+                        </li>
+                      ))}
+                    </ul>
+
+                    <h2 className="heading heading--medium">Cards</h2>
+
+                    <ul className="cards-list">
+                      {results.cards.map((card) => (
+                        <li key={card.id}>
+                          <Card
+                            setId={card.set.id}
+                            cardId={card.id}
+                            frontText={card.front}
+                            backText={card.back}
+                            description={card.set.name}
+                            size="small"
+                            linkToSet
+                            editable={false}
                           />
                         </li>
                       ))}
