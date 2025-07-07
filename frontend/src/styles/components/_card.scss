@@ -71,6 +71,15 @@
     transform: rotateY(180deg);
   }
 
+  &__description {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    font-size: $fs-small;
+    font-weight: $fw-normal;
+    color: var(--color-placeholder);
+  }
+
   &__actions {
     position: absolute;
     top: 0;

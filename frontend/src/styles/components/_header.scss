@@ -51,4 +51,18 @@
       left: 0;
     }
   }
+
+  &__search-form {
+    display: flex;
+    align-items: center;
+    gap: $sp-200;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  &__search-actions {
+    display: flex;
+    gap: $sp-100;
+    align-items: center;
+  }
 }

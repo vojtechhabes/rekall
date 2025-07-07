@@ -10,11 +10,26 @@ interface CardProps {
   cardId?: string;
   frontText: string;
   backText: string;
+  description?: string;
+  linkToSet?: boolean;
+  editable?: boolean;
   size: "small" | "large";
 }
 
 const Card = forwardRef<HTMLElement, CardProps>(
-  ({ setId, cardId, frontText, backText, size }: CardProps, ref) => {
+  (
+    {
+      setId,
+      cardId,
+      frontText,
+      backText,
+      size,
+      description,
+      linkToSet,
+      editable = true,
+    }: CardProps,
+    ref
+  ) => {
     const { updateCard } = useContent();
 
     const [cardFlipped, setCardFlipped] = useState(false);
@@ -89,13 +104,26 @@ const Card = forwardRef<HTMLElement, CardProps>(
                   className="card__actions"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <Button
-                    icon="edit"
-                    format="small"
-                    color="container"
-                    onClick={() => updateCardModalRef.current?.open()}
-                  />
+                  {editable && (
+                    <Button
+                      icon="edit"
+                      format="small"
+                      color="container"
+                      onClick={() => updateCardModalRef.current?.open()}
+                    />
+                  )}
+                  {linkToSet && (
+                    <Button
+                      icon="open_in_new"
+                      format="small"
+                      color="container"
+                      to={`/set/${setId}`}
+                    />
+                  )}
                 </section>
+              )}
+              {description && (
+                <p className="card__description">{description}</p>
               )}
             </section>
             <section className="card__back">
@@ -107,13 +135,26 @@ const Card = forwardRef<HTMLElement, CardProps>(
                   className="card__actions"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <Button
-                    icon="edit"
-                    format="small"
-                    color="container"
-                    onClick={() => updateCardModalRef.current?.open()}
-                  />
+                  {editable && (
+                    <Button
+                      icon="edit"
+                      format="small"
+                      color="container"
+                      onClick={() => updateCardModalRef.current?.open()}
+                    />
+                  )}
+                  {linkToSet && (
+                    <Button
+                      icon="open_in_new"
+                      format="small"
+                      color="container"
+                      to={`/set/${setId}`}
+                    />
+                  )}
                 </section>
+              )}
+              {description && (
+                <p className="card__description">{description}</p>
               )}
             </section>
           </div>

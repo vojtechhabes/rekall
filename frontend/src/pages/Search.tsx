@@ -1,70 +1,93 @@
-import Folder from "../components/design/Folder";
+import Card from "../components/design/Card";
 import Header from "../components/design/Header";
 import Set from "../components/design/Set";
+import { useSearchParams } from "react-router";
+import { useContent } from "../contexts/ContentContext";
+import { SearchResponseCardDto } from "../dtos/cardDtos";
+import { useEffect, useState } from "react";
+import useAsync from "../utils/useAsyncHook";
 
 const Search = () => {
+  const [searchParams] = useSearchParams();
+  const [results, setResults] = useState<SearchResponseCardDto[] | null>(null);
+  const { searchCards } = useContent();
+
+  const handleFetchResults = useAsync(async () => {
+    const content = await searchCards(searchParams.get("query")!);
+    setResults(content);
+  });
+
+  useEffect(() => {
+    if (searchParams.get("query")) {
+      handleFetchResults.execute();
+    } else {
+      setResults([]);
+    }
+  }, [searchParams]);
+
   return (
     <>
       <Header title="Search" backLink="/" />
       <main className="normal-layout">
-        <section className="normal-layout__group">
-          <p className="note">“Jaké je časové vymezení romantismu?”</p>
-
+        {handleFetchResults.loading && (
+          <article className="normal-layout__group">
+            <p className="note">Loading...</p>
+          </article>
+        )}
+        {handleFetchResults.error && (
           <article className="normal-layout__box">
-            <h2 className="heading heading--medium">Quick answer</h2>
-            <p>
-              Romantismus byl umělecký a kulturní směr, který se rozvíjel
-              především na konci 18. století a v první polovině 19. století.
+            <h2 className="heading heading--medium">Something went wrong</h2>
+            <p className="note">{handleFetchResults.error.message}</p>
+          </article>
+        )}
+        {results && results.length === 0 && (
+          <article className="normal-layout__box">
+            <h2 className="heading heading--medium">No results found</h2>
+            <p className="note">
+              No cards or sets matched your search query. Try a different term.
             </p>
           </article>
-        </section>
+        )}
+        {results && results.length > 0 && (
+          <section className="normal-layout__group">
+            <h2 className="heading heading--medium">Cards</h2>
 
-        <section className="normal-layout__group">
-          <h2 className="heading heading--large">Relevant content</h2>
+            <ul className="cards-list">
+              {results.map((card) => (
+                <li key={card.id}>
+                  <Card
+                    setId={card.set.id}
+                    cardId={card.id}
+                    frontText={card.front}
+                    backText={card.back}
+                    description={card.set.name}
+                    size="small"
+                    linkToSet
+                    editable={false}
+                  />
+                </li>
+              ))}
+            </ul>
 
-          <h2 className="heading heading--medium">Sets</h2>
+            <h2 className="heading heading--medium">Sets</h2>
 
-          <ul className="library-content-list">
-            <li>
-              <Set
-                name="Set 1"
-                description="In Folder 1"
-                actionButtonIcon="school"
-                actionButtonLink="/set/learn"
-                link="/set"
-              />
-            </li>
-            <li>
-              <Set
-                name="Set 2"
-                description="In Folder 1"
-                actionButtonIcon="school"
-                actionButtonLink="/set/learn"
-                link="/set"
-              />
-            </li>
-            <li>
-              <Set
-                name="Set 3"
-                description="In Folder 1"
-                actionButtonIcon="school"
-                actionButtonLink="/set/learn"
-                link="/set"
-              />
-            </li>
-          </ul>
-
-          <h2 className="heading heading--medium">Folders</h2>
-
-          <ul className="library-content-list">
-            <li>
-              <Folder name="Folder 1" link="/folder" />
-            </li>
-            <li>
-              <Folder name="Folder 2" link="/folder" />
-            </li>
-          </ul>
-        </section>
+            <ul className="library-content-list">
+              {Array.from(
+                new Map(results.map((card) => [card.set.id, card.set])).values()
+              ).map((set) => (
+                <li key={set.id}>
+                  <Set
+                    name={set.name}
+                    actionButtonIcon="school"
+                    actionButtonLink={`/set/${set.id}/learn`}
+                    link={`/set/${set.id}`}
+                    customColor={set?.color ?? undefined}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </main>
     </>
   );

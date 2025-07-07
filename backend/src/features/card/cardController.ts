@@ -66,7 +66,7 @@ const cardController = {
       throw new AppBadRequestError("Query must be at least 3 characters long");
     }
 
-    const cards = await cardService.search(req.user!.id, query, 10);
+    const cards = await cardService.search(req.user!.id, query);
 
     const mappedCards = await Promise.all(
       cards.map(async (card) => await useDto(SearchResponseCardDto, card))

@@ -16,6 +16,7 @@ import { CreateSetDto, ResponseSetDto, UpdateSetDto } from "../dtos/setDtos";
 import {
   CreateCardDto,
   ResponseCardDto,
+  SearchResponseCardDto,
   UpdateCardDto,
 } from "../dtos/cardDtos";
 
@@ -50,6 +51,7 @@ interface ContentContextProps {
     data: UpdateCardDto
   ) => Promise<ResponseCardDto>;
   deleteCard: (setId: string, cardId: string) => Promise<void>;
+  searchCards: (query: string) => Promise<SearchResponseCardDto[]>;
 }
 
 const ContentContext = createContext<ContentContextProps | null>(null);
@@ -345,6 +347,15 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
     });
   };
 
+  const searchCards = async (
+    query: string
+  ): Promise<SearchResponseCardDto[]> => {
+    return await apiRequest<SearchResponseCardDto[]>(
+      `/card/search?query=${encodeURIComponent(query)}`,
+      "GET"
+    );
+  };
+
   useEffect(() => {
     if (!user) {
       setFolders(new Map());
@@ -379,6 +390,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
         createCard,
         updateCard,
         deleteCard,
+        searchCards,
       }}
     >
       {children}

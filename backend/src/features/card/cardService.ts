@@ -109,7 +109,7 @@ class CardService extends BaseService {
     await em.removeAndFlush(card);
   }
 
-  async search(ownerId: string, query: string, limit = 8): Promise<Card[]> {
+  async search(ownerId: string, query: string): Promise<Card[]> {
     const em = this.getEntityManager();
     const queryEmbedding = await generateEmbedding(query);
 
@@ -126,7 +126,7 @@ class CardService extends BaseService {
       `[${queryEmbedding.join(",")}]`,
       0.81,
       `[${queryEmbedding.join(",")}]`,
-      limit,
+      6,
     ];
     const rawCards = await em.getConnection().execute(sql, params);
 
