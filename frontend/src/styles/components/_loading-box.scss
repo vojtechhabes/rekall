@@ -1,0 +1,25 @@
+@use "../base/variables" as *;
+
+.loading-box {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-200;
+
+  &__spinner {
+    width: $sp-400;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: $sp-050 solid var(--color-normal-stroke);
+    border-right-color: var(--color-primary);
+    animation: loaderAnimation 1s infinite linear;
+  }
+}
+
+@keyframes loaderAnimation {
+  to {
+    transform: rotate(1turn);
+  }
+}

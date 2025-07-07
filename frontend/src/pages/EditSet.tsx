@@ -11,6 +11,7 @@ import Textarea from "../components/design/Textarea";
 import { DndContext } from "@dnd-kit/core";
 import { SortableContext } from "@dnd-kit/sortable";
 import SortableCard from "../components/design/SortableCard";
+import LoadingBox from "../components/design/LoadingBox";
 
 interface UndoAction {
   type: "create" | "update" | "delete";
@@ -270,9 +271,7 @@ const EditSet = () => {
         </section>
 
         {(handleFetchSet.loading || handleFetchCards.loading) && (
-          <article className="normal-layout__group">
-            <p className="note">Loading...</p>
-          </article>
+          <LoadingBox message="Loading set and cards..." />
         )}
 
         {(handleFetchSet.error || handleFetchCards.error) && (

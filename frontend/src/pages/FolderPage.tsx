@@ -16,6 +16,7 @@ import Modal, { ModalHandle } from "../components/design/Modal";
 import Input from "../components/design/Input";
 import EmojiPicker from "../components/design/EmojiPicker";
 import ColorSelect from "../components/ColorSelect";
+import LoadingBox from "../components/design/LoadingBox";
 
 const FolderPage = () => {
   const { folderId } = useParams();
@@ -134,9 +135,7 @@ const FolderPage = () => {
         {(handleFetchFolder.loading ||
           handleFetchFolderContent.loading ||
           handleFetchFolderPath.loading) && (
-          <article className="normal-layout__group">
-            <p className="note">Loading...</p>
-          </article>
+          <LoadingBox message="Loading folder and content..." />
         )}
 
         {(handleFetchFolder.error ||

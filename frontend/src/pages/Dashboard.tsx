@@ -6,6 +6,7 @@ import { FolderContentDto } from "../dtos/folderDtos";
 import { useContent } from "../contexts/ContentContext";
 import useAsync from "../utils/useAsyncHook";
 import CreateContent from "../components/CreateContent";
+import LoadingBox from "../components/design/LoadingBox";
 
 const Dashboard = () => {
   const { folderContents, fetchFolderContent } = useContent();
@@ -34,9 +35,7 @@ const Dashboard = () => {
         <CreateContent />
 
         {handleFetchFolderContent.loading && (
-          <article className="normal-layout__group">
-            <p className="note">Loading...</p>
-          </article>
+          <LoadingBox message="Loading content..." />
         )}
 
         {handleFetchFolderContent.error && (

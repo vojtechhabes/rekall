@@ -13,6 +13,7 @@ import ButtonListModal, {
 } from "../components/design/ButtonListModal";
 import Modal, { ModalHandle } from "../components/design/Modal";
 import ColorSelect from "../components/ColorSelect";
+import LoadingBox from "../components/design/LoadingBox";
 
 const SetPage = () => {
   const { setId } = useParams();
@@ -157,9 +158,7 @@ const SetPage = () => {
         </section>
 
         {(handleFetchSet.loading || handleFetchCards.loading) && (
-          <article className="normal-layout__group">
-            <p className="note">Loading...</p>
-          </article>
+          <LoadingBox message="Loading set and cards..." />
         )}
 
         {(handleFetchSet.error || handleFetchCards.error) && (

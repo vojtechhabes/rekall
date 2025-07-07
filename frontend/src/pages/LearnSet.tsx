@@ -10,6 +10,7 @@ import useAsync from "../utils/useAsyncHook";
 import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
 import confetti from "canvas-confetti";
+import LoadingBox from "../components/design/LoadingBox";
 
 gsap.registerPlugin(Draggable);
 
@@ -296,11 +297,7 @@ const LearnSet = () => {
       <Header title={currentSet?.name} backLink={`/set/${setId}`} />
 
       {(handleFetchSet.loading || handleFetchCards.loading) && (
-        <main className="normal-layout">
-          <article className="normal-layout__group">
-            <p className="note">Loading...</p>
-          </article>
-        </main>
+        <LoadingBox message="Loading set and cards..." />
       )}
 
       {(handleFetchSet.error || handleFetchCards.error) && (

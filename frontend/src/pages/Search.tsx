@@ -6,6 +6,7 @@ import { useContent } from "../contexts/ContentContext";
 import { SearchResponseCardDto } from "../dtos/cardDtos";
 import { useEffect, useState } from "react";
 import useAsync from "../utils/useAsyncHook";
+import LoadingBox from "../components/design/LoadingBox";
 
 const Search = () => {
   const [searchParams] = useSearchParams();
@@ -30,9 +31,7 @@ const Search = () => {
       <Header title="Search" backLink="/" />
       <main className="normal-layout">
         {handleFetchResults.loading && (
-          <article className="normal-layout__group">
-            <p className="note">Loading...</p>
-          </article>
+          <LoadingBox message="Loading results..." />
         )}
         {handleFetchResults.error && (
           <article className="normal-layout__box">
