@@ -70,17 +70,23 @@ const Card = forwardRef<HTMLElement, CardProps>(
 
     const updateCardModalRef = useRef<ModalHandle>(null);
 
-    const handleUpdateCard = useAsync(async (e: React.FormEvent) => {
-      e.preventDefault();
-      const form = e.currentTarget as HTMLFormElement;
-      const formData = new FormData(form);
-      const front = formData.get("front") as string;
-      const back = formData.get("back") as string;
+    const handleUpdateCard = useAsync(
+      async (e: React.FormEvent) => {
+        e.preventDefault();
+        const form = e.currentTarget as HTMLFormElement;
+        const formData = new FormData(form);
+        const front = formData.get("front") as string;
+        const back = formData.get("back") as string;
 
-      await updateCard(setId!, cardId!, { front, back });
+        await updateCard(setId!, cardId!, { front, back });
 
-      updateCardModalRef.current?.close();
-    });
+        updateCardModalRef.current?.close();
+      },
+      {
+        successMessage: "Card edited successfully!",
+        loadingMessage: "Saving changes...",
+      }
+    );
 
     return (
       <>
