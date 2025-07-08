@@ -42,6 +42,14 @@ b {
   font-weight: $fw-bold;
 }
 
+u {
+  text-decoration: underline;
+}
+
+em {
+  font-style: italic;
+}
+
 a {
   color: var(--color-primary);
   text-decoration: none;

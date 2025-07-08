@@ -3,6 +3,7 @@ import path from "path";
 import Card from "../features/card/cardEntity.js";
 import { GoogleGenAI } from "@google/genai";
 import "dotenv/config";
+import { htmlToText } from "html-to-text";
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -37,12 +38,18 @@ const generateEmbedding = async (text: string): Promise<number[]> => {
 const answerQuery = async (query: string, cards: Card[]): Promise<string> => {
   const snippets = cards
     .slice(0, 6)
-    .map(
-      ({ set, front, back }) =>
-        `Flashcard from set "${set.name}"\nQ: ${front
-          .replace(/\n/g, " ")
-          .trim()}\nA: ${back.replace(/\n/g, " ").trim()}`
-    )
+    .map(({ set, front, back }) => {
+      front = htmlToText(front, {
+        wordwrap: false,
+      });
+      front = front.replace(/\n/g, " ").trim();
+
+      back = htmlToText(back, {
+        wordwrap: false,
+      });
+      back = back.replace(/\n/g, " ").trim();
+      return `Flashcard from set "${set.name}"\nFront: ${front}\nBack: ${back}`;
+    })
     .join("\n\n");
 
   const systemPrompt = `
@@ -50,11 +57,11 @@ You are a helpful and knowledgeable assistant that answers questions using only 
 
 Instructions:
 - Use only the information in the provided flashcards.
-- Answer in full, natural-sounding sentences.
+- Answer in full, natural-sounding shorter sentences.
 - Be clear, concise, and conversational.
 - Match the language of the question (e.g., if the question is in Czech, answer in Czech).
 - If none of the flashcards are relevant to the question, respond that you don't have information about that.
-- Optionally mention the flashcard set name when it's helpful to do so.
+- Optionally mention the set name when it's helpful to do so.
 `.trim();
 
   const userPrompt = `

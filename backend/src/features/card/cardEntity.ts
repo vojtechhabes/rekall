@@ -7,10 +7,10 @@ import User from "../auth/userEntity.js";
 
 @Entity()
 class Card extends BaseEntity {
-  @Property()
+  @Property({ columnType: "text" })
   front!: string;
 
-  @Property()
+  @Property({ columnType: "text" })
   back!: string;
 
   @Property()

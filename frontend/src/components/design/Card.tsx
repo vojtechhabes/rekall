@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect, forwardRef } from "react";
 import Button from "./Button";
 import Modal, { ModalHandle } from "./Modal";
-import Textarea from "./Textarea";
 import { useContent } from "../../contexts/ContentContext";
 import useAsync from "../../utils/useAsyncHook";
+import TiptapReadOnly from "../TiptapReadOnly";
+import Tiptap from "../Tiptap";
 
 interface CardProps {
   setId?: string;
@@ -34,6 +35,8 @@ const Card = forwardRef<HTMLElement, CardProps>(
 
     const [cardFlipped, setCardFlipped] = useState(false);
     const [animateFlip, setAnimateFlip] = useState(true);
+    const [modalFrontText, setModalFrontText] = useState(frontText);
+    const [modalBackText, setModalBackText] = useState(backText);
 
     const frontTextRef = useRef<HTMLParagraphElement>(null);
     const backTextRef = useRef<HTMLParagraphElement>(null);
@@ -68,17 +71,19 @@ const Card = forwardRef<HTMLElement, CardProps>(
       }
     }, [frontText, backText, size]);
 
+    useEffect(() => {
+      setModalFrontText(frontText);
+      setModalBackText(backText);
+    }, [frontText, backText]);
+
     const updateCardModalRef = useRef<ModalHandle>(null);
 
     const handleUpdateCard = useAsync(
-      async (e: React.FormEvent) => {
-        e.preventDefault();
-        const form = e.currentTarget as HTMLFormElement;
-        const formData = new FormData(form);
-        const front = formData.get("front") as string;
-        const back = formData.get("back") as string;
-
-        await updateCard(setId!, cardId!, { front, back });
+      async () => {
+        await updateCard(setId!, cardId!, {
+          front: modalFrontText,
+          back: modalBackText,
+        });
 
         updateCardModalRef.current?.close();
       },
@@ -102,9 +107,9 @@ const Card = forwardRef<HTMLElement, CardProps>(
         >
           <div className="card__content">
             <section className="card__front">
-              <p ref={frontTextRef} className="card__text">
-                {frontText}
-              </p>
+              <div ref={frontTextRef} className="card__text">
+                <TiptapReadOnly value={frontText} />
+              </div>
               {setId && cardId && (
                 <section
                   className="card__actions"
@@ -133,9 +138,9 @@ const Card = forwardRef<HTMLElement, CardProps>(
               )}
             </section>
             <section className="card__back">
-              <p ref={backTextRef} className="card__text">
-                {backText}
-              </p>
+              <div ref={backTextRef} className="card__text">
+                <TiptapReadOnly value={backText} />
+              </div>
               {setId && cardId && (
                 <section
                   className="card__actions"
@@ -171,29 +176,28 @@ const Card = forwardRef<HTMLElement, CardProps>(
             <p className="note">
               Change the front and back content of the card.
             </p>
-            <form className="form" onSubmit={handleUpdateCard.execute}>
-              <Textarea
+            <section className="form">
+              <Tiptap
                 label="Front"
-                name="front"
-                required
-                defaultValue={frontText}
+                value={modalFrontText}
+                onChange={setModalFrontText}
               />
-              <Textarea
+              <Tiptap
                 label="Back"
-                name="back"
-                required
-                defaultValue={backText}
+                value={modalBackText}
+                onChange={setModalBackText}
               />
               <section className="actions">
                 <Button
-                  type="submit"
                   format="normal"
                   color="primary"
                   label="Save"
                   icon="done"
+                  onClick={handleUpdateCard.execute}
+                  disabled={handleUpdateCard.loading}
                 />
               </section>
-            </form>
+            </section>
           </Modal>
         )}
       </>

@@ -7,7 +7,7 @@ import { ResponseSetDto } from "../dtos/setDtos";
 import useAsync from "../utils/useAsyncHook";
 import { ResponseCardDto, UpdateCardDto } from "../dtos/cardDtos";
 import Modal, { ModalHandle } from "../components/design/Modal";
-import Textarea from "../components/design/Textarea";
+import Tiptap from "../components/Tiptap";
 import { DndContext } from "@dnd-kit/core";
 import { SortableContext } from "@dnd-kit/sortable";
 import SortableCard from "../components/design/SortableCard";
@@ -46,6 +46,8 @@ const EditSet = () => {
   );
   const [addOrder, setAddOrder] = useState<number | null>(null);
   const [undoHistory, setUndoHistory] = useState<UndoAction[]>([]);
+  const [cardFront, setCardFront] = useState("<p></p>");
+  const [cardBack, setCardBack] = useState("<p></p>");
 
   const debounceTimeouts = useRef<
     Map<string, Map<string, ReturnType<typeof setTimeout>>>
@@ -116,16 +118,10 @@ const EditSet = () => {
   }, [handleUndo]);
 
   const handleCreateCard = useAsync(
-    async (e: React.FormEvent) => {
-      e.preventDefault();
-      const form = e.currentTarget as HTMLFormElement;
-      const formData = new FormData(form);
-      const front = formData.get("front") as string;
-      const back = formData.get("back") as string;
-
+    async () => {
       const newCard = await createCard(setId!, {
-        front,
-        back,
+        front: cardFront,
+        back: cardBack,
         order: addOrder || undefined,
       });
 
@@ -137,6 +133,8 @@ const EditSet = () => {
         });
       }
 
+      setCardFront("<p></p>");
+      setCardBack("<p></p>");
       newCardModalRef.current?.close();
     },
     {
@@ -176,26 +174,23 @@ const EditSet = () => {
   );
 
   const handleDebounceUpdateCard = useCallback(
-    (e: React.ChangeEvent<HTMLTextAreaElement>, cardId: string) => {
-      const value = e.currentTarget.value;
-      const name = e.currentTarget.name;
-
+    (cardId: string, type: "front" | "back", value: string) => {
       if (!debounceTimeouts.current.has(cardId)) {
         debounceTimeouts.current.set(cardId, new Map());
       }
 
       const cardMap = debounceTimeouts.current.get(cardId)!;
-      const existingTimeout = cardMap.get(name);
+      const existingTimeout = cardMap.get(type);
 
       if (existingTimeout) clearTimeout(existingTimeout);
 
       const timeoutId = setTimeout(() => {
-        handleUpdateCard.execute(cardId, { [name]: value });
-        cardMap.delete(name);
+        handleUpdateCard.execute(cardId, { [type]: value });
+        cardMap.delete(type);
         if (cardMap.size === 0) debounceTimeouts.current.delete(cardId);
       }, 1000);
 
-      cardMap.set(name, timeoutId);
+      cardMap.set(type, timeoutId);
     },
     []
   );
@@ -248,25 +243,20 @@ const EditSet = () => {
           >
             <h2 className="heading heading--medium">Add card</h2>
             <p className="note">Enter the front and back of the card.</p>
-            <form
-              className="form"
-              onSubmit={(e) => {
-                setAddOrder(null);
-                handleCreateCard.execute(e);
-              }}
-            >
-              <Textarea label="Front" name="front" required />
-              <Textarea label="Back" name="back" required />
+            <section className="form">
+              <Tiptap label="Front" value={cardFront} onChange={setCardFront} />
+              <Tiptap label="Back" value={cardBack} onChange={setCardBack} />
               <section className="actions">
                 <Button
-                  type="submit"
                   format="normal"
                   color="primary"
                   label="Save"
                   icon="done"
+                  onClick={handleCreateCard.execute}
+                  disabled={handleCreateCard.loading}
                 />
               </section>
-            </form>
+            </section>
           </Modal>
         </section>
 

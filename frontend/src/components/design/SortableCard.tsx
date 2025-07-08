@@ -1,13 +1,13 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import Textarea from "./Textarea";
 import Button from "./Button";
+import Tiptap from "../Tiptap";
 
 interface SortableCardProps {
   id: string;
   front: string;
   back: string;
-  onUpdate: (e: React.ChangeEvent<HTMLTextAreaElement>, id: string) => void;
+  onUpdate: (id: string, field: "front" | "back", value: string) => void;
   onDelete: (id: string) => void;
   onAddAfter: () => void;
   index: number;
@@ -40,17 +40,15 @@ const SortableCard = ({
   return (
     <li>
       <article className="cards-edit-list__card" ref={setNodeRef} style={style}>
-        <Textarea
+        <Tiptap
+          value={front}
+          onChange={(value) => onUpdate(id, "front", value)}
           label="Front"
-          defaultValue={front}
-          name="front"
-          onChange={(e) => onUpdate(e, id)}
         />
-        <Textarea
+        <Tiptap
+          value={back}
+          onChange={(value) => onUpdate(id, "back", value)}
           label="Back"
-          defaultValue={back}
-          name="back"
-          onChange={(e) => onUpdate(e, id)}
         />
         <section className="cards-edit-list__actions">
           <Button

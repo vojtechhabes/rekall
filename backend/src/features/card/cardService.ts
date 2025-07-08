@@ -2,6 +2,7 @@ import { wrap } from "@mikro-orm/core";
 import { AppNotFoundError, AppOutOfRangeError } from "../../utils/errors.js";
 import { BaseService } from "../../utils/bases.js";
 import { generateEmbedding } from "../../utils/ai.js";
+import { htmlToText } from "html-to-text";
 
 import Card from "./cardEntity.js";
 import Set from "../set/setEntity.js";
@@ -26,8 +27,14 @@ class CardService extends BaseService {
 
     data.order = newOrder;
 
+    const frontText = htmlToText(data.front || "", {
+      wordwrap: false,
+    });
+    const backText = htmlToText(data.back || "", {
+      wordwrap: false,
+    });
     data.embedding = await generateEmbedding(
-      `${data.set!.name}:\n${data.front || ""}\n${data.back || ""}`
+      `${data.set!.name}:\n${frontText}\n${backText}`
     );
 
     const card = new Card();
@@ -84,10 +91,14 @@ class CardService extends BaseService {
     }
 
     if (data.front || data.back) {
+      const frontText = htmlToText(data.front || card.front, {
+        wordwrap: false,
+      });
+      const backText = htmlToText(data.back || card.back, {
+        wordwrap: false,
+      });
       data.embedding = await generateEmbedding(
-        `${card.set.name}:\n${data.front || card.front}\n${
-          data.back || card.back
-        }`
+        `${card.set.name}:\n${frontText}\n${backText}`
       );
     }
 

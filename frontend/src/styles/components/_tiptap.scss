@@ -1,0 +1,62 @@
+@use "../base/variables" as *;
+@use "../mixins/flex-boxes" as *;
+
+.tiptap-container {
+  flex: 1;
+  position: relative;
+  padding: $sp-200;
+  border-radius: $br-large;
+  background-color: var(--color-background);
+  display: flex;
+  flex-direction: column;
+  gap: $sp-050;
+  border: $stroke-width solid transparent;
+  transition: border-color $transition-duration;
+  min-height: 8rem;
+  cursor: text;
+
+  &:focus-within {
+    border-color: var(--color-primary);
+  }
+
+  &__label {
+    color: var(--color-placeholder);
+    cursor: text;
+  }
+
+  &__menu {
+    @include flex-row-tiny;
+    gap: $sp-050;
+    position: absolute;
+    top: calc(100% + $sp-100);
+    left: 50%;
+    transform: translateX(-50%);
+    width: fit-content;
+    z-index: 1;
+    background-color: var(--color-background);
+    border: $stroke-width solid var(--color-normal-stroke);
+    padding: $sp-050;
+    border-radius: $br-pill;
+  }
+}
+
+.ProseMirror {
+  outline: none;
+
+  ul,
+  ol {
+    list-style-position: outside;
+    padding-left: $sp-200;
+  }
+
+  ul {
+    list-style-type: disc;
+  }
+  ol {
+    list-style-type: decimal;
+  }
+
+  li {
+    text-align: left;
+  }
+}

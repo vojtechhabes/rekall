@@ -10,11 +10,11 @@ import { BaseResponseDto } from "../../utils/bases.js";
 
 class CreateCardDto {
   @IsString()
-  @Length(1, 500)
+  @Length(1, 1000)
   front!: string;
 
   @IsString()
-  @Length(1, 500)
+  @Length(1, 1000)
   back!: string;
 
   @IsInt()
@@ -26,13 +26,13 @@ class UpdateCardDto {
   @NotEquals(null)
   @ValidateIf((_, value) => value !== undefined)
   @IsString()
-  @Length(1, 500)
+  @Length(1, 1000)
   front?: string;
 
   @NotEquals(null)
   @ValidateIf((_, value) => value !== undefined)
   @IsString()
-  @Length(1, 500)
+  @Length(1, 1000)
   back?: string;
 
   @NotEquals(null)
