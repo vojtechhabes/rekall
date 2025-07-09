@@ -91,6 +91,26 @@ class ExportSetDto {
   cards!: ExportCardDto[];
 }
 
+class ImportSetDto {
+  @IsString()
+  @Length(1, 100)
+  name!: string;
+
+  @IsOptional()
+  @IsString()
+  @IsHexColor()
+  color: string | null = null;
+
+  @IsOptional()
+  @IsString()
+  parentFolderId?: string | null;
+
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => ExportCardDto)
+  cards!: ExportCardDto[];
+}
+
 export {
   CreateSetDto,
   UpdateSetDto,
@@ -98,4 +118,5 @@ export {
   ReducedSetDto,
   ExportSetDto,
   ExportCardDto,
+  ImportSetDto,
 };

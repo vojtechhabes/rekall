@@ -13,5 +13,6 @@ setRouter.delete("/:setId", authMiddleware, setController.delete);
 setRouter.post("/:setId/card", authMiddleware, cardController.create);
 setRouter.get("/:setId/card", authMiddleware, cardController.findAll);
 setRouter.get("/:setId/export", authMiddleware, setController.export);
+setRouter.post("/import", authMiddleware, setController.import);
 
 export default setRouter;

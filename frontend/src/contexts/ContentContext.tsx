@@ -15,6 +15,7 @@ import { useAuth } from "./AuthContext";
 import {
   CreateSetDto,
   ExportSetDto,
+  ImportSetDto,
   ResponseSetDto,
   UpdateSetDto,
 } from "../dtos/setDtos";
@@ -48,6 +49,7 @@ interface ContentContextProps {
   updateSet: (setId: string, data: UpdateSetDto) => Promise<ResponseSetDto>;
   deleteSet: (setId: string) => Promise<void>;
   exportSet: (setId: string) => Promise<void>;
+  importSet: (data: ImportSetDto) => Promise<ResponseSetDto>;
 
   fetchCards: (setId: string) => Promise<ResponseCardDto[]>;
   createCard: (setId: string, data: CreateCardDto) => Promise<ResponseCardDto>;
@@ -172,6 +174,28 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
       `/set`,
       "POST",
       CreateSetDto,
+      data
+    );
+    setSets((prev) => new Map(prev).set(set.id, set));
+
+    setFolderContents((prev) => {
+      const content = prev.get(data.parentFolderId || "root");
+      if (content) {
+        content.sets.push(set);
+        content.sets.sort((a, b) => a.name.localeCompare(b.name));
+        return new Map(prev).set(data.parentFolderId || "root", content);
+      }
+      return prev;
+    });
+
+    return set;
+  };
+
+  const importSet = async (data: ImportSetDto): Promise<ResponseSetDto> => {
+    const set = await apiRequest<ResponseSetDto>(
+      `/set/import`,
+      "POST",
+      ImportSetDto,
       data
     );
     setSets((prev) => new Map(prev).set(set.id, set));
@@ -410,6 +434,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
         updateSet,
         deleteSet,
         exportSet,
+        importSet,
 
         fetchCards,
         createCard,

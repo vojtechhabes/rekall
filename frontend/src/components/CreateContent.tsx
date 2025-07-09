@@ -16,7 +16,7 @@ interface CreateContentProps {
 }
 
 const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
-  const { createFolder, createSet } = useContent();
+  const { createFolder, createSet, importSet } = useContent();
   const HeadingTag = `h${headingLevel}` as keyof JSX.IntrinsicElements;
 
   const [selectedEmoji, setSelectedEmoji] = useState<string | null>(null);
@@ -69,6 +69,36 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
     }
   );
 
+  const handleImportSet = useAsync(
+    async () => {
+      const fileList = await new Promise<FileList | null>((resolve) => {
+        const input = document.createElement("input");
+        input.type = "file";
+        input.style.display = "none";
+        input.multiple = true;
+        input.accept = ".flashcards";
+
+        input.onchange = () => {
+          resolve(input.files);
+          document.body.removeChild(input);
+        };
+
+        document.body.appendChild(input);
+        input.click();
+      });
+      if (!fileList || fileList.length === 0) return;
+      const file = fileList[0];
+      const text = await file.text();
+      const data = JSON.parse(text);
+      await importSet({ ...data, parentFolderId: folderId || null });
+      newContentModalRef.current?.close();
+    },
+    {
+      successMessage: "Set imported successfully",
+      loadingMessage: "Importing set...",
+    }
+  );
+
   return (
     <section className="fab">
       <ButtonListModal
@@ -92,6 +122,13 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
             onClick: () => {
               newContentModalRef.current?.close();
               newSetModalRef.current?.open();
+            },
+          },
+          {
+            label: "Import set",
+            icon: "upload",
+            onClick: () => {
+              handleImportSet.execute();
             },
           },
         ]}

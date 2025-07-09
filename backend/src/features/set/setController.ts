@@ -7,6 +7,7 @@ import {
   UpdateSetDto,
   ResponseSetDto,
   ExportSetDto,
+  ImportSetDto,
 } from "./setDtos.js";
 import { setService, folderService, cardService } from "../services.js";
 import AuthRequest from "../../types/authRequest.js";
@@ -111,6 +112,40 @@ const setController = {
           front: card.front,
           back: card.back,
         })),
+      })
+    );
+  },
+
+  import: async (req: AuthRequest, res: Response) => {
+    const body = await useDto(ImportSetDto, req.body);
+    const { cards, ...setData } = body;
+
+    let parentFolder = null;
+    if (setData.parentFolderId) {
+      parentFolder = await folderService.findById(setData.parentFolderId);
+      if (parentFolder.owner.id !== req.user!.id) {
+        throw new AppNotFoundError("Folder");
+      }
+    }
+
+    const set = await setService.create({
+      ...setData,
+      owner: req.user!,
+      parentFolder,
+    });
+
+    for (const cardData of cards) {
+      await cardService.create({
+        ...cardData,
+        set,
+        owner: req.user!,
+      });
+    }
+
+    res.json(
+      await useDto(ResponseSetDto, {
+        ...set,
+        parentFolderId: set.parentFolder ? set.parentFolder.id : null,
       })
     );
   },
