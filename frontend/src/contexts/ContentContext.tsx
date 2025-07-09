@@ -12,7 +12,12 @@ import {
   UpdateFolderDto,
 } from "../dtos/folderDtos";
 import { useAuth } from "./AuthContext";
-import { CreateSetDto, ResponseSetDto, UpdateSetDto } from "../dtos/setDtos";
+import {
+  CreateSetDto,
+  ExportSetDto,
+  ResponseSetDto,
+  UpdateSetDto,
+} from "../dtos/setDtos";
 import {
   CreateCardDto,
   ResponseCardDto,
@@ -42,6 +47,7 @@ interface ContentContextProps {
   createSet: (data: CreateSetDto) => Promise<ResponseSetDto>;
   updateSet: (setId: string, data: UpdateSetDto) => Promise<ResponseSetDto>;
   deleteSet: (setId: string) => Promise<void>;
+  exportSet: (setId: string) => Promise<void>;
 
   fetchCards: (setId: string) => Promise<ResponseCardDto[]>;
   createCard: (setId: string, data: CreateCardDto) => Promise<ResponseCardDto>;
@@ -329,6 +335,24 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
     });
   };
 
+  const exportSet = async (setId: string): Promise<void> => {
+    const response = await apiRequest<ExportSetDto>(
+      `/set/${setId}/export`,
+      "GET"
+    );
+    const blob = new Blob([JSON.stringify(response)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${response.name}.flashcards`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   const deleteCard = async (setId: string, cardId: string): Promise<void> => {
     await apiRequest<void>(`/card/${cardId}`, "DELETE");
 
@@ -385,6 +409,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
         createSet,
         updateSet,
         deleteSet,
+        exportSet,
 
         fetchCards,
         createCard,

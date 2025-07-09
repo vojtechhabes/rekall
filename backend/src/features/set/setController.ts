@@ -2,8 +2,13 @@ import { Request, Response } from "express";
 import useDto from "../../utils/useDto.js";
 import wrapAsync from "../../utils/wrapAsync.js";
 
-import { CreateSetDto, UpdateSetDto, ResponseSetDto } from "./setDtos.js";
-import { setService, folderService } from "../services.js";
+import {
+  CreateSetDto,
+  UpdateSetDto,
+  ResponseSetDto,
+  ExportSetDto,
+} from "./setDtos.js";
+import { setService, folderService, cardService } from "../services.js";
 import AuthRequest from "../../types/authRequest.js";
 import { AppNotFoundError } from "../../utils/errors.js";
 
@@ -88,6 +93,26 @@ const setController = {
 
     await setService.delete(set);
     res.sendStatus(204);
+  },
+
+  export: async (req: AuthRequest, res: Response) => {
+    const set = await setService.find(req.params.setId);
+    if (set.owner.id !== req.user!.id) {
+      throw new AppNotFoundError("Set");
+    }
+
+    const cards = await cardService.findAllBySet(set);
+
+    res.json(
+      await useDto(ExportSetDto, {
+        name: set.name,
+        color: set.color,
+        cards: cards.map((card) => ({
+          front: card.front,
+          back: card.back,
+        })),
+      })
+    );
   },
 };
 

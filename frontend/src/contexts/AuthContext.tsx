@@ -24,7 +24,9 @@ interface AuthContextProps {
     path: string,
     method: "GET" | "POST" | "PUT" | "DELETE" | "PATCH",
     dtoClass?: new () => B,
-    body?: B
+    body?: B,
+    retry?: boolean,
+    accessTokenOverride?: string
   ) => Promise<T>;
   setUser: (user: ResponseUserDto | null) => void;
   setAccessToken: (token: string | null) => void;

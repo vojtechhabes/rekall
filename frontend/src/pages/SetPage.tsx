@@ -17,7 +17,7 @@ import LoadingBox from "../components/design/LoadingBox";
 
 const SetPage = () => {
   const { setId } = useParams();
-  const { sets, cards, fetchSet, updateSet, fetchCards, deleteSet } =
+  const { sets, cards, fetchSet, updateSet, fetchCards, deleteSet, exportSet } =
     useContent();
   const navigate = useNavigate();
 
@@ -76,6 +76,17 @@ const SetPage = () => {
     }
   );
 
+  const handleExportSet = useAsync(
+    async (setId: string) => {
+      await exportSet(setId);
+      setDetailsModalRef.current?.close();
+    },
+    {
+      successMessage: "Set exported",
+      loadingMessage: "Exporting set...",
+    }
+  );
+
   useEffect(() => {
     setCurrentSet(sets.get(setId!) || null);
     setSelectedColor(sets.get(setId!)?.color || null);
@@ -129,6 +140,13 @@ const SetPage = () => {
                 label: "Edit cards",
                 icon: "edit",
                 to: `/set/${setId}/edit`,
+              },
+              {
+                label: "Export",
+                icon: "download",
+                onClick: () => {
+                  handleExportSet.execute(setId!);
+                },
               },
             ]}
           />

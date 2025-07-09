@@ -5,8 +5,11 @@ import {
   IsHexColor,
   NotEquals,
   ValidateIf,
+  IsArray,
+  ValidateNested,
 } from "class-validator";
 import BaseResponseDto from "./baseResponseDto";
+import { Type } from "class-transformer";
 
 class CreateSetDto {
   @IsString()
@@ -62,4 +65,37 @@ class ReducedSetDto extends BaseResponseDto {
   color: string | null = null;
 }
 
-export { CreateSetDto, UpdateSetDto, ResponseSetDto, ReducedSetDto };
+class ExportCardDto {
+  @IsString()
+  @Length(1, 1000)
+  front!: string;
+
+  @IsString()
+  @Length(1, 1000)
+  back!: string;
+}
+
+class ExportSetDto {
+  @IsString()
+  @Length(1, 100)
+  name!: string;
+
+  @IsOptional()
+  @IsString()
+  @IsHexColor()
+  color: string | null = null;
+
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => ExportCardDto)
+  cards!: ExportCardDto[];
+}
+
+export {
+  CreateSetDto,
+  UpdateSetDto,
+  ResponseSetDto,
+  ReducedSetDto,
+  ExportSetDto,
+  ExportCardDto,
+};

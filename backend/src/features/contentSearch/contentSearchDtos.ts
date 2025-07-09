@@ -1,4 +1,4 @@
-import { IsString, Length, ValidateNested } from "class-validator";
+import { IsString, ValidateNested } from "class-validator";
 import { Type } from "class-transformer";
 import { BaseResponseDto } from "../../utils/bases.js";
 import { ReducedSetDto } from "../set/setDtos.js";
