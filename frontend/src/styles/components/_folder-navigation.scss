@@ -9,22 +9,16 @@
     var(--color-container) 100%,
     var(--custom-color) 20%
   );
-  --stroke-color: color-mix(
-    in srgb,
-    var(--color-normal-stroke) 100%,
-    var(--custom-color) 20%
-  );
 
   @include box;
   @include flex-column-normal;
 
   background-color: var(--background-color);
-  border-color: var(--stroke-color);
+  transition: background-color $transition-duration;
 
   &__path-list {
     @include flex-row-small;
     overflow-x: auto;
-    // dont break text
     white-space: nowrap;
   }
 

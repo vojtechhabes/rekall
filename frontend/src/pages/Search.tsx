@@ -1,5 +1,4 @@
 import Card from "../components/design/Card";
-import Header from "../components/design/Header";
 import Set from "../components/design/Set";
 import { useSearchParams } from "react-router";
 import { useContent } from "../contexts/ContentContext";
@@ -32,7 +31,6 @@ const Search = () => {
 
   return (
     <>
-      <Header title="Search" backLink="/" />
       <main className="normal-layout">
         <section className="search-bar">
           <Input
@@ -112,6 +110,7 @@ const Search = () => {
                             size="small"
                             linkToSet
                             editable={false}
+                            customColor={card.set.color ?? undefined}
                           />
                         </li>
                       ))}

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, forwardRef } from "react";
+import { useState, useRef, useEffect, forwardRef, CSSProperties } from "react";
 import Button from "./Button";
 import Modal, { ModalHandle } from "./Modal";
 import { useContent } from "../../contexts/ContentContext";
@@ -15,6 +15,7 @@ interface CardProps {
   linkToSet?: boolean;
   editable?: boolean;
   size: "small" | "large";
+  customColor?: string;
 }
 
 const Card = forwardRef<HTMLElement, CardProps>(
@@ -28,6 +29,7 @@ const Card = forwardRef<HTMLElement, CardProps>(
       description,
       linkToSet,
       editable = true,
+      customColor,
     }: CardProps,
     ref
   ) => {
@@ -104,6 +106,11 @@ const Card = forwardRef<HTMLElement, CardProps>(
             setCardFlipped(!cardFlipped);
           }}
           ref={ref}
+          style={
+            customColor
+              ? ({ "--custom-color": customColor } as CSSProperties)
+              : {}
+          }
         >
           <div className="card__content">
             <section className="card__front">
@@ -119,7 +126,7 @@ const Card = forwardRef<HTMLElement, CardProps>(
                     <Button
                       icon="edit"
                       format="small"
-                      color="container"
+                      color="transparent"
                       onClick={() => updateCardModalRef.current?.open()}
                     />
                   )}
@@ -127,7 +134,7 @@ const Card = forwardRef<HTMLElement, CardProps>(
                     <Button
                       icon="open_in_new"
                       format="small"
-                      color="container"
+                      color="transparent"
                       to={`/set/${setId}`}
                     />
                   )}
@@ -150,7 +157,7 @@ const Card = forwardRef<HTMLElement, CardProps>(
                     <Button
                       icon="edit"
                       format="small"
-                      color="container"
+                      color="transparent"
                       onClick={() => updateCardModalRef.current?.open()}
                     />
                   )}
@@ -158,7 +165,7 @@ const Card = forwardRef<HTMLElement, CardProps>(
                     <Button
                       icon="open_in_new"
                       format="small"
-                      color="container"
+                      color="transparent"
                       to={`/set/${setId}`}
                     />
                   )}

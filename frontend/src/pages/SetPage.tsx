@@ -1,5 +1,4 @@
 import Button from "../components/design/Button";
-import Header from "../components/design/Header";
 import Input from "../components/design/Input";
 import Card from "../components/design/Card";
 import { useEffect, useRef, useState } from "react";
@@ -110,14 +109,6 @@ const SetPage = () => {
 
   return (
     <>
-      <Header
-        title={currentSet?.name}
-        backLink={
-          currentSet?.parentFolderId
-            ? `/folder/${currentSet.parentFolderId}`
-            : "/"
-        }
-      />
       <main className="normal-layout">
         <section className="fab">
           <ButtonListModal
@@ -231,6 +222,11 @@ const SetPage = () => {
                 <h2 className="heading heading--medium">Information</h2>
                 <section className="icon-list">
                   <div className="icon-list__item">
+                    <i className="material-symbols-rounded">title</i>
+                    <h3 className="icon-list__title">Name</h3>
+                    <p className="icon-list__text">{currentSet.name}</p>
+                  </div>
+                  <div className="icon-list__item">
                     <i className="material-symbols-rounded">calendar_add_on</i>
                     <h3 className="icon-list__title">Created</h3>
                     <p className="icon-list__text">
@@ -270,6 +266,9 @@ const SetPage = () => {
                       frontText={card.front}
                       backText={card.back}
                       size="small"
+                      customColor={
+                        currentSet?.color ? currentSet.color : undefined
+                      }
                     />
                   </li>
                 ))}

@@ -1,7 +1,6 @@
 import { useNavigate, useParams } from "react-router";
 import { Link } from "react-router";
 import Folder from "../components/design/Folder";
-import Header from "../components/design/Header";
 import Set from "../components/design/Set";
 import Button from "../components/design/Button";
 import { useContent } from "../contexts/ContentContext";
@@ -128,7 +127,6 @@ const FolderPage = () => {
 
   return (
     <>
-      <Header title="My library" />
       <main className="normal-layout">
         <CreateContent folderId={folderId} headingLevel={3} />
 

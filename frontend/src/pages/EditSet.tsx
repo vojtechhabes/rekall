@@ -1,5 +1,4 @@
 import Button from "../components/design/Button";
-import Header from "../components/design/Header";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useParams } from "react-router";
 import { useContent } from "../contexts/ContentContext";
@@ -226,7 +225,6 @@ const EditSet = () => {
 
   return (
     <>
-      <Header title={currentSet?.name} backLink={`/set/${setId}`} />
       <main className="normal-layout">
         <section className="fab">
           {undoHistory.length > 0 && (

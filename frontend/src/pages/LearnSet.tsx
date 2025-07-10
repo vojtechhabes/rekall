@@ -1,5 +1,4 @@
 import Button from "../components/design/Button";
-import Header from "../components/design/Header";
 import Card from "../components/design/Card";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
@@ -294,7 +293,6 @@ const LearnSet = () => {
   }, [currentCardIndex, queue]);
   return (
     <>
-      <Header title={currentSet?.name} backLink={`/set/${setId}`} />
 
       {(handleFetchSet.loading || handleFetchCards.loading) && (
         <LoadingBox message="Loading set and cards..." />
@@ -418,6 +416,7 @@ const LearnSet = () => {
                 setId={setId!}
                 size="large"
                 ref={cardRef}
+                customColor={currentSet?.color ? currentSet.color : undefined}
               />
               <section className="learn-layout__actions">
                 <Button

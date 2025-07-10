@@ -1,5 +1,4 @@
 import Folder from "../components/design/Folder";
-import Header from "../components/design/Header";
 import Set from "../components/design/Set";
 import { useEffect, useState } from "react";
 import { FolderContentDto } from "../dtos/folderDtos";
@@ -30,7 +29,6 @@ const Dashboard = () => {
 
   return (
     <>
-      <Header title="My library" />
       <main className="normal-layout">
         <CreateContent />
 

@@ -32,6 +32,17 @@
     overflow: hidden;
     text-overflow: ellipsis;
     line-height: 1.5;
+    letter-spacing: -0.04em;
+  }
+
+  &__title-container {
+    @include flex-row-small;
+    width: fit-content;
+  }
+
+  &__logo {
+    height: 2rem;
+    object-fit: contain;
   }
 
   &__actions {

@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import { useAuth } from "../contexts/AuthContext";
+import Header from "./design/Header";
 
 import Auth from "../pages/Auth";
 import Dashboard from "../pages/Dashboard";
@@ -23,6 +24,7 @@ const Router = () => {
   } else {
     return (
       <BrowserRouter>
+        <Header />
         <Routes>
           <Route index element={<Dashboard />} />
           <Route path="search" element={<Search />} />

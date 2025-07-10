@@ -1,5 +1,4 @@
 import Button from "../components/design/Button";
-import Header from "../components/design/Header";
 import Input from "../components/design/Input";
 import { useAuth } from "../contexts/AuthContext";
 import { useNavigate } from "react-router";
@@ -66,7 +65,6 @@ const MyAccount = () => {
 
   return (
     <>
-      <Header title="My account" backLink="/" />
       <main className="normal-layout">
         <section className="normal-layout__columns">
           <div className="normal-layout__column">
