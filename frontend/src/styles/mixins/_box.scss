@@ -4,4 +4,7 @@
   background-color: var(--color-container);
   padding: $sp-300;
   border-radius: $br-huge;
+  & > :is(h1, h2, h3, h4, h5, h6):first-child:not(:has(+ p)) {
+    margin-bottom: $sp-100;
+  }
 }

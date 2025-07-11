@@ -12,7 +12,6 @@ export interface ButtonListItem {
 interface ButtonListModalProps {
   activator?: ReactNode;
   title: string;
-  description?: string;
   items: ButtonListItem[];
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 }
@@ -23,7 +22,7 @@ export interface ButtonListModalHandle {
 }
 
 const ButtonListModal = forwardRef<ButtonListModalHandle, ButtonListModalProps>(
-  ({ activator, title, description, items, headingLevel = 2 }, ref) => {
+  ({ activator, title, items, headingLevel = 2 }, ref) => {
     const modalRef = useRef<ModalHandle>(null);
     const HeadingTag = `h${headingLevel}` as keyof JSX.IntrinsicElements;
 
@@ -34,8 +33,7 @@ const ButtonListModal = forwardRef<ButtonListModalHandle, ButtonListModalProps>(
 
     return (
       <Modal activator={activator} ref={modalRef}>
-        <HeadingTag className="heading heading--large">{title}</HeadingTag>
-        {description && <p className="note">{description}</p>}
+        <HeadingTag className="heading heading--medium">{title}</HeadingTag>
         <ButtonList items={items} />
       </Modal>
     );

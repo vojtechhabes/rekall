@@ -117,7 +117,6 @@ const SetPage = () => {
             }
             ref={setDetailsModalRef}
             title="Set options"
-            description="Manage details of your set."
             items={[
               {
                 label: "Delete",
@@ -149,7 +148,7 @@ const SetPage = () => {
           />
 
           <Modal ref={deleteConfirmModalRef}>
-            <h3 className="heading heading--large">Delete set</h3>
+            <h3 className="heading heading--medium">Delete set</h3>
             <p className="note">
               Are you sure you want to delete this set? This action cannot be
               undone.

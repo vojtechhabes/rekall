@@ -197,7 +197,6 @@ const FolderPage = () => {
                 }
                 ref={folderDetailsModalRef}
                 title="Folder options"
-                description="Manage details of your folder."
                 items={[
                   {
                     label: "Delete",
@@ -219,8 +218,7 @@ const FolderPage = () => {
               />
 
               <Modal ref={editFolderModalRef}>
-                <h3 className="heading heading--large">Edit folder</h3>
-                <p className="note">Edit the details of your folder.</p>
+                <h3 className="heading heading--medium">Edit folder</h3>
                 <form className="form" onSubmit={handleUpdateFolder.execute}>
                   <div className="form__group">
                     <EmojiPicker
@@ -253,7 +251,7 @@ const FolderPage = () => {
               </Modal>
 
               <Modal ref={deleteConfirmModalRef}>
-                <h3 className="heading heading--large">Delete folder</h3>
+                <h3 className="heading heading--medium">Delete folder</h3>
                 <p className="note">
                   Are you sure you want to delete this folder? This action
                   cannot be undone.
@@ -280,17 +278,20 @@ const FolderPage = () => {
         )}
 
         {currentFolderContent && (
-          <section className="normal-layout__group">
+          <>
             {currentFolderContent.folders.length === 0 &&
               currentFolderContent.sets.length === 0 && (
                 <p className="note">
-                  This folder is empty! 😢 Add content using the "+" button.
+                  To add content, use the "+" button in the bottom right. 🚀
                 </p>
               )}
 
             {currentFolderContent.folders.length !== 0 && (
-              <>
-                <h3 className="heading heading--medium">Folders</h3>
+              <section className="normal-layout__group">
+                {currentFolderContent.folders.length !== 0 &&
+                  currentFolderContent.sets.length !== 0 && (
+                    <h3 className="heading heading--small">Folders</h3>
+                  )}
                 <ul className="library-content-list">
                   {currentFolderContent.folders.map((folder) => (
                     <li key={folder.id}>
@@ -303,12 +304,15 @@ const FolderPage = () => {
                     </li>
                   ))}
                 </ul>
-              </>
+              </section>
             )}
 
             {currentFolderContent.sets.length !== 0 && (
-              <>
-                <h3 className="heading heading--medium">Sets</h3>
+              <section className="normal-layout__group">
+                {currentFolderContent.folders.length !== 0 &&
+                  currentFolderContent.sets.length !== 0 && (
+                    <h3 className="heading heading--small">Sets</h3>
+                  )}
                 <ul className="library-content-list">
                   {currentFolderContent.sets.map((set) => (
                     <li key={set.id}>
@@ -322,9 +326,9 @@ const FolderPage = () => {
                     </li>
                   ))}
                 </ul>
-              </>
+              </section>
             )}
-          </section>
+          </>
         )}
       </main>
     </>

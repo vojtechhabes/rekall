@@ -12,7 +12,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1001;
+  z-index: 9998;
   padding: $sp-300;
 
   &__content {
@@ -27,7 +27,7 @@
 
   &__close {
     position: absolute;
-    top: $sp-200;
-    right: $sp-200;
+    top: $sp-250;
+    right: $sp-250;
   }
 }

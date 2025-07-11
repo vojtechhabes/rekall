@@ -240,7 +240,6 @@ const EditSet = () => {
             ref={newCardModalRef}
           >
             <h2 className="heading heading--medium">Add card</h2>
-            <p className="note">Enter the front and back of the card.</p>
             <section className="form">
               <Tiptap label="Front" value={cardFront} onChange={setCardFront} />
               <Tiptap label="Back" value={cardBack} onChange={setCardBack} />

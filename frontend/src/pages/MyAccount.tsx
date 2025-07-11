@@ -154,7 +154,7 @@ const MyAccount = () => {
                 <Button
                   label="Logout"
                   format="normal"
-                  color="primary"
+                  color="danger"
                   icon="logout"
                   onClick={handleLogout.execute}
                   disabled={handleLogout.loading}

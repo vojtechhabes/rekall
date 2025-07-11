@@ -29,6 +29,7 @@ const Modal = forwardRef<ModalHandle, ModalProps>(
               className="modal__content"
               onClick={(e) => e.stopPropagation()}
             >
+              {children}
               <span className="modal__close">
                 <Button
                   icon="close"
@@ -37,7 +38,6 @@ const Modal = forwardRef<ModalHandle, ModalProps>(
                   onClick={() => setIsOpen(false)}
                 />
               </span>
-              {children}
             </article>
           </div>
         )}

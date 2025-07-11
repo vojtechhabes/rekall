@@ -47,7 +47,7 @@ const Dashboard = () => {
         )}
 
         {currentFolderContent && (
-          <section className="normal-layout__group">
+          <>
             {currentFolderContent.folders.length === 0 &&
               currentFolderContent.sets.length === 0 && (
                 <p className="note">
@@ -55,8 +55,11 @@ const Dashboard = () => {
                 </p>
               )}
             {currentFolderContent.folders.length !== 0 && (
-              <>
-                <h2 className="heading heading--medium">Folders</h2>
+              <section className="normal-layout__group">
+                {currentFolderContent.folders.length !== 0 &&
+                  currentFolderContent.sets.length !== 0 && (
+                    <h2 className="heading heading--small">Folders</h2>
+                  )}
                 <ul className="library-content-list">
                   {currentFolderContent.folders.map((folder) => (
                     <li key={folder.id}>
@@ -69,12 +72,15 @@ const Dashboard = () => {
                     </li>
                   ))}
                 </ul>
-              </>
+              </section>
             )}
 
             {currentFolderContent.sets.length !== 0 && (
-              <>
-                <h2 className="heading heading--medium">Sets</h2>
+              <section className="normal-layout__group">
+                {currentFolderContent.folders.length !== 0 &&
+                  currentFolderContent.sets.length !== 0 && (
+                    <h2 className="heading heading--small">Sets</h2>
+                  )}
                 <ul className="library-content-list">
                   {currentFolderContent.sets.map((set) => (
                     <li key={set.id}>
@@ -88,9 +94,9 @@ const Dashboard = () => {
                     </li>
                   ))}
                 </ul>
-              </>
+              </section>
             )}
-          </section>
+          </>
         )}
       </main>
     </>

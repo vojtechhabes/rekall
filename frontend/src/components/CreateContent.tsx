@@ -108,7 +108,6 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
         activator={<Button icon="add" format="large" color="primary" />}
         ref={newContentModalRef}
         title="Create new"
-        description="Choose which type of content you want to create."
         headingLevel={headingLevel}
         items={[
           {
@@ -137,10 +136,7 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
         ]}
       />
       <Modal ref={newFolderModalRef}>
-        <HeadingTag className="heading heading--large">
-          Create new folder
-        </HeadingTag>
-        <p className="note">Folders are used to organize your sets.</p>
+        <HeadingTag className="heading heading--medium">New folder</HeadingTag>
         <form className="form" onSubmit={handleCreateFolder.execute}>
           <div className="form__group">
             <EmojiPicker
@@ -159,16 +155,13 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
               color="primary"
               format="normal"
               icon="add"
-              label="Create folder"
+              label="Create"
             />
           </section>
         </form>
       </Modal>
       <Modal ref={newSetModalRef}>
-        <HeadingTag className="heading heading--large">
-          Create new set
-        </HeadingTag>
-        <p className="note">Sets are used to organize your cards.</p>
+        <HeadingTag className="heading heading--medium">New set</HeadingTag>
         <form className="form" onSubmit={handleCreateSet.execute}>
           <Input type="text" name="name" label="Name" icon="title" required />
           <ColorSelect
@@ -181,7 +174,7 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
               color="primary"
               format="normal"
               icon="add"
-              label="Create set"
+              label="Create"
             />
           </section>
         </form>
