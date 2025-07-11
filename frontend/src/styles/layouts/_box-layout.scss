@@ -8,6 +8,11 @@
   justify-content: center;
   height: auto;
   min-height: 100dvh;
+
+  @media (max-width: $bp-normal) {
+    align-items: flex-end;
+    padding: 0;
+  }
 }
 
 .box-layout {
@@ -21,10 +26,11 @@
   &__column {
     @include flex-column-normal;
   }
-}
 
-@media (max-width: $bp-normal) {
-  .box-layout {
+  @media (max-width: $bp-normal) {
+    width: 100%;
     grid-template-columns: 1fr;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
   }
 }

@@ -67,7 +67,7 @@ const Search = () => {
           results && (
             <>
               {results.cards.length === 0 && (
-                <p className="note">No results found. 😢</p>
+                <p className="note">No results found for your question. 😢</p>
               )}
               {results.cards.length > 0 && (
                 <>
@@ -75,9 +75,9 @@ const Search = () => {
                     <h2 className="heading heading--medium">Quick answer</h2>
                     <p>{results.quickAnswer}</p>
                   </section>
-                  <section className="normal-layout__group">
-                    <h2 className="heading heading--medium">Sets</h2>
 
+                  <section className="normal-layout__group">
+                    <h2 className="heading heading--small">Sets</h2>
                     <ul className="library-content-list">
                       {Array.from(
                         new Map(
@@ -95,9 +95,10 @@ const Search = () => {
                         </li>
                       ))}
                     </ul>
+                  </section>
 
-                    <h2 className="heading heading--medium">Cards</h2>
-
+                  <section className="normal-layout__group">
+                    <h2 className="heading heading--small">Cards</h2>
                     <ul className="cards-list">
                       {results.cards.map((card) => (
                         <li key={card.id}>

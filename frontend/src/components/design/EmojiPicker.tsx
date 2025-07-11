@@ -27,8 +27,17 @@ const EmojiPicker = ({
   useEffect(() => {
     if (showEmojiPicker && buttonRef.current) {
       const buttonRect = buttonRef.current.getBoundingClientRect();
+      const pickerHeight = 288;
+      const spacing = 8;
+      const viewportHeight = window.innerHeight;
+
+      const spaceBelow = viewportHeight - buttonRect.bottom;
+      const shouldPositionAbove = spaceBelow < pickerHeight + spacing;
+
       setPopupPosition({
-        top: buttonRect.bottom + window.scrollY + 8,
+        top: shouldPositionAbove
+          ? buttonRect.top + window.scrollY - pickerHeight - spacing
+          : buttonRect.bottom + window.scrollY + spacing,
         left: buttonRect.left + window.scrollX,
       });
     }

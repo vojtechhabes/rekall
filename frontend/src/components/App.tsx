@@ -12,7 +12,8 @@ const App = () => {
           <Toaster
             toastOptions={{
               style: {
-                background: "var(--color-container)",
+                background: "var(--color-background)",
+                border: "0.1rem solid var(--color-normal-stroke)",
                 color: "var(--color-text)",
                 borderRadius: "1rem",
                 padding: "0.75rem",
@@ -30,7 +31,7 @@ const App = () => {
                   secondary: "white",
                 },
               },
-              duration: 3000,
+              duration: 2000,
               position: "bottom-center",
             }}
           />

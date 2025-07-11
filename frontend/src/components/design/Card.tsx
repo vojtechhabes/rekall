@@ -180,9 +180,6 @@ const Card = forwardRef<HTMLElement, CardProps>(
         {setId && cardId && (
           <Modal ref={updateCardModalRef}>
             <h2 className="heading heading--medium">Edit card</h2>
-            <p className="note">
-              Change the front and back content of the card.
-            </p>
             <section className="form">
               <Tiptap
                 label="Front"
