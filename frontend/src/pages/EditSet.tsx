@@ -282,7 +282,7 @@ const EditSet = () => {
         {currentCards && (
           <section className="normal-layout__group">
             {currentCards.length === 0 ? (
-              <p className="note">There are no cards here.</p>
+              <p className="note">There are no cards here. 😢</p>
             ) : (
               <ul className="cards-edit-list">
                 <DndContext

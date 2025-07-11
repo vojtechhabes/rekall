@@ -37,7 +37,7 @@ const Search = () => {
             name="query"
             icon="search"
             type="text"
-            placeholder="Ask about your workspace..."
+            placeholder="Ask about your content..."
             autoFocus
             value={searchQuery}
             onChange={(e) => {
@@ -67,7 +67,7 @@ const Search = () => {
           results && (
             <>
               {results.cards.length === 0 && (
-                <p className="note">No results found for your search query.</p>
+                <p className="note">No results found. 😢</p>
               )}
               {results.cards.length > 0 && (
                 <>

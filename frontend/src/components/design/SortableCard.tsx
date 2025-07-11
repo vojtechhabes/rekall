@@ -61,6 +61,7 @@ const SortableCard = ({
             format="normal"
             color="background"
             icon="drag_indicator"
+            style={{ touchAction: "none" }}
             {...attributes}
             {...listeners}
           />

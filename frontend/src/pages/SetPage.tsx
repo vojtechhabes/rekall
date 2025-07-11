@@ -255,7 +255,7 @@ const SetPage = () => {
           <section className="normal-layout__group">
             <h2 className="heading heading--medium">Cards</h2>
             {currentCards.length === 0 ? (
-              <p className="note">The set is empty.</p>
+              <p className="note">There are no cards here. 😢</p>
             ) : (
               <ul className="cards-list">
                 {currentCards.map((card) => (

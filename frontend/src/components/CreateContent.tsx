@@ -41,7 +41,8 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
       });
       newFolderModalRef.current?.close();
 
-      setSelectedEmoji("");
+      setSelectedEmoji(null);
+      setSelectedColor(null);
     },
     {
       successMessage: "Folder created successfully",
@@ -62,6 +63,8 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
         parentFolderId: folderId || null,
       });
       newSetModalRef.current?.close();
+
+      setSelectedColor(null);
     },
     {
       successMessage: "Set created successfully",

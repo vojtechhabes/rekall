@@ -293,7 +293,6 @@ const LearnSet = () => {
   }, [currentCardIndex, queue]);
   return (
     <>
-
       {(handleFetchSet.loading || handleFetchCards.loading) && (
         <LoadingBox message="Loading set and cards..." />
       )}
@@ -320,9 +319,10 @@ const LearnSet = () => {
       {currentCards && queue.length === 0 && (
         <main className="normal-layout">
           <article className="normal-layout__box">
-            <h2 className="heading heading--medium">No cards to learn</h2>
+            <h2 className="heading heading--medium">The set is empty</h2>
             <p className="note">
-              There are no cards in this set. Please add some cards to learn.
+              There are no cards in this set to learn. You can add some by
+              clicking the button below.
             </p>
             <section className="actions">
               <Button

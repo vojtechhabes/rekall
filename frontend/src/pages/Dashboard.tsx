@@ -51,7 +51,7 @@ const Dashboard = () => {
             {currentFolderContent.folders.length === 0 &&
               currentFolderContent.sets.length === 0 && (
                 <p className="note">
-                  To start, click the "+" button to create a new set or folder.
+                  To start, click the "+" button in the bottom right. 🚀
                 </p>
               )}
             {currentFolderContent.folders.length !== 0 && (

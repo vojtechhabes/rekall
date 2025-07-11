@@ -284,7 +284,7 @@ const FolderPage = () => {
             {currentFolderContent.folders.length === 0 &&
               currentFolderContent.sets.length === 0 && (
                 <p className="note">
-                  This folder is empty! Add content using the "+" button.
+                  This folder is empty! 😢 Add content using the "+" button.
                 </p>
               )}
 
