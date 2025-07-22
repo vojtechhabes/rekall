@@ -203,7 +203,9 @@ const FolderPage = () => {
                     icon: "delete",
                     onClick: () => {
                       folderDetailsModalRef.current?.close();
-                      deleteConfirmModalRef.current?.open();
+                      setTimeout(() => {
+                        deleteConfirmModalRef.current?.open();
+                      }, 300);
                     },
                   },
                   {
@@ -211,7 +213,9 @@ const FolderPage = () => {
                     icon: "edit",
                     onClick: () => {
                       folderDetailsModalRef.current?.close();
-                      editFolderModalRef.current?.open();
+                      setTimeout(() => {
+                        editFolderModalRef.current?.open();
+                      }, 300);
                     },
                   },
                 ]}

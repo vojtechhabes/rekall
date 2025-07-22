@@ -123,7 +123,9 @@ const SetPage = () => {
                 icon: "delete",
                 onClick: () => {
                   setDetailsModalRef.current?.close();
-                  deleteConfirmModalRef.current?.open();
+                  setTimeout(() => {
+                    deleteConfirmModalRef.current?.open();
+                  }, 300);
                 },
               },
               {

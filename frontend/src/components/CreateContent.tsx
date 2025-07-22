@@ -115,7 +115,9 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
             icon: "folder",
             onClick: () => {
               newContentModalRef.current?.close();
-              newFolderModalRef.current?.open();
+              setTimeout(() => {
+                newFolderModalRef.current?.open();
+              }, 300);
             },
           },
           {
@@ -123,7 +125,9 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
             icon: "school",
             onClick: () => {
               newContentModalRef.current?.close();
-              newSetModalRef.current?.open();
+              setTimeout(() => {
+                newSetModalRef.current?.open();
+              }, 300);
             },
           },
           {
