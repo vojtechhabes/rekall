@@ -1,4 +1,11 @@
-import { useState, useRef, useEffect, forwardRef, CSSProperties } from "react";
+import {
+  useState,
+  useRef,
+  useEffect,
+  forwardRef,
+  CSSProperties,
+  useImperativeHandle,
+} from "react";
 import Button from "./Button";
 import Modal, { ModalHandle } from "./Modal";
 import { useContent } from "../../contexts/ContentContext";
@@ -18,7 +25,12 @@ interface CardProps {
   customColor?: string;
 }
 
-const Card = forwardRef<HTMLElement, CardProps>(
+export interface CardHandle {
+  flip: () => void;
+  element: HTMLElement | null;
+}
+
+const Card = forwardRef<CardHandle, CardProps>(
   (
     {
       setId,
@@ -43,6 +55,8 @@ const Card = forwardRef<HTMLElement, CardProps>(
     const frontTextRef = useRef<HTMLParagraphElement>(null);
     const backTextRef = useRef<HTMLParagraphElement>(null);
 
+    const articleRef = useRef<HTMLElement>(null);
+
     const adjustFontSize = (element: HTMLElement) => {
       const parent = element.parentElement as HTMLElement;
       let fontSize = size === "small" ? 1 : 1.4;
@@ -56,6 +70,11 @@ const Card = forwardRef<HTMLElement, CardProps>(
         element.style.fontSize = `${fontSize}rem`;
       }
     };
+
+    useImperativeHandle(ref, () => ({
+      flip: () => setCardFlipped((prev) => !prev),
+      element: articleRef.current,
+    }));
 
     useEffect(() => {
       setAnimateFlip(false);
@@ -105,7 +124,7 @@ const Card = forwardRef<HTMLElement, CardProps>(
             setAnimateFlip(true);
             setCardFlipped(!cardFlipped);
           }}
-          ref={ref}
+          ref={articleRef}
           style={
             customColor
               ? ({ "--custom-color": customColor } as CSSProperties)

@@ -50,8 +50,7 @@ const Auth = () => {
           <>
             <h1 className="heading heading--large">Welcome back!</h1>
             <p className="note">
-              Please log in to access your flashcards and to learn something
-              new.
+              Get back to your content and continue yout learning journey.
             </p>
           </>
         )}
@@ -59,8 +58,7 @@ const Auth = () => {
           <>
             <h1 className="heading heading--large">Let's get started!</h1>
             <p className="note">
-              Create new account to master your learning with the use of
-              flashcards.
+              Create a new account to start your minimalist learning journey.
             </p>
           </>
         )}
@@ -87,12 +85,19 @@ const Auth = () => {
 
         {mode === "login" && (
           <form className="form" onSubmit={handleLogin.execute}>
-            <Input type="text" label="Email" icon="email" name="email" />
+            <Input
+              type="text"
+              label="Email"
+              icon="email"
+              name="email"
+              required
+            />
             <Input
               type="password"
               label="Password"
               icon="lock"
               name="password"
+              required
             />
 
             <section className="actions">
@@ -110,18 +115,26 @@ const Auth = () => {
 
         {mode === "register" && (
           <form className="form" onSubmit={handleRegister.execute}>
-            <Input type="text" label="Email" icon="email" name="email" />
+            <Input
+              type="text"
+              label="Email"
+              icon="email"
+              name="email"
+              required
+            />
             <Input
               type="password"
               label="Password"
               icon="lock"
               name="password"
+              required
             />
             <Input
               type="password"
               label="Repeat password"
               icon="lock"
               name="repeat-password"
+              required
             />
 
             <section className="actions">

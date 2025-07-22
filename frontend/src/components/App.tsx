@@ -13,7 +13,7 @@ const App = () => {
             toastOptions={{
               style: {
                 background: "var(--color-background)",
-                border: "0.1rem solid var(--color-normal-stroke)",
+                border: "0.08rem solid var(--color-normal-stroke)",
                 color: "var(--color-text)",
                 borderRadius: "1rem",
                 padding: "0.75rem",

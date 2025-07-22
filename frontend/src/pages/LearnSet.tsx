@@ -1,5 +1,5 @@
 import Button from "../components/design/Button";
-import Card from "../components/design/Card";
+import Card, { CardHandle } from "../components/design/Card";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
 import { useContent } from "../contexts/ContentContext";
@@ -29,7 +29,7 @@ const LearnSet = () => {
     cards.get(setId!) || null
   );
 
-  const cardRef = useRef<HTMLElement>(null);
+  const cardRef = useRef<CardHandle>(null);
 
   const [queue, setQueue] = useState<ResponseCardDto[]>([]);
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
@@ -124,7 +124,9 @@ const LearnSet = () => {
 
     const direction = lastAction === "learned" ? "right" : "left";
 
-    gsap.to(cardRef.current, {
+    if (!cardRef.current?.element) return;
+
+    gsap.to(cardRef.current.element, {
       x: 0,
       y: 0,
       rotation: 0,
@@ -133,17 +135,18 @@ const LearnSet = () => {
       duration: 0.2,
       ease: "power1.inOut",
       onComplete: () => {
-        if (!cardRef.current) return;
+        if (!cardRef.current?.element) return;
         const xOffset =
           direction === "right" ? window.innerWidth : -window.innerWidth;
-        gsap.set(cardRef.current, {
+        gsap.set(cardRef.current.element, {
           x: xOffset,
           y: 50,
           rotation: direction === "right" ? 40 : -40,
           scale: 1,
           opacity: 1,
           onComplete: () => {
-            gsap.to(cardRef.current, {
+            if (!cardRef.current?.element) return;
+            gsap.to(cardRef.current.element, {
               x: 0,
               y: 0,
               rotation: 0,
@@ -191,18 +194,77 @@ const LearnSet = () => {
     }
   }, [currentCards]);
 
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (
+        actionsDisabled ||
+        queue.length === 0 ||
+        currentCardIndex >= queue.length
+      ) {
+        return;
+      }
+
+      if (
+        ["ArrowLeft", "ArrowRight", "KeyZ", "KeyY", "Space"].includes(
+          event.code
+        )
+      ) {
+        event.preventDefault();
+      }
+
+      switch (event.code) {
+        case "ArrowLeft":
+          if (learningMode === LearningMode.Sort) {
+            handleStillLearning();
+          } else {
+            if (currentCardIndex > 0) {
+              handlePreviousCard();
+            }
+          }
+          break;
+        case "ArrowRight":
+          if (learningMode === LearningMode.Sort) {
+            handleLearned();
+          } else {
+            handleNextCard();
+          }
+          break;
+        case "KeyZ":
+          if (event.ctrlKey || event.metaKey) {
+            undoLastAction();
+          }
+          break;
+        case "KeyY":
+          if (event.ctrlKey || event.metaKey) {
+            if (actionsHistory.length > 0) {
+              undoLastAction();
+            }
+          }
+          break;
+        case "Space":
+          cardRef.current?.flip();
+          break;
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [actionsDisabled, queue, currentCardIndex, learningMode]);
+
   const animateCardOffScreen = (direction: "left" | "right") => {
+    if (!cardRef.current?.element) return;
+
     const xOffset =
       direction === "right" ? window.innerWidth : -window.innerWidth;
-    gsap.to(cardRef.current, {
+    gsap.to(cardRef.current.element, {
       x: xOffset,
       opacity: 0,
       duration: 0.4,
       y: 50,
       rotation: direction === "right" ? 40 : -40,
       onComplete: function () {
-        if (!cardRef.current) return;
-        gsap.set(cardRef.current, {
+        if (!cardRef.current?.element) return;
+        gsap.set(cardRef.current.element, {
           x: 0,
           y: 0,
           rotation: 0,
@@ -212,12 +274,14 @@ const LearnSet = () => {
   };
 
   const animateEntrance = () => {
-    gsap.set(cardRef.current, {
+    if (!cardRef.current?.element) return;
+
+    gsap.set(cardRef.current.element, {
       opacity: 0,
       scale: 0.8,
     });
 
-    gsap.to(cardRef.current, {
+    gsap.to(cardRef.current.element, {
       opacity: 1,
       scale: 1,
       duration: 0.4,
@@ -234,9 +298,9 @@ const LearnSet = () => {
   };
 
   useEffect(() => {
-    if (!cardRef.current || queue.length === 0) return;
+    if (!cardRef.current?.element || queue.length === 0) return;
 
-    const draggableInstance = Draggable.create(cardRef.current, {
+    const draggableInstance = Draggable.create(cardRef.current.element, {
       bounds: {
         minX: -window.innerWidth,
         maxX: window.innerWidth,
@@ -259,29 +323,39 @@ const LearnSet = () => {
             if (currentCardIndex > 0) {
               handlePreviousCard();
             } else {
-              gsap.to(cardRef.current, {
-                x: 0,
-                y: 0,
-                duration: 0.2,
-                rotation: 0,
-                opacity: 1,
-              });
+              if (cardRef.current?.element) {
+                gsap.to(cardRef.current.element, {
+                  x: 0,
+                  y: 0,
+                  duration: 0.2,
+                  rotation: 0,
+                  opacity: 1,
+                });
+              }
             }
           }
         } else {
-          gsap.to(cardRef.current, {
-            x: 0,
-            y: 0,
-            duration: 0.2,
-            rotation: 0,
-            opacity: 1,
-          });
+          if (cardRef.current?.element) {
+            gsap.to(cardRef.current.element, {
+              x: 0,
+              y: 0,
+              duration: 0.2,
+              rotation: 0,
+              opacity: 1,
+            });
+          }
         }
       },
       onDrag: function () {
         const rotation = this.x / 10;
         const opacity = 1 - Math.abs(this.x / window.innerWidth);
-        gsap.to(cardRef.current, { rotation, duration: 0.1, opacity });
+        if (cardRef.current?.element) {
+          gsap.to(cardRef.current.element, {
+            rotation,
+            duration: 0.1,
+            opacity,
+          });
+        }
       },
     });
 
@@ -331,6 +405,7 @@ const LearnSet = () => {
                 color="primary"
                 label="Edit set"
                 to={`/set/${setId}/edit`}
+                tabIndex={-1}
               />
             </section>
           </article>
@@ -379,6 +454,7 @@ const LearnSet = () => {
                       color="primary"
                       label="Learn again"
                       onClick={handleResetLearning}
+                      tabIndex={-1}
                     />
                   </section>
                 </>
@@ -395,6 +471,7 @@ const LearnSet = () => {
                       format="normal"
                       color="background"
                       onClick={handleResetLearning}
+                      tabIndex={-1}
                     />
                     <Button
                       icon="arrow_forward"
@@ -402,6 +479,7 @@ const LearnSet = () => {
                       color="primary"
                       label="Keep learning"
                       onClick={handleKeepLearning}
+                      tabIndex={-1}
                     />
                   </section>
                 </>
@@ -429,6 +507,7 @@ const LearnSet = () => {
                     visibility:
                       learningMode === LearningMode.Sort ? "visible" : "hidden",
                   }}
+                  tabIndex={-1}
                 />
                 <section className="learn-layout__card-actions">
                   {learningMode === LearningMode.View ? (
@@ -439,6 +518,7 @@ const LearnSet = () => {
                         color="container"
                         onClick={() => handlePreviousCard()}
                         disabled={currentCardIndex === 0 || actionsDisabled}
+                        tabIndex={-1}
                       />
                       <Button
                         icon={
@@ -450,6 +530,7 @@ const LearnSet = () => {
                         color="container"
                         onClick={() => handleNextCard()}
                         disabled={actionsDisabled}
+                        tabIndex={-1}
                       />
                     </>
                   ) : (
@@ -461,6 +542,7 @@ const LearnSet = () => {
                         color="danger"
                         onClick={handleStillLearning}
                         disabled={actionsDisabled}
+                        tabIndex={-1}
                       />
                       <Button
                         icon="done"
@@ -468,6 +550,7 @@ const LearnSet = () => {
                         color="success"
                         onClick={handleLearned}
                         disabled={actionsDisabled}
+                        tabIndex={-1}
                       />
                       <p className="note">{learned.length}</p>
                     </>
@@ -484,6 +567,7 @@ const LearnSet = () => {
                   color="background"
                   onClick={handleChangeLearningMode}
                   disabled={actionsDisabled}
+                  tabIndex={-1}
                 />
               </section>
             </>
