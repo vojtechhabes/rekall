@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router";
+import { createBrowserRouter, RouterProvider, Outlet } from "react-router";
 import { useAuth } from "../contexts/AuthContext";
 import Header from "./design/Header";
 
@@ -11,32 +11,76 @@ import EditSet from "../pages/EditSet";
 import LearnSet from "../pages/LearnSet";
 import Search from "../pages/Search";
 
-const Router = () => {
+const AuthenticatedLayout = () => {
   const { user } = useAuth();
+
   if (!user) {
-    return (
-      <BrowserRouter>
-        <Routes>
-          <Route index element={<Auth />} />
-        </Routes>
-      </BrowserRouter>
-    );
-  } else {
-    return (
-      <BrowserRouter>
-        <Header />
-        <Routes>
-          <Route index element={<Dashboard />} />
-          <Route path="search" element={<Search />} />
-          <Route path="folder/:folderId" element={<FolderPage />} />
-          <Route path="set/:setId" element={<SetPage />} />
-          <Route path="account" element={<MyAccount />} />
-          <Route path="set/:setId/edit" element={<EditSet />} />
-          <Route path="set/:setId/learn" element={<LearnSet />} />
-        </Routes>
-      </BrowserRouter>
-    );
+    return <Auth />;
   }
+
+  return (
+    <>
+      <Header />
+      <Outlet />
+    </>
+  );
+};
+
+const RootLayout = () => {
+  const { userIsLoading } = useAuth();
+
+  if (userIsLoading) {
+    return <></>;
+  }
+
+  return <Outlet />;
+};
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <RootLayout />,
+    children: [
+      {
+        path: "/",
+        element: <AuthenticatedLayout />,
+        children: [
+          {
+            index: true,
+            element: <Dashboard />,
+          },
+          {
+            path: "search",
+            element: <Search />,
+          },
+          {
+            path: "folder/:folderId",
+            element: <FolderPage />,
+          },
+          {
+            path: "set/:setId",
+            element: <SetPage />,
+          },
+          {
+            path: "account",
+            element: <MyAccount />,
+          },
+          {
+            path: "set/:setId/edit",
+            element: <EditSet />,
+          },
+          {
+            path: "set/:setId/learn",
+            element: <LearnSet />,
+          },
+        ],
+      },
+    ],
+  },
+]);
+
+const Router = () => {
+  return <RouterProvider router={router} />;
 };
 
 export default Router;

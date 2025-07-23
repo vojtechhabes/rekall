@@ -30,6 +30,7 @@ interface AuthContextProps {
   ) => Promise<T>;
   setUser: (user: ResponseUserDto | null) => void;
   setAccessToken: (token: string | null) => void;
+  userIsLoading: boolean;
 
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string) => Promise<void>;
@@ -43,6 +44,7 @@ const AuthContext = createContext<AuthContextProps | undefined>(undefined);
 const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<ResponseUserDto | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [userIsLoading, setUserIsLoading] = useState<boolean>(true);
 
   const apiRequest = async <T = void, B extends object = object>(
     path: string,
@@ -186,9 +188,22 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   useEffect(() => {
-    if (localStorage.getItem("refreshToken")) {
-      refreshTokenPair();
-    }
+    const fetchUser = async () => {
+      try {
+        setUserIsLoading(true);
+        await refreshTokenPair();
+      } catch (error) {
+        if (error instanceof ApiError && error.code === "UNAUTHORIZED") {
+          setAccessToken(null);
+          setUser(null);
+          localStorage.removeItem("refreshToken");
+        }
+      } finally {
+        setUserIsLoading(false);
+      }
+    };
+
+    fetchUser();
   }, []);
 
   return (
@@ -199,6 +214,7 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
         apiRequest,
         setUser,
         setAccessToken,
+        userIsLoading,
         login,
         register,
         logout,
