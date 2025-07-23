@@ -28,78 +28,75 @@ const Dashboard = () => {
   }, []);
 
   return (
-    <>
-      <main className="normal-layout">
-        <CreateContent />
+    <main className="normal-layout">
+      <CreateContent />
 
-        {handleFetchFolderContent.loading && (
-          <LoadingBox message="Loading content..." />
-        )}
+      {handleFetchFolderContent.loading && (
+        <LoadingBox message="Loading content..." />
+      )}
 
-        {handleFetchFolderContent.error && (
-          <article className="normal-layout__box">
-            <h2 className="heading heading--medium">Something went wrong</h2>
-            <p className="note">
-              While fetching the content:{" "}
-              {handleFetchFolderContent.error.message}
-            </p>
-          </article>
-        )}
+      {handleFetchFolderContent.error && (
+        <article className="normal-layout__box">
+          <h2 className="heading heading--medium">Something went wrong</h2>
+          <p className="note">
+            While fetching the content: {handleFetchFolderContent.error.message}
+          </p>
+        </article>
+      )}
 
-        {currentFolderContent && (
-          <>
-            {currentFolderContent.folders.length === 0 &&
-              currentFolderContent.sets.length === 0 && (
-                <p className="note">
-                  To start, click the "+" button in the bottom right. 🚀
-                </p>
-              )}
-            {currentFolderContent.folders.length !== 0 && (
-              <section className="normal-layout__group">
-                {currentFolderContent.folders.length !== 0 &&
-                  currentFolderContent.sets.length !== 0 && (
-                    <h2 className="heading heading--small">Folders</h2>
-                  )}
-                <ul className="library-content-list">
-                  {currentFolderContent.folders.map((folder) => (
-                    <li key={folder.id}>
-                      <Folder
-                        name={folder.name}
-                        link={"/folder/" + folder.id}
-                        customColor={folder.color ? folder.color : undefined}
-                        emoji={folder.emoji ? folder.emoji : undefined}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </section>
+      {currentFolderContent && (
+        <>
+          {currentFolderContent.folders.length === 0 &&
+            currentFolderContent.sets.length === 0 && (
+              <p className="note">
+                To start, click the "+" button in the bottom right. 🚀
+              </p>
             )}
+          {currentFolderContent.folders.length !== 0 && (
+            <section className="normal-layout__group">
+              {currentFolderContent.folders.length !== 0 &&
+                currentFolderContent.sets.length !== 0 && (
+                  <h2 className="heading heading--small">Folders</h2>
+                )}
+              <ul className="library-content-list">
+                {currentFolderContent.folders.map((folder) => (
+                  <li key={folder.id}>
+                    <Folder
+                      name={folder.name}
+                      link={"/folder/" + folder.id}
+                      customColor={folder.color ? folder.color : undefined}
+                      emoji={folder.emoji ? folder.emoji : undefined}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-            {currentFolderContent.sets.length !== 0 && (
-              <section className="normal-layout__group">
-                {currentFolderContent.folders.length !== 0 &&
-                  currentFolderContent.sets.length !== 0 && (
-                    <h2 className="heading heading--small">Sets</h2>
-                  )}
-                <ul className="library-content-list">
-                  {currentFolderContent.sets.map((set) => (
-                    <li key={set.id}>
-                      <Set
-                        name={set.name}
-                        actionButtonIcon="school"
-                        actionButtonLink={"/set/" + set.id + "/learn"}
-                        link={"/set/" + set.id}
-                        customColor={set.color ? set.color : undefined}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-          </>
-        )}
-      </main>
-    </>
+          {currentFolderContent.sets.length !== 0 && (
+            <section className="normal-layout__group">
+              {currentFolderContent.folders.length !== 0 &&
+                currentFolderContent.sets.length !== 0 && (
+                  <h2 className="heading heading--small">Sets</h2>
+                )}
+              <ul className="library-content-list">
+                {currentFolderContent.sets.map((set) => (
+                  <li key={set.id}>
+                    <Set
+                      name={set.name}
+                      actionButtonIcon="school"
+                      actionButtonLink={"/set/" + set.id + "/learn"}
+                      link={"/set/" + set.id}
+                      customColor={set.color ? set.color : undefined}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
+      )}
+    </main>
   );
 };
 

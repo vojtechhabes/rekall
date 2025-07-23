@@ -13,6 +13,7 @@ import ButtonListModal, {
 import Modal, { ModalHandle } from "../components/design/Modal";
 import ColorSelect from "../components/ColorSelect";
 import LoadingBox from "../components/design/LoadingBox";
+import { createPortal } from "react-dom";
 
 const SetPage = () => {
   const { setId } = useParams();
@@ -110,62 +111,65 @@ const SetPage = () => {
   return (
     <>
       <main className="normal-layout">
-        <section className="fab">
-          <ButtonListModal
-            activator={
-              <Button icon="more_vert" format="large" color="secondary" />
-            }
-            ref={setDetailsModalRef}
-            title="Set options"
-            items={[
-              {
-                label: "Delete",
-                icon: "delete",
-                onClick: () => {
-                  setDetailsModalRef.current?.close();
-                  setTimeout(() => {
-                    deleteConfirmModalRef.current?.open();
-                  }, 300);
+        {createPortal(
+          <section className="fab">
+            <ButtonListModal
+              activator={
+                <Button icon="more_vert" format="large" color="secondary" />
+              }
+              ref={setDetailsModalRef}
+              title="Set options"
+              items={[
+                {
+                  label: "Delete",
+                  icon: "delete",
+                  onClick: () => {
+                    setDetailsModalRef.current?.close();
+                    setTimeout(() => {
+                      deleteConfirmModalRef.current?.open();
+                    }, 300);
+                  },
                 },
-              },
-              {
-                label: "Edit cards",
-                icon: "edit",
-                to: `/set/${setId}/edit`,
-              },
-              {
-                label: "Export",
-                icon: "download",
-                onClick: () => {
-                  handleExportSet.execute(setId!);
+                {
+                  label: "Edit cards",
+                  icon: "edit",
+                  to: `/set/${setId}/edit`,
                 },
-              },
-            ]}
-          />
-          <Button
-            icon="school"
-            format="large"
-            color="primary"
-            to={`/set/${setId}/learn`}
-          />
+                {
+                  label: "Export",
+                  icon: "download",
+                  onClick: () => {
+                    handleExportSet.execute(setId!);
+                  },
+                },
+              ]}
+            />
+            <Button
+              icon="school"
+              format="large"
+              color="primary"
+              to={`/set/${setId}/learn`}
+            />
 
-          <Modal ref={deleteConfirmModalRef}>
-            <h3 className="heading heading--medium">Delete set</h3>
-            <p className="note">
-              Are you sure you want to delete this set? This action cannot be
-              undone.
-            </p>
-            <section className="actions">
-              <Button
-                color="danger"
-                format="normal"
-                icon="delete"
-                label="Delete"
-                onClick={handleDeleteSet.execute}
-              />
-            </section>
-          </Modal>
-        </section>
+            <Modal ref={deleteConfirmModalRef}>
+              <h3 className="heading heading--medium">Delete set</h3>
+              <p className="note">
+                Are you sure you want to delete this set? This action cannot be
+                undone.
+              </p>
+              <section className="actions">
+                <Button
+                  color="danger"
+                  format="normal"
+                  icon="delete"
+                  label="Delete"
+                  onClick={handleDeleteSet.execute}
+                />
+              </section>
+            </Modal>
+          </section>,
+          document.getElementById("root") || document.body
+        )}
 
         {(handleFetchSet.loading || handleFetchCards.loading) && (
           <LoadingBox message="Loading set and cards..." />

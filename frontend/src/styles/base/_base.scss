@@ -10,6 +10,10 @@
   overflow: hidden;
 }
 
+#root:has(.learn-layout) .app-content {
+  display: contents;
+}
+
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,

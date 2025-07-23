@@ -2,7 +2,7 @@
 @use "../mixins/box" as *;
 @use "../mixins/flex-boxes" as *;
 
-#root:has(> .learn-layout) {
+#root:has(.learn-layout) {
   display: flex;
   align-items: center;
   justify-content: center;

@@ -1,7 +1,8 @@
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router";
 import { useAuth } from "../contexts/AuthContext";
-import Header from "./design/Header";
+import usePageTransition from "../hooks/usePageTransition";
 
+import Header from "./design/Header";
 import Auth from "../pages/Auth";
 import Dashboard from "../pages/Dashboard";
 import FolderPage from "../pages/FolderPage";
@@ -14,6 +15,8 @@ import Search from "../pages/Search";
 const AuthenticatedLayout = () => {
   const { user } = useAuth();
 
+  const { contentRef } = usePageTransition();
+
   if (!user) {
     return <Auth />;
   }
@@ -21,7 +24,9 @@ const AuthenticatedLayout = () => {
   return (
     <>
       <Header />
-      <Outlet />
+      <div ref={contentRef} className="app-content">
+        <Outlet />
+      </div>
     </>
   );
 };

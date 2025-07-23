@@ -6,6 +6,7 @@ import {
   useRef,
   useEffect,
 } from "react";
+import { createPortal } from "react-dom";
 import Button from "./Button";
 import gsap from "gsap";
 
@@ -55,19 +56,20 @@ const Modal = forwardRef<ModalHandle, ModalProps>(
             });
         } else {
           tl.to(contentRef.current, {
-            scale: 0.9,
             opacity: 0,
-            duration: 0.25,
-            ease: "back.in(2)",
+            y: -10,
+            scale: 0.98,
+            duration: 0.3,
+            ease: "power2.inOut",
           })
             .to(
               modalRef.current,
               {
                 opacity: 0,
-                duration: 0.2,
-                ease: "power2.in",
+                duration: 0.3,
+                ease: "power2.inOut",
               },
-              "-=0.1"
+              "-=0.2"
             )
             .call(() => {
               setIsOpen(false);
@@ -99,21 +101,26 @@ const Modal = forwardRef<ModalHandle, ModalProps>(
             "-=0.1"
           );
         } else {
-          gsap.set(contentRef.current, { scale: 0.9, opacity: 0 });
+          gsap.set(contentRef.current, {
+            opacity: 0,
+            y: 10,
+            scale: 0.98,
+          });
 
           tl.to(modalRef.current, {
             opacity: 1,
-            duration: 0.2,
-            ease: "power2.out",
+            duration: 0.3,
+            ease: "power2.outIn",
           }).to(
             contentRef.current,
             {
-              scale: 1,
               opacity: 1,
-              duration: 0.25,
-              ease: "back.out(2)",
+              y: 0,
+              scale: 1,
+              duration: 0.3,
+              ease: "power2.outIn",
             },
-            "-=0.1"
+            "-=0.2"
           );
         }
       }
@@ -127,25 +134,27 @@ const Modal = forwardRef<ModalHandle, ModalProps>(
     return (
       <>
         {activator && <span onClick={openModal}>{activator}</span>}
-        {isOpen && (
-          <div ref={modalRef} className="modal" onClick={closeModal}>
-            <article
-              ref={contentRef}
-              className="modal__content"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {children}
-              <span className="modal__close">
-                <Button
-                  icon="close"
-                  format="small"
-                  color="container"
-                  onClick={closeModal}
-                />
-              </span>
-            </article>
-          </div>
-        )}
+        {isOpen &&
+          createPortal(
+            <div ref={modalRef} className="modal" onClick={closeModal}>
+              <article
+                ref={contentRef}
+                className="modal__content"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {children}
+                <span className="modal__close">
+                  <Button
+                    icon="close"
+                    format="small"
+                    color="container"
+                    onClick={closeModal}
+                  />
+                </span>
+              </article>
+            </div>,
+            document.getElementById("root") || document.body
+          )}
       </>
     );
   }

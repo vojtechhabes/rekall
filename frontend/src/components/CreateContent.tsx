@@ -9,6 +9,7 @@ import useAsync from "../utils/useAsyncHook";
 import Input from "../components/design/Input";
 import EmojiPicker from "../components/design/EmojiPicker";
 import ColorSelect from "./ColorSelect";
+import { createPortal } from "react-dom";
 
 interface CreateContentProps {
   folderId?: string;
@@ -102,7 +103,7 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
     }
   );
 
-  return (
+  return createPortal(
     <section className="fab">
       <ButtonListModal
         activator={<Button icon="add" format="large" color="primary" />}
@@ -183,7 +184,8 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
           </section>
         </form>
       </Modal>
-    </section>
+    </section>,
+    document.getElementById("root") || document.body
   );
 };
 
