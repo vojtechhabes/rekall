@@ -58,7 +58,6 @@ const Modal = forwardRef<ModalHandle, ModalProps>(
           tl.to(contentRef.current, {
             opacity: 0,
             y: -10,
-            scale: 0.98,
             duration: 0.3,
             ease: "power2.inOut",
           })
@@ -104,7 +103,6 @@ const Modal = forwardRef<ModalHandle, ModalProps>(
           gsap.set(contentRef.current, {
             opacity: 0,
             y: 10,
-            scale: 0.98,
           });
 
           tl.to(modalRef.current, {
@@ -116,7 +114,6 @@ const Modal = forwardRef<ModalHandle, ModalProps>(
             {
               opacity: 1,
               y: 0,
-              scale: 1,
               duration: 0.3,
               ease: "power2.outIn",
             },
