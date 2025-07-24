@@ -43,10 +43,10 @@ const FolderPage = () => {
   >(null);
 
   const { containerRef: foldersRef } = useStaggerAnimation([
-    currentFolderContent?.folders || [],
+    !!currentFolderContent?.folders?.length,
   ]);
   const { containerRef: setsRef } = useStaggerAnimation(
-    [currentFolderContent?.sets || []],
+    [!!currentFolderContent?.sets?.length],
     {
       startDelay: calculateSequentialDelay(
         currentFolderContent?.folders.length || 0

@@ -26,10 +26,15 @@ const Search = () => {
       )
     : [];
 
-  const { containerRef: resultsRef } = useStaggerAnimation([uniqueSets]);
-  const { containerRef: cardsRef } = useStaggerAnimation([results?.cards], {
-    startDelay: calculateSequentialDelay(uniqueSets.length),
-  });
+  const { containerRef: resultsRef } = useStaggerAnimation([
+    !!uniqueSets.length,
+  ]);
+  const { containerRef: cardsRef } = useStaggerAnimation(
+    [!!results?.cards.length],
+    {
+      startDelay: calculateSequentialDelay(uniqueSets.length),
+    }
+  );
 
   const handleFetchResults = useAsync(async () => {
     const content = await searchCards(searchParams.get("query")!);

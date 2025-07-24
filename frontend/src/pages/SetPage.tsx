@@ -14,7 +14,9 @@ import Modal, { ModalHandle } from "../components/design/Modal";
 import ColorSelect from "../components/ColorSelect";
 import LoadingBox from "../components/design/LoadingBox";
 import { createPortal } from "react-dom";
-import useStaggerAnimation from "../hooks/useStaggerAnimation";
+import useStaggerAnimation, {
+  calculateSequentialDelay,
+} from "../hooks/useStaggerAnimation";
 
 const SetPage = () => {
   const { setId } = useParams();
@@ -32,7 +34,10 @@ const SetPage = () => {
     cards.get(setId!) || null
   );
 
-  const { containerRef: cardsRef } = useStaggerAnimation([currentCards || []]);
+  const { containerRef: columnsRef } = useStaggerAnimation([!!currentSet]);
+  const { containerRef: cardsRef } = useStaggerAnimation([!!currentCards], {
+    startDelay: calculateSequentialDelay(2),
+  });
 
   const [selectedColor, setSelectedColor] = useState<string | null>(
     currentSet?.color || null
@@ -136,7 +141,12 @@ const SetPage = () => {
                 {
                   label: "Edit cards",
                   icon: "edit",
-                  to: `/set/${setId}/edit`,
+                  onClick: () => {
+                    setDetailsModalRef.current?.close();
+                    setTimeout(() => {
+                      navigate(`/set/${setId}/edit`);
+                    }, 300);
+                  },
                 },
                 {
                   label: "Export",
@@ -196,7 +206,7 @@ const SetPage = () => {
         )}
 
         {currentSet && (
-          <section className="normal-layout__columns">
+          <section className="normal-layout__columns" ref={columnsRef}>
             <div className="normal-layout__column">
               <article className="normal-layout__box">
                 <h2 className="heading heading--medium">Edit details</h2>

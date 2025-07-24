@@ -50,7 +50,7 @@ const EditSet = () => {
   const [cardFront, setCardFront] = useState("<p></p>");
   const [cardBack, setCardBack] = useState("<p></p>");
 
-  const { containerRef: cardsRef } = useStaggerAnimation();
+  const { containerRef: cardsRef } = useStaggerAnimation([!!currentCards]);
 
   const debounceTimeouts = useRef<
     Map<string, Map<string, ReturnType<typeof setTimeout>>>

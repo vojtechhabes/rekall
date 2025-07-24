@@ -4,10 +4,13 @@ import { useAuth } from "../contexts/AuthContext";
 import { useNavigate } from "react-router";
 import useAsync from "../utils/useAsyncHook";
 import { NormalError } from "../utils/types";
+import useStaggerAnimation from "../hooks/useStaggerAnimation";
 
 const MyAccount = () => {
   const navigate = useNavigate();
   const { logout, updateEmail, updatePassword, user } = useAuth();
+
+  const { containerRef: columnsRef } = useStaggerAnimation();
 
   const handleLogout = useAsync(
     async () => {
@@ -66,7 +69,7 @@ const MyAccount = () => {
   return (
     <>
       <main className="normal-layout">
-        <section className="normal-layout__columns">
+        <section className="normal-layout__columns" ref={columnsRef}>
           <div className="normal-layout__column">
             <article className="normal-layout__box">
               <h2 className="heading heading--medium">Password change</h2>
