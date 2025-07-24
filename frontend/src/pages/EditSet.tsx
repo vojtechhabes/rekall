@@ -12,6 +12,7 @@ import { SortableContext } from "@dnd-kit/sortable";
 import SortableCard from "../components/design/SortableCard";
 import LoadingBox from "../components/design/LoadingBox";
 import useStaggerAnimation from "../hooks/useStaggerAnimation";
+import { createPortal } from "react-dom";
 
 interface UndoAction {
   type: "create" | "update" | "delete";
@@ -229,36 +230,43 @@ const EditSet = () => {
   return (
     <>
       <main className="normal-layout">
-        <section className="fab">
-          {undoHistory.length > 0 && (
-            <Button
-              icon="undo"
-              format="large"
-              color="secondary"
-              onClick={handleUndo}
-            />
-          )}
-          <Modal
-            activator={<Button icon="add" format="large" color="primary" />}
-            ref={newCardModalRef}
-          >
-            <h2 className="heading heading--medium">Add card</h2>
-            <section className="form">
-              <Tiptap label="Front" value={cardFront} onChange={setCardFront} />
-              <Tiptap label="Back" value={cardBack} onChange={setCardBack} />
-              <section className="actions">
-                <Button
-                  format="normal"
-                  color="primary"
-                  label="Save"
-                  icon="done"
-                  onClick={handleCreateCard.execute}
-                  disabled={handleCreateCard.loading}
+        {createPortal(
+          <section className="fab">
+            {undoHistory.length > 0 && (
+              <Button
+                icon="undo"
+                format="large"
+                color="secondary"
+                onClick={handleUndo}
+              />
+            )}
+            <Modal
+              activator={<Button icon="add" format="large" color="primary" />}
+              ref={newCardModalRef}
+            >
+              <h2 className="heading heading--medium">Add card</h2>
+              <section className="form">
+                <Tiptap
+                  label="Front"
+                  value={cardFront}
+                  onChange={setCardFront}
                 />
+                <Tiptap label="Back" value={cardBack} onChange={setCardBack} />
+                <section className="actions">
+                  <Button
+                    format="normal"
+                    color="primary"
+                    label="Save"
+                    icon="done"
+                    onClick={handleCreateCard.execute}
+                    disabled={handleCreateCard.loading}
+                  />
+                </section>
               </section>
-            </section>
-          </Modal>
-        </section>
+            </Modal>
+          </section>,
+          document.getElementById("root") || document.body
+        )}
 
         {(handleFetchSet.loading || handleFetchCards.loading) && (
           <LoadingBox message="Loading set and cards..." />
