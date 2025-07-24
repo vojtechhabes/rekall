@@ -8,6 +8,9 @@ import useAsync from "../utils/useAsyncHook";
 import LoadingBox from "../components/design/LoadingBox";
 import Input from "../components/design/Input";
 import Button from "../components/design/Button";
+import useStaggerAnimation, {
+  calculateSequentialDelay,
+} from "../hooks/useStaggerAnimation";
 
 const Search = () => {
   const [searchParams] = useSearchParams();
@@ -16,6 +19,17 @@ const Search = () => {
     searchParams.get("query") || ""
   );
   const { searchCards } = useContent();
+
+  const uniqueSets = results?.cards
+    ? Array.from(
+        new Map(results.cards.map((card) => [card.set.id, card.set])).values()
+      )
+    : [];
+
+  const { containerRef: resultsRef } = useStaggerAnimation([uniqueSets]);
+  const { containerRef: cardsRef } = useStaggerAnimation([results?.cards], {
+    startDelay: calculateSequentialDelay(uniqueSets.length),
+  });
 
   const handleFetchResults = useAsync(async () => {
     const content = await searchCards(searchParams.get("query")!);
@@ -78,7 +92,7 @@ const Search = () => {
 
                   <section className="normal-layout__group">
                     <h2 className="heading heading--small">Sets</h2>
-                    <ul className="library-content-list">
+                    <ul className="library-content-list" ref={resultsRef}>
                       {Array.from(
                         new Map(
                           results.cards.map((card) => [card.set.id, card.set])
@@ -99,7 +113,7 @@ const Search = () => {
 
                   <section className="normal-layout__group">
                     <h2 className="heading heading--small">Cards</h2>
-                    <ul className="cards-list">
+                    <ul className="cards-list" ref={cardsRef}>
                       {results.cards.map((card) => (
                         <li key={card.id}>
                           <Card

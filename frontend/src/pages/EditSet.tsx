@@ -11,6 +11,7 @@ import { DndContext } from "@dnd-kit/core";
 import { SortableContext } from "@dnd-kit/sortable";
 import SortableCard from "../components/design/SortableCard";
 import LoadingBox from "../components/design/LoadingBox";
+import useStaggerAnimation from "../hooks/useStaggerAnimation";
 
 interface UndoAction {
   type: "create" | "update" | "delete";
@@ -47,6 +48,8 @@ const EditSet = () => {
   const [undoHistory, setUndoHistory] = useState<UndoAction[]>([]);
   const [cardFront, setCardFront] = useState("<p></p>");
   const [cardBack, setCardBack] = useState("<p></p>");
+
+  const { containerRef: cardsRef } = useStaggerAnimation();
 
   const debounceTimeouts = useRef<
     Map<string, Map<string, ReturnType<typeof setTimeout>>>
@@ -283,7 +286,7 @@ const EditSet = () => {
             {currentCards.length === 0 ? (
               <p className="note">There are no cards here. 😢</p>
             ) : (
-              <ul className="cards-edit-list">
+              <ul className="cards-edit-list" ref={cardsRef}>
                 <DndContext
                   onDragEnd={(e) => {
                     const { active, over } = e;

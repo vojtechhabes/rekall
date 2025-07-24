@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import Picker from "@emoji-mart/react";
 import data from "@emoji-mart/data";
 import Button from "./Button";
+import { createPortal } from "react-dom";
 
 interface EmojiPickerProps {
   selectedEmoji: string | null;
@@ -79,37 +80,39 @@ const EmojiPicker = ({
         {selectedEmoji || defaultEmoji}
       </button>
 
-      {showEmojiPicker && (
-        <div
-          ref={pickerRef}
-          className="emoji-picker__popup-container"
-          style={{
-            top: `${popupPosition.top}px`,
-            left: `${popupPosition.left}px`,
-          }}
-        >
-          <Button
-            icon="refresh"
-            format="normal"
-            color="primary"
-            onClick={() => {
-              setShowEmojiPicker(false);
-              onEmojiSelect(null);
+      {showEmojiPicker &&
+        createPortal(
+          <div
+            ref={pickerRef}
+            className="emoji-picker__popup-container"
+            style={{
+              top: `${popupPosition.top}px`,
+              left: `${popupPosition.left}px`,
             }}
-          />
-          <Picker
-            data={data}
-            onEmojiSelect={handleEmojiClick}
-            emojiButtonRadius="0.7rem"
-            dynamicWidth={false}
-            maxFrequentRows={2}
-            perLine={7}
-            previewPosition="none"
-            skinTonePosition="none"
-            theme="dark"
-          />
-        </div>
-      )}
+          >
+            <Button
+              icon="refresh"
+              format="normal"
+              color="primary"
+              onClick={() => {
+                setShowEmojiPicker(false);
+                onEmojiSelect(null);
+              }}
+            />
+            <Picker
+              data={data}
+              onEmojiSelect={handleEmojiClick}
+              emojiButtonRadius="0.7rem"
+              dynamicWidth={false}
+              maxFrequentRows={2}
+              perLine={7}
+              previewPosition="none"
+              skinTonePosition="none"
+              theme="dark"
+            />
+          </div>,
+          document.getElementById("root") || document.body
+        )}
     </section>
   );
 };

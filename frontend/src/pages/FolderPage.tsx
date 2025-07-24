@@ -16,6 +16,9 @@ import Input from "../components/design/Input";
 import EmojiPicker from "../components/design/EmojiPicker";
 import ColorSelect from "../components/ColorSelect";
 import LoadingBox from "../components/design/LoadingBox";
+import useStaggerAnimation, {
+  calculateSequentialDelay,
+} from "../hooks/useStaggerAnimation";
 
 const FolderPage = () => {
   const { folderId } = useParams();
@@ -38,6 +41,18 @@ const FolderPage = () => {
   const [currentFolderPath, setCurrentFolderPath] = useState<
     ResponseFolderDto[] | null
   >(null);
+
+  const { containerRef: foldersRef } = useStaggerAnimation([
+    currentFolderContent?.folders || [],
+  ]);
+  const { containerRef: setsRef } = useStaggerAnimation(
+    [currentFolderContent?.sets || []],
+    {
+      startDelay: calculateSequentialDelay(
+        currentFolderContent?.folders.length || 0
+      ),
+    }
+  );
 
   const folderDetailsModalRef = useRef<ButtonListModalHandle>(null);
   const editFolderModalRef = useRef<ModalHandle>(null);
@@ -296,7 +311,7 @@ const FolderPage = () => {
                   currentFolderContent.sets.length !== 0 && (
                     <h3 className="heading heading--small">Folders</h3>
                   )}
-                <ul className="library-content-list">
+                <ul className="library-content-list" ref={foldersRef}>
                   {currentFolderContent.folders.map((folder) => (
                     <li key={folder.id}>
                       <Folder
@@ -317,7 +332,7 @@ const FolderPage = () => {
                   currentFolderContent.sets.length !== 0 && (
                     <h3 className="heading heading--small">Sets</h3>
                   )}
-                <ul className="library-content-list">
+                <ul className="library-content-list" ref={setsRef}>
                   {currentFolderContent.sets.map((set) => (
                     <li key={set.id}>
                       <Set

@@ -6,12 +6,27 @@ import { useContent } from "../contexts/ContentContext";
 import useAsync from "../utils/useAsyncHook";
 import CreateContent from "../components/CreateContent";
 import LoadingBox from "../components/design/LoadingBox";
+import useStaggerAnimation, {
+  calculateSequentialDelay,
+} from "../hooks/useStaggerAnimation";
 
 const Dashboard = () => {
   const { folderContents, fetchFolderContent } = useContent();
 
   const [currentFolderContent, setCurrentFolderContent] =
     useState<FolderContentDto | null>(folderContents.get("root") || null);
+
+  const { containerRef: foldersRef } = useStaggerAnimation([
+    currentFolderContent?.folders || [],
+  ]);
+  const { containerRef: setsRef } = useStaggerAnimation(
+    [currentFolderContent?.sets || []],
+    {
+      startDelay: calculateSequentialDelay(
+        currentFolderContent?.folders.length || 0
+      ),
+    }
+  );
 
   const handleFetchFolderContent = useAsync(async () => {
     const content = await fetchFolderContent("root");
@@ -58,7 +73,7 @@ const Dashboard = () => {
                 currentFolderContent.sets.length !== 0 && (
                   <h2 className="heading heading--small">Folders</h2>
                 )}
-              <ul className="library-content-list">
+              <ul className="library-content-list" ref={foldersRef}>
                 {currentFolderContent.folders.map((folder) => (
                   <li key={folder.id}>
                     <Folder
@@ -79,7 +94,7 @@ const Dashboard = () => {
                 currentFolderContent.sets.length !== 0 && (
                   <h2 className="heading heading--small">Sets</h2>
                 )}
-              <ul className="library-content-list">
+              <ul className="library-content-list" ref={setsRef}>
                 {currentFolderContent.sets.map((set) => (
                   <li key={set.id}>
                     <Set

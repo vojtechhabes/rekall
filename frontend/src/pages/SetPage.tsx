@@ -14,6 +14,7 @@ import Modal, { ModalHandle } from "../components/design/Modal";
 import ColorSelect from "../components/ColorSelect";
 import LoadingBox from "../components/design/LoadingBox";
 import { createPortal } from "react-dom";
+import useStaggerAnimation from "../hooks/useStaggerAnimation";
 
 const SetPage = () => {
   const { setId } = useParams();
@@ -30,6 +31,8 @@ const SetPage = () => {
   const [currentCards, setCurrentCards] = useState<ResponseCardDto[] | null>(
     cards.get(setId!) || null
   );
+
+  const { containerRef: cardsRef } = useStaggerAnimation([currentCards || []]);
 
   const [selectedColor, setSelectedColor] = useState<string | null>(
     currentSet?.color || null
@@ -262,7 +265,7 @@ const SetPage = () => {
             {currentCards.length === 0 ? (
               <p className="note">There are no cards here. 😢</p>
             ) : (
-              <ul className="cards-list">
+              <ul className="cards-list" ref={cardsRef}>
                 {currentCards.map((card) => (
                   <li key={card.id}>
                     <Card

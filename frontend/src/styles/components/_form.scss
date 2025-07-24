@@ -68,13 +68,13 @@
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 10;
+    z-index: 9001;
 
     .button {
       position: absolute;
       bottom: $sp-200;
       right: $sp-200;
-      z-index: 20;
+      z-index: 9002;
     }
 
     em-emoji-picker {
