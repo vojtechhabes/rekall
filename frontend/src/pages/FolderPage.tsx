@@ -103,6 +103,7 @@ const FolderPage = () => {
 
   const handleDeleteFolder = useAsync(
     async () => {
+      deleteConfirmModalRef.current?.close();
       const parentFolderId = currentFolder?.parentFolderId;
       if (parentFolderId) {
         navigate("/folder/" + parentFolderId);
@@ -111,8 +112,7 @@ const FolderPage = () => {
       }
       setTimeout(async () => {
         await deleteFolder(folderId!);
-        deleteConfirmModalRef.current?.close();
-      }, 300);
+      }, 400);
     },
     {
       successMessage: "Folder deleted",

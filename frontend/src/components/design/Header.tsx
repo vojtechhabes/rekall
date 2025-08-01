@@ -1,14 +1,96 @@
 import Button from "./Button";
 import { useLocation } from "react-router";
 import { useContent } from "../../contexts/ContentContext";
+import { useRef, useState, useEffect } from "react";
+import gsap from "gsap";
+import { useNavigate } from "react-router";
 
 interface HeaderProps {
   backLink?: string;
 }
 
 const Header = ({ backLink }: HeaderProps) => {
+  const navigate = useNavigate();
   const location = useLocation();
   const { sets } = useContent();
+  const [showSearch, setShowSearch] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const bigSearchRef = useRef<HTMLDivElement>(null);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+
+  const closeSearch = () => {
+    if (bigSearchRef.current && searchContainerRef.current) {
+      const tl = gsap.timeline();
+
+      tl.to(searchContainerRef.current, {
+        opacity: 0,
+        y: -10,
+        duration: 0.3,
+        ease: "power2.inOut",
+      })
+        .to(
+          bigSearchRef.current,
+          {
+            opacity: 0,
+            duration: 0.3,
+            ease: "power2.inOut",
+          },
+          "-=0.2"
+        )
+        .call(() => {
+          setShowSearch(false);
+        });
+    } else {
+      setShowSearch(false);
+    }
+  };
+
+  useEffect(() => {
+    if (showSearch && bigSearchRef.current && searchContainerRef.current) {
+      gsap.set(bigSearchRef.current, { opacity: 0 });
+      gsap.set(searchContainerRef.current, {
+        opacity: 0,
+        y: 10,
+      });
+
+      const tl = gsap.timeline();
+
+      tl.to(bigSearchRef.current, {
+        opacity: 1,
+        duration: 0.3,
+        ease: "power2.outIn",
+      })
+        .to(
+          searchContainerRef.current,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.3,
+            ease: "power2.outIn",
+          },
+          "-=0.2"
+        )
+        .call(() => {
+          searchInputRef.current?.focus();
+        });
+    }
+  }, [showSearch]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && showSearch) {
+        closeSearch();
+      }
+    };
+
+    if (showSearch) {
+      document.addEventListener("keydown", handleKeyDown);
+    }
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showSearch]);
 
   const getBackLink = () => {
     if (backLink) return backLink;
@@ -39,45 +121,81 @@ const Header = ({ backLink }: HeaderProps) => {
   };
 
   const currentBackLink = getBackLink();
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const query = searchInputRef.current?.value.trim();
+    if (query && query.length >= 3) {
+      closeSearch();
+      const searchParams = new URLSearchParams();
+      searchParams.set("query", query);
+      navigate(`/search?${searchParams.toString()}`);
+    }
+  };
+
   return (
-    <header className="header">
-      <div className="header__content">
-        {currentBackLink && (
-          <section className="header__actions header__actions--left">
+    <>
+      {showSearch && (
+        <div className="big-search" ref={bigSearchRef} onClick={closeSearch}>
+          <section
+            className="big-search__container"
+            ref={searchContainerRef}
+            onClick={(e) => {
+              e.stopPropagation();
+              searchInputRef.current?.focus();
+            }}
+          >
+            <form className="big-search__form" onSubmit={handleSearch}>
+              <input
+                className="big-search__input"
+                type="text"
+                placeholder="Ask about your content..."
+                ref={searchInputRef}
+              />
+              <Button icon="search" format="normal" color="primary" />
+            </form>
+          </section>
+        </div>
+      )}
+      <header className="header">
+        <div className="header__content">
+          {currentBackLink && (
+            <section className="header__actions header__actions--left">
+              <Button
+                icon={currentBackLink === "/" ? "home" : "arrow_back"}
+                format="small"
+                color="background"
+                to={currentBackLink}
+              />
+            </section>
+          )}
+
+          <div className="header__title-container">
+            <img
+              className="header__logo"
+              src="/symbol_logo.svg"
+              alt="Rekall logo"
+            />
+            <h1 className="heading heading--medium header__title">Rekall</h1>
+          </div>
+
+          <section className="header__actions header__actions--right">
             <Button
-              icon={currentBackLink === "/" ? "home" : "arrow_back"}
+              icon="search"
               format="small"
               color="background"
-              to={currentBackLink}
+              onClick={() => setShowSearch(!showSearch)}
+            />
+            <Button
+              icon="account_circle"
+              format="small"
+              color="background"
+              to="/account"
             />
           </section>
-        )}
-
-        <div className="header__title-container">
-          <img
-            className="header__logo"
-            src="/symbol_logo.svg"
-            alt="Rekall logo"
-          />
-          <h1 className="heading heading--medium header__title">Rekall</h1>
         </div>
-
-        <section className="header__actions header__actions--right">
-          <Button
-            icon="search"
-            format="small"
-            color="background"
-            to="/search"
-          />
-          <Button
-            icon="account_circle"
-            format="small"
-            color="background"
-            to="/account"
-          />
-        </section>
-      </div>
-    </header>
+      </header>
+    </>
   );
 };
 

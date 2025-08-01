@@ -1,4 +1,9 @@
-import { createBrowserRouter, RouterProvider, Outlet } from "react-router";
+import {
+  createBrowserRouter,
+  RouterProvider,
+  Outlet,
+  Navigate,
+} from "react-router";
 import { useAuth } from "../contexts/AuthContext";
 import usePageTransition from "../hooks/usePageTransition";
 
@@ -12,14 +17,18 @@ import EditSet from "../pages/EditSet";
 import LearnSet from "../pages/LearnSet";
 import Search from "../pages/Search";
 
-const AuthenticatedLayout = () => {
-  const { user } = useAuth();
+const RootLayout = () => {
+  const { userIsLoading } = useAuth();
 
-  const { contentRef } = usePageTransition();
-
-  if (!user) {
-    return <Auth />;
+  if (userIsLoading) {
+    return <></>;
   }
+
+  return <Outlet />;
+};
+
+const AuthenticatedLayout = () => {
+  const { contentRef } = usePageTransition();
 
   return (
     <>
@@ -31,14 +40,24 @@ const AuthenticatedLayout = () => {
   );
 };
 
-const RootLayout = () => {
-  const { userIsLoading } = useAuth();
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const { user } = useAuth();
 
-  if (userIsLoading) {
-    return <></>;
+  if (!user) {
+    return <Navigate to="/auth" />;
   }
 
-  return <Outlet />;
+  return <>{children}</>;
+};
+
+const PublicRoute = ({ children }: { children: React.ReactNode }) => {
+  const { user } = useAuth();
+
+  if (user) {
+    return <Navigate to="/" />;
+  }
+
+  return <>{children}</>;
 };
 
 const router = createBrowserRouter([
@@ -47,36 +66,72 @@ const router = createBrowserRouter([
     element: <RootLayout />,
     children: [
       {
+        path: "auth",
+        element: (
+          <PublicRoute>
+            <Auth />
+          </PublicRoute>
+        ),
+      },
+      {
         path: "/",
         element: <AuthenticatedLayout />,
         children: [
           {
             index: true,
-            element: <Dashboard />,
+            element: (
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            ),
           },
           {
             path: "search",
-            element: <Search />,
+            element: (
+              <ProtectedRoute>
+                <Search />
+              </ProtectedRoute>
+            ),
           },
           {
             path: "folder/:folderId",
-            element: <FolderPage />,
+            element: (
+              <ProtectedRoute>
+                <FolderPage />
+              </ProtectedRoute>
+            ),
           },
           {
             path: "set/:setId",
-            element: <SetPage />,
+            element: (
+              <ProtectedRoute>
+                <SetPage />
+              </ProtectedRoute>
+            ),
           },
           {
             path: "account",
-            element: <MyAccount />,
+            element: (
+              <ProtectedRoute>
+                <MyAccount />
+              </ProtectedRoute>
+            ),
           },
           {
             path: "set/:setId/edit",
-            element: <EditSet />,
+            element: (
+              <ProtectedRoute>
+                <EditSet />
+              </ProtectedRoute>
+            ),
           },
           {
             path: "set/:setId/learn",
-            element: <LearnSet />,
+            element: (
+              <ProtectedRoute>
+                <LearnSet />
+              </ProtectedRoute>
+            ),
           },
         ],
       },

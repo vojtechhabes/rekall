@@ -70,6 +70,7 @@ const SetPage = () => {
 
   const handleDeleteSet = useAsync(
     async () => {
+      deleteConfirmModalRef.current?.close();
       const parentFolderId = currentSet?.parentFolderId;
       if (parentFolderId) {
         navigate("/folder/" + parentFolderId);
@@ -78,8 +79,7 @@ const SetPage = () => {
       }
       setTimeout(async () => {
         await deleteSet(setId!);
-        deleteConfirmModalRef.current?.close();
-      }, 300);
+      }, 400);
     },
     {
       successMessage: "Set deleted",

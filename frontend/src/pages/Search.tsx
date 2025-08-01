@@ -1,23 +1,19 @@
 import Card from "../components/design/Card";
 import Set from "../components/design/Set";
-import { useSearchParams } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import { useContent } from "../contexts/ContentContext";
 import { ResponseContentSearchDto } from "../dtos/contentSearchDtos";
 import { useEffect, useState } from "react";
 import useAsync from "../utils/useAsyncHook";
 import LoadingBox from "../components/design/LoadingBox";
-import Input from "../components/design/Input";
-import Button from "../components/design/Button";
 import useStaggerAnimation, {
   calculateSequentialDelay,
 } from "../hooks/useStaggerAnimation";
 
 const Search = () => {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [results, setResults] = useState<ResponseContentSearchDto | null>(null);
-  const [searchQuery, setSearchQuery] = useState<string>(
-    searchParams.get("query") || ""
-  );
   const { searchCards } = useContent();
 
   const uniqueSets = results?.cards
@@ -45,31 +41,14 @@ const Search = () => {
     setResults(null);
     if (searchParams.get("query") && searchParams.get("query")!.length >= 3) {
       handleFetchResults.execute();
+    } else {
+      navigate("/");
     }
   }, [searchParams]);
 
   return (
     <>
       <main className="normal-layout">
-        <section className="search-bar">
-          <Input
-            name="query"
-            icon="search"
-            type="text"
-            placeholder="Ask about your content..."
-            autoFocus
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-            }}
-          />
-          <Button
-            icon="search"
-            format="normal"
-            color="primary"
-            to={`/search?query=${searchQuery.trim() || ""}`}
-          />
-        </section>
         {handleFetchResults.loading && (
           <LoadingBox message="Loading results..." />
         )}
