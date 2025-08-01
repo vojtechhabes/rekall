@@ -109,9 +109,10 @@ const FolderPage = () => {
       } else {
         navigate("/");
       }
-      await deleteFolder(folderId!);
-
-      deleteConfirmModalRef.current?.close();
+      setTimeout(async () => {
+        await deleteFolder(folderId!);
+        deleteConfirmModalRef.current?.close();
+      }, 300);
     },
     {
       successMessage: "Folder deleted",

@@ -76,7 +76,10 @@ const SetPage = () => {
       } else {
         navigate("/");
       }
-      await deleteSet(setId!);
+      setTimeout(async () => {
+        await deleteSet(setId!);
+        deleteConfirmModalRef.current?.close();
+      }, 300);
     },
     {
       successMessage: "Set deleted",
