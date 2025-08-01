@@ -16,6 +16,7 @@ import MyAccount from "../pages/MyAccount";
 import EditSet from "../pages/EditSet";
 import LearnSet from "../pages/LearnSet";
 import Search from "../pages/Search";
+import ErrorBoundary from "../pages/ErrorBoundary";
 
 const RootLayout = () => {
   const { userIsLoading } = useAuth();
@@ -64,6 +65,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <RootLayout />,
+    errorElement: <ErrorBoundary />,
     children: [
       {
         path: "auth",
