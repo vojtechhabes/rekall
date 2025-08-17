@@ -13,6 +13,11 @@
     border-radius: $br-normal;
     padding: $sp-150;
     width: 100%;
+    transition: transform $transition-duration;
+
+    &:active {
+      transform: scale(0.92);
+    }
 
     &:hover {
       text-decoration: none;

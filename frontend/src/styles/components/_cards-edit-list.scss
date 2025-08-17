@@ -1,6 +1,7 @@
 @use "../base/variables" as *;
 @use "../mixins/box" as *;
 @use "../mixins/flex-boxes" as *;
+@use "../mixins/hover-effects" as *;
 
 .cards-edit-list {
   @include flex-column-large;
@@ -27,7 +28,7 @@
     opacity: 0;
     transition: opacity $transition-duration;
 
-    &:hover {
+    @include hover-desktop {
       opacity: 1;
     }
   }

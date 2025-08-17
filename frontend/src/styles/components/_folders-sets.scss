@@ -1,5 +1,6 @@
 @use "../base/variables" as *;
 @use "../mixins/flex-boxes" as *;
+@use "../mixins/hover-effects" as *;
 
 .folder,
 .set {
@@ -39,7 +40,7 @@
 }
 
 .folder {
-  &:hover {
+  @include hover-desktop {
     transform: scale(1.03);
   }
 
@@ -64,7 +65,7 @@
     flex-direction: column;
   }
 
-  &:hover {
+  @include hover-desktop {
     transform: translateY(0.2rem) scale(1.02);
 
     &::before {

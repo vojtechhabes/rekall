@@ -1,4 +1,5 @@
 @use "../base/variables" as *;
+@use "../mixins/hover-effects" as *;
 
 .tabs {
   display: flex;
@@ -16,7 +17,7 @@
     font-weight: $fw-medium;
     text-align: center;
 
-    &:hover {
+    @include hover-desktop {
       background-color: var(--color-container);
     }
 
@@ -24,7 +25,7 @@
       background-color: var(--color-primary);
       color: var(--color-background);
 
-      &:hover {
+      @include hover-desktop {
         background-color: var(--color-primary);
       }
     }

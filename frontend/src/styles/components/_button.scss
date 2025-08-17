@@ -13,9 +13,14 @@
   width: fit-content;
   font-weight: $fw-medium;
   text-decoration: none !important;
+  transition: transform $transition-duration;
 
   &:has(&__text) &__icon {
     margin-left: -0.25rem;
+  }
+
+  &:active {
+    transform: scale(0.92);
   }
 
   // Colors
