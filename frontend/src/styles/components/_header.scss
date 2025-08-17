@@ -36,12 +36,14 @@
   }
 
   &__title-container {
-    @include flex-row-small;
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
     width: fit-content;
   }
 
   &__logo {
-    height: 2rem;
+    height: 1.7rem;
     object-fit: contain;
   }
 
