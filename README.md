@@ -1,4 +1,4 @@
-# Flashcards
+# Rekall
 
 A powerful minimalist flashcard application for effective learning and memory retention. Create, organize, and study flashcards to enhance your learning experience.
 

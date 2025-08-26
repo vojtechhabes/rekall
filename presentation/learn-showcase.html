@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learn Interface Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+      /* Base Variables */
+      :root {
+        font-size: min(18px, 4.2vw);
+        --color-background: #000000;
+        --color-primary: #c8c8c8;
+        --color-placeholder: #6b6b6b;
+        --color-container: #202020;
+        --color-normal-stroke: #303030;
+        --color-container-stroke: #393939;
+        --color-success: #458953;
+        --color-danger: #a74343;
+      }
+
+      /* Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: var(--color-background);
+        color: var(--color-primary);
+        font-size: min(16px, 4.2vw);
+        line-height: 1.4;
+        overflow: hidden;
+      }
+
+      /* Typography */
+      .heading--medium {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .note {
+        font-size: 0.8rem;
+        color: var(--color-placeholder);
+      }
+
+      /* Flex utilities */
+      .flex-column-large {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+      }
+
+      .flex-row-large {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .flex-row-small {
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      /* Layout */
+      .learn-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        max-width: 45rem;
+        width: 100%;
+        height: 100dvh;
+        margin: 0 auto;
+        justify-content: center;
+      }
+
+      .learn-layout__progress-container {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .learn-layout__progress {
+        flex: 1;
+        height: 0.5rem;
+        background-color: var(--color-container);
+        border-radius: 9999px;
+      }
+
+      .learn-layout__progress-bar {
+        height: 100%;
+        background-color: var(--color-primary);
+        border-radius: 9999px;
+        transition: width 0.2s ease-in-out;
+      }
+
+      .learn-layout__actions {
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+        justify-content: space-between;
+      }
+
+      .learn-layout__card-actions {
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      .learn-layout__box {
+        background-color: var(--color-container);
+        border-radius: 1.4rem;
+        margin: auto;
+        width: fit-content;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      #learningInterface {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Card */
+      .card {
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        --background-color: var(--color-container);
+        perspective: 1000px;
+      }
+
+      .card--flipped .card__content {
+        transform: rotateY(180deg);
+      }
+
+      .card__content {
+        background-color: var(--background-color);
+        padding: 1.5rem;
+        border-radius: 1.4rem;
+        transition: transform 0.7s cubic-bezier(0.66, -0.33, 0.35, 1.32),
+          background-color 0.2s;
+        transform-style: preserve-3d;
+        transform: rotateY(0deg);
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+      }
+
+      .card--no-animation .card__content {
+        transition: none;
+      }
+
+      .card__front,
+      .card__back {
+        position: absolute;
+        top: 1.5rem;
+        left: 1.5rem;
+        right: 1.5rem;
+        bottom: 1.5rem;
+        backface-visibility: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      .card__back {
+        transform: rotateY(180deg);
+      }
+
+      .card__text {
+        font-size: 1.4rem;
+        font-weight: 500;
+      }
+
+      /* Button */
+      .button {
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        font-weight: 500;
+        text-decoration: none;
+        transition: transform 0.2s;
+        border: none;
+        font-family: inherit;
+        cursor: pointer;
+        gap: 0.25rem;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+      }
+
+      .button:not(:has(.button__text)) {
+        width: calc(1rem * 2.5);
+        height: calc(1rem * 2.5);
+        min-width: calc(1rem * 2.5);
+        min-height: calc(1rem * 2.5);
+        justify-content: center;
+        padding: 0;
+        border-radius: 50%;
+      }
+
+      .button:active {
+        transform: scale(0.92);
+      }
+
+      .button--primary {
+        background-color: var(--color-primary);
+        color: var(--color-background);
+      }
+
+      .button--container {
+        background-color: var(--color-container);
+        color: var(--color-primary);
+      }
+
+      .button--background {
+        background-color: var(--color-background);
+        color: var(--color-primary);
+      }
+
+      .button--success {
+        background-color: var(--color-success);
+        color: var(--color-primary);
+      }
+
+      .button--danger {
+        background-color: var(--color-danger);
+        color: var(--color-primary);
+      }
+
+      .button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .material-symbols-rounded {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+        font-size: 1.4rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+        margin-left: auto;
+        margin-top: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="learn-layout">
+      <section class="learn-layout__progress-container">
+        <div class="learn-layout__progress">
+          <div class="learn-layout__progress-bar" id="progressBar"></div>
+        </div>
+        <p class="learn-layout__progress-text" id="progressText">1/5</p>
+      </section>
+
+      <div
+        id="completionScreen"
+        class="learn-layout__box"
+        style="display: none"
+      >
+        <!-- Removed completion screen content -->
+      </div>
+
+      <div id="learningInterface" style="flex: 1; min-height: 0">
+        <article class="card" id="flashcard">
+          <div class="card__content">
+            <section class="card__front">
+              <div class="card__text" id="frontText">
+                What is the capital of France?
+              </div>
+            </section>
+            <section class="card__back">
+              <div class="card__text" id="backText">Paris</div>
+            </section>
+          </div>
+        </article>
+      </div>
+
+      <section class="learn-layout__actions" id="actionButtons">
+        <button
+          class="button button--background"
+          onclick="undoLastAction()"
+          id="undoButton"
+        >
+          <i class="material-symbols-rounded">undo</i>
+        </button>
+        <section class="learn-layout__card-actions">
+          <p class="note" id="stillLearningCount">0</p>
+          <button
+            class="button button--danger"
+            onclick="markAsStillLearning()"
+            id="stillLearningBtn"
+          >
+            <i class="material-symbols-rounded">close</i>
+          </button>
+          <button
+            class="button button--success"
+            onclick="markAsLearned()"
+            id="learnedBtn"
+          >
+            <i class="material-symbols-rounded">done</i>
+          </button>
+          <p class="note" id="learnedCount">0</p>
+        </section>
+
+        <div style="width: calc(1rem * 2.5)"></div>
+        <!-- Spacer to maintain layout balance -->
+      </section>
+    </main>
+
+    <script>
+      // Sample cards data
+      const sampleCards = [
+        { front: "What is the capital of France?", back: "Paris" },
+        { front: "What is 2 + 2?", back: "4" },
+        { front: "Who painted the Mona Lisa?", back: "Leonardo da Vinci" },
+        {
+          front: "What is the largest planet in our solar system?",
+          back: "Jupiter",
+        },
+        { front: "What year did World War II end?", back: "1945" },
+      ];
+
+      let currentCardIndex = 0;
+      let queue = [...sampleCards];
+      let stillLearning = [];
+      let learned = [];
+      let actionsHistory = [];
+      let cardFlipped = false;
+      let actionsDisabled = false;
+
+      const flashcard = document.getElementById("flashcard");
+      const frontText = document.getElementById("frontText");
+      const backText = document.getElementById("backText");
+      const progressBar = document.getElementById("progressBar");
+      const progressText = document.getElementById("progressText");
+      const completionScreen = document.getElementById("completionScreen");
+      const learningInterface = document.getElementById("learningInterface");
+      const actionButtons = document.getElementById("actionButtons");
+      const undoButton = document.getElementById("undoButton");
+      const stillLearningCount = document.getElementById("stillLearningCount");
+      const learnedCount = document.getElementById("learnedCount");
+
+      function updateCard() {
+        if (currentCardIndex >= queue.length) {
+          // Auto-loop back to start instead of showing completion screen
+          setTimeout(() => {
+            resetLearning();
+          }, 1000);
+          return;
+        }
+
+        const card = queue[currentCardIndex];
+        frontText.textContent = card.front;
+        backText.textContent = card.back;
+        cardFlipped = false;
+        flashcard.classList.remove("card--flipped");
+
+        updateProgress();
+        updateCounts();
+        animateEntrance();
+      }
+
+      function updateProgress() {
+        const totalCards = sampleCards.length;
+        const completedCards = Math.min(
+          Math.abs(queue.length - sampleCards.length) + currentCardIndex + 1,
+          totalCards
+        );
+        const progress = (completedCards / totalCards) * 100;
+
+        progressBar.style.width = `${progress}%`;
+        progressText.textContent = `${completedCards}/${totalCards}`;
+      }
+
+      function updateCounts() {
+        stillLearningCount.textContent = stillLearning.length;
+        learnedCount.textContent = learned.length;
+        undoButton.disabled = actionsHistory.length === 0;
+      }
+
+      function flipCard() {
+        cardFlipped = !cardFlipped;
+        flashcard.classList.toggle("card--flipped");
+      }
+
+      function markAsLearned() {
+        if (actionsDisabled) return;
+
+        actionsHistory.push("learned");
+        learned.push(queue[currentCardIndex]);
+        handleNextCard("right");
+      }
+
+      function markAsStillLearning() {
+        if (actionsDisabled) return;
+
+        actionsHistory.push("stillLearning");
+        stillLearning.push(queue[currentCardIndex]);
+        handleNextCard("left");
+      }
+
+      function handleNextCard(direction = "right") {
+        animateCardOffScreen(direction);
+        actionsDisabled = true;
+
+        setTimeout(() => {
+          currentCardIndex++;
+          actionsDisabled = false;
+
+          if (
+            currentCardIndex >= queue.length &&
+            stillLearning.length === 0 &&
+            direction === "right"
+          ) {
+            handleConfetti();
+          }
+
+          updateCard();
+        }, 400);
+      }
+
+      function undoLastAction() {
+        if (actionsHistory.length === 0 || actionsDisabled) return;
+
+        actionsDisabled = true;
+
+        const lastAction = actionsHistory[actionsHistory.length - 1];
+        const direction = lastAction === "learned" ? "right" : "left";
+
+        gsap.to(flashcard, {
+          x: 0,
+          y: 0,
+          rotation: 0,
+          scale: 0.8,
+          opacity: 0,
+          duration: 0.2,
+          ease: "power1.inOut",
+          onComplete: () => {
+            const xOffset =
+              direction === "right" ? window.innerWidth : -window.innerWidth;
+            gsap.set(flashcard, {
+              x: xOffset,
+              y: 50,
+              rotation: direction === "right" ? 40 : -40,
+              scale: 1,
+              opacity: 1,
+              onComplete: () => {
+                gsap.to(flashcard, {
+                  x: 0,
+                  y: 0,
+                  rotation: 0,
+                  scale: 1,
+                  opacity: 1,
+                  duration: 0.4,
+                  onComplete: () => {
+                    actionsDisabled = false;
+                  },
+                });
+              },
+            });
+          },
+        });
+
+        setTimeout(() => {
+          currentCardIndex--;
+          if (lastAction === "learned") {
+            learned.pop();
+          } else {
+            stillLearning.pop();
+          }
+          actionsHistory.pop();
+          updateCard();
+        }, 200);
+      }
+
+      function animateCardOffScreen(direction) {
+        const xOffset =
+          direction === "right" ? window.innerWidth : -window.innerWidth;
+        gsap.to(flashcard, {
+          x: xOffset,
+          opacity: 0,
+          duration: 0.4,
+          y: 50,
+          rotation: direction === "right" ? 40 : -40,
+          onComplete: function () {
+            gsap.set(flashcard, {
+              x: 0,
+              y: 0,
+              rotation: 0,
+            });
+          },
+        });
+      }
+
+      function animateEntrance() {
+        gsap.set(flashcard, {
+          opacity: 0,
+          scale: 0.8,
+        });
+
+        gsap.to(flashcard, {
+          opacity: 1,
+          scale: 1,
+          duration: 0.4,
+          ease: "back.out(1.7)",
+        });
+      }
+
+      function resetLearning() {
+        currentCardIndex = 0;
+        queue = [...sampleCards];
+        stillLearning = [];
+        learned = [];
+        actionsHistory = [];
+        cardFlipped = false;
+        actionsDisabled = false;
+
+        updateCard();
+      }
+
+      function handleConfetti() {
+        confetti({
+          particleCount: 150,
+          spread: 100,
+          origin: { y: 0.85 },
+        });
+      }
+
+      // Event listeners
+      flashcard.addEventListener("click", flipCard);
+
+      document.addEventListener("keydown", (event) => {
+        if (actionsDisabled || currentCardIndex >= queue.length) return;
+
+        if (
+          ["ArrowLeft", "ArrowRight", "KeyZ", "KeyY", "Space"].includes(
+            event.code
+          )
+        ) {
+          event.preventDefault();
+        }
+
+        switch (event.code) {
+          case "ArrowLeft":
+            markAsStillLearning();
+            break;
+          case "ArrowRight":
+            markAsLearned();
+            break;
+          case "KeyZ":
+            if (event.ctrlKey || event.metaKey) {
+              undoLastAction();
+            }
+            break;
+          case "Space":
+            flipCard();
+            break;
+        }
+      });
+
+      // Initialize
+      updateCard();
+    </script>
+  </body>
+</html>

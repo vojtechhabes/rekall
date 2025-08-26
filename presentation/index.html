@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rekall</title>
+    <link rel="stylesheet" href="reset.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__logo">
+        <img
+          src="symbol_logo.svg"
+          alt="Rekall Logo"
+          class="header__logo-image"
+        />
+        <h1 class="header__logo-text">Rekall</h1>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <section class="hero-section__text">
+          <p class="heading heading--large">Just you and the cards.</p>
+          <p class="paragraph paragraph--large">
+            Rekall is a minimalist, distraction-free flashcard app that helps
+            you learn and remember things.
+          </p>
+          <section class="hero-section__actions">
+            <button class="button button--primary">
+              Start learning
+              <i class="material-symbols-rounded">arrow_forward</i>
+            </button>
+          </section>
+        </section>
+
+        <iframe
+          src="learn-showcase.html"
+          width="100%"
+          height="600"
+          frameborder="0"
+        >
+        </iframe>
+      </section>
+
+      <section class="features-grid">
+        <article class="feature-card">
+          <i class="material-symbols-rounded feature-card__icon">psychology</i>
+          <div class="feature-card__content">
+            <h3 class="feature-card__title">Spaced Repetition</h3>
+            <p class="feature-card__description">
+              Learn efficiently with scientifically-proven spaced repetition
+              algorithms
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <i class="material-symbols-rounded feature-card__icon">folder</i>
+          <div class="feature-card__content">
+            <h3 class="feature-card__title">Organize Your Way</h3>
+            <p class="feature-card__description">
+              Create folders and sets to organize your flashcards exactly how
+              you want
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <i class="material-symbols-rounded feature-card__icon"
+            >auto_awesome</i
+          >
+          <div class="feature-card__content">
+            <h3 class="feature-card__title">AI-Powered Creation</h3>
+            <p class="feature-card__description">
+              Generate flashcards instantly from any text with advanced AI
+              assistance
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <i class="material-symbols-rounded feature-card__icon">search</i>
+          <div class="feature-card__content">
+            <h3 class="feature-card__title">Smart Search</h3>
+            <p class="feature-card__description">
+              Find any card or content instantly with powerful search
+              capabilities
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <i class="material-symbols-rounded feature-card__icon">edit</i>
+          <div class="feature-card__content">
+            <h3 class="feature-card__title">Rich Text Editor</h3>
+            <p class="feature-card__description">
+              Create beautiful cards with formatting, images, and rich content
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <i class="material-symbols-rounded feature-card__icon"
+            >center_focus_strong</i
+          >
+          <div class="feature-card__content">
+            <h3 class="feature-card__title">Distraction-Free</h3>
+            <p class="feature-card__description">
+              Clean, minimal interface that keeps you focused on learning
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section class="normal-section">
+        <h2 class="heading heading--medium">Simple pricing</h2>
+        <p class="paragraph paragraph--large">
+          Choose the plan that works best for your learning goals. First 3
+          months are free!
+        </p>
+        <div class="pricing">
+          <div class="pricing__container">
+            <article class="pricing__card">
+              <div class="pricing-card__price-container">
+                <p class="pricing-card__price">$3</p>
+                <p class="pricing-card__billing">per month</p>
+              </div>
+              <p class="pricing-card__description">
+                Best for casual learners who want to try Rekall.
+              </p>
+            </article>
+            <article class="pricing__card pricing__card--featured">
+              <p class="pricing-card__chip">Most popular</p>
+              <div class="pricing-card__price-container">
+                <p class="pricing-card__price">$36</p>
+                <p class="pricing-card__billing">lifetime access</p>
+              </div>
+              <p class="pricing-card__description">
+                If you are serious about learning, this is the best value.
+              </p>
+            </article>
+          </div>
+          <button class="button button--primary pricing__button">
+            Get 3 months free
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

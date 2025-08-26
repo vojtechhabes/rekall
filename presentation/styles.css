@@ -1,0 +1,362 @@
+/* IMPORTS */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0");
+
+/* CSS VARIABLES */
+:root {
+  --color-background: #000000;
+  --color-primary: #c8c8c8;
+  --color-dim: #7e7e7e;
+  --color-container: #202020;
+  --color-normal-stroke: #303030;
+
+  font-size: min(18px, 4.2vw);
+}
+
+/* BASE STYLES */
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  line-height: 1.4;
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  padding: 0 2rem 6rem;
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding-top: 7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+/* HEADER STYLES */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--color-background);
+  border-bottom: 0.1rem solid var(--color-normal-stroke);
+  z-index: 100;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.header__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+}
+
+.header__logo-image {
+  height: 1.7rem;
+  object-fit: contain;
+}
+
+.header__logo-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.5;
+  letter-spacing: -0.04em;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+/* TYPOGRAPHY */
+.heading {
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.heading--large {
+  font-size: 3rem;
+}
+
+.heading--medium {
+  font-size: 2rem;
+}
+
+.paragraph--normal {
+  font-size: 1rem;
+}
+
+.paragraph--large {
+  font-size: 1.3rem;
+  color: var(--color-dim);
+}
+
+/* ICONS */
+.material-symbols-rounded {
+  font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+  font-size: 1.4rem;
+  user-select: none;
+}
+
+/* BUTTONS */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.2rem;
+  border-radius: 100px;
+  gap: 0.4rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.button:hover {
+  transform: scale(1.05);
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+.button .material-symbols-rounded {
+  margin-right: -0.2rem;
+}
+
+.button--primary {
+  background-color: var(--color-primary);
+  color: var(--color-background);
+}
+
+/* SECTIONS LAYOUT */
+.hero-section {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-section__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hero-section__actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.normal-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* FEATURES SECTION */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 2rem;
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  background-color: var(--color-container);
+  border-radius: 1rem;
+  transition: transform 0.2s;
+}
+
+.feature-card:hover {
+  transform: translateY(-0.3rem);
+}
+
+.feature-card__icon {
+  font-size: 3rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.feature-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.feature-card__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+.feature-card__description {
+  font-size: 1rem;
+  color: var(--color-dim);
+  line-height: 1.4;
+}
+
+/* PRICING SECTION */
+.pricing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.pricing__container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 40rem;
+  width: 100%;
+}
+
+.pricing__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 2rem;
+  background-color: var(--color-container);
+  border-radius: 1rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.pricing__card--featured {
+  border: 0.1rem solid var(--color-primary);
+}
+
+.pricing__card:hover {
+  transform: translateY(-0.3rem);
+  border-color: var(--color-primary);
+}
+
+.pricing-card__chip {
+  position: absolute;
+  top: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pricing-card__price-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pricing-card__price {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.pricing-card__billing {
+  font-size: 1.2rem;
+  color: var(--color-dim);
+}
+
+.pricing-card__description {
+  font-size: 1rem;
+  color: var(--color-dim);
+  line-height: 1.4;
+}
+
+.pricing__button {
+  margin-top: 1rem;
+}
+
+/* IFRAME STYLES */
+iframe {
+  aspect-ratio: 9/16;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 1000px) {
+  main {
+    padding-top: 7rem;
+  }
+
+  .hero-section {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    max-height: 30rem;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1.5rem;
+  }
+
+  .features-section {
+    margin-top: 6rem;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0 1.5rem 4rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .feature-card {
+    padding: 1.5rem;
+  }
+
+  .feature-card__icon {
+    font-size: 2.5rem;
+  }
+
+  .features-section {
+    margin-top: 4rem;
+  }
+
+  .pricing__container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .pricing__card {
+    padding: 2rem 1.5rem;
+  }
+
+  .pricing-card__price {
+    font-size: 2.5rem;
+  }
+}
