@@ -29,7 +29,7 @@
           </p>
           <section class="hero-section__actions">
             <button class="button button--primary">
-              Start learning
+              Start for free
               <i class="material-symbols-rounded">arrow_forward</i>
             </button>
           </section>
@@ -46,12 +46,13 @@
 
       <section class="features-grid">
         <article class="feature-card">
-          <i class="material-symbols-rounded feature-card__icon">psychology</i>
+          <i class="material-symbols-rounded feature-card__icon"
+            >self_improvement</i
+          >
           <div class="feature-card__content">
-            <h3 class="feature-card__title">Spaced Repetition</h3>
-            <p class="feature-card__description">
-              Learn efficiently with scientifically-proven spaced repetition
-              algorithms
+            <h3 class="heading heading--small">Zero distractions</h3>
+            <p class="paragraph">
+              Eliminate the clutter and immerse yourself in pure learning bliss.
             </p>
           </div>
         </article>
@@ -59,10 +60,9 @@
         <article class="feature-card">
           <i class="material-symbols-rounded feature-card__icon">folder</i>
           <div class="feature-card__content">
-            <h3 class="feature-card__title">Organize Your Way</h3>
-            <p class="feature-card__description">
-              Create folders and sets to organize your flashcards exactly how
-              you want
+            <h3 class="heading heading--small">Organize your way</h3>
+            <p class="paragraph">
+              Transform chaos into clarity with vibrant folders and custom sets.
             </p>
           </div>
         </article>
@@ -72,21 +72,10 @@
             >auto_awesome</i
           >
           <div class="feature-card__content">
-            <h3 class="feature-card__title">AI-Powered Creation</h3>
-            <p class="feature-card__description">
-              Generate flashcards instantly from any text with advanced AI
-              assistance
-            </p>
-          </div>
-        </article>
-
-        <article class="feature-card">
-          <i class="material-symbols-rounded feature-card__icon">search</i>
-          <div class="feature-card__content">
-            <h3 class="feature-card__title">Smart Search</h3>
-            <p class="feature-card__description">
-              Find any card or content instantly with powerful search
-              capabilities
+            <h3 class="heading heading--small">Mind-reading search</h3>
+            <p class="paragraph">
+              AI-powered search that reads your mind. Finds and answers
+              anything.
             </p>
           </div>
         </article>
@@ -94,25 +83,42 @@
         <article class="feature-card">
           <i class="material-symbols-rounded feature-card__icon">edit</i>
           <div class="feature-card__content">
-            <h3 class="feature-card__title">Rich Text Editor</h3>
-            <p class="feature-card__description">
-              Create beautiful cards with formatting, images, and rich content
+            <h3 class="heading heading--small">Rich text editor</h3>
+            <p class="paragraph">
+              Craft stunning flashcards that come alive with rich formatting.
             </p>
           </div>
         </article>
 
         <article class="feature-card">
           <i class="material-symbols-rounded feature-card__icon"
-            >center_focus_strong</i
+            >mobile_check</i
           >
           <div class="feature-card__content">
-            <h3 class="feature-card__title">Distraction-Free</h3>
-            <p class="feature-card__description">
-              Clean, minimal interface that keeps you focused on learning
+            <h3 class="heading heading--small">PWA support</h3>
+            <p class="paragraph">
+              Native app experience that lives in your pocket and syncs
+              seamlessly.
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <i class="material-symbols-rounded feature-card__icon">psychology</i>
+          <div class="feature-card__content">
+            <h3 class="heading heading--small">Sorting mode</h3>
+            <p class="paragraph">
+              Boost your memory with innovative flashcard grouping.
             </p>
           </div>
         </article>
       </section>
+
+      <img
+        src="screenshot.png"
+        alt="Rekall App Screenshot"
+        class="floating-screenshot"
+      />
 
       <section class="normal-section">
         <h2 class="heading heading--medium">Simple pricing</h2>
@@ -124,29 +130,80 @@
           <div class="pricing__container">
             <article class="pricing__card">
               <div class="pricing-card__price-container">
-                <p class="pricing-card__price">$3</p>
-                <p class="pricing-card__billing">per month</p>
+                <p class="heading heading--large">$3</p>
+                <p class="paragraph paragraph--large">per month</p>
               </div>
-              <p class="pricing-card__description">
+              <p class="paragraph">
                 Best for casual learners who want to try Rekall.
               </p>
             </article>
             <article class="pricing__card pricing__card--featured">
               <p class="pricing-card__chip">Most popular</p>
               <div class="pricing-card__price-container">
-                <p class="pricing-card__price">$36</p>
-                <p class="pricing-card__billing">lifetime access</p>
+                <p class="heading heading--large">$36</p>
+                <p class="paragraph paragraph--large">lifetime access</p>
               </div>
-              <p class="pricing-card__description">
+              <p class="paragraph">
                 If you are serious about learning, this is the best value.
               </p>
             </article>
           </div>
-          <button class="button button--primary pricing__button">
+          <button class="button button--primary">
             Get 3 months free
+            <i class="material-symbols-rounded">arrow_forward</i>
           </button>
         </div>
       </section>
     </main>
+
+    <footer class="footer">
+      <div class="footer__container">
+        <section class="footer__column">
+          <h4 class="heading heading--small">Rekall</h4>
+          <div class="footer__list">
+            <p class="paragraph">Just you and the cards.</p>
+            <p class="paragraph">© 2025 Vojtěch Habeš</p>
+          </div>
+        </section>
+
+        <section class="footer__column">
+          <h4 class="heading heading--small">Legal</h4>
+          <ul class="footer__list">
+            <li><a href="#" class="footer__link">Privacy Policy</a></li>
+            <li><a href="#" class="footer__link">Terms of Service</a></li>
+            <li><a href="#" class="footer__link">Cookie Policy</a></li>
+          </ul>
+        </section>
+
+        <section class="footer__column">
+          <h4 class="heading heading--small">Connect</h4>
+          <ul class="footer__socials">
+            <li>
+              <a href="#" class="footer__social" aria-label="Email">
+                <i class="material-symbols-rounded">alternate_email</i>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="footer__social" aria-label="LinkedIn">
+                <img
+                  src="linkedin.svg"
+                  alt="LinkedIn"
+                  class="footer__social-icon"
+                />
+              </a>
+            </li>
+            <li>
+              <a href="#" class="footer__social" aria-label="GitHub">
+                <img
+                  src="github.svg"
+                  alt="GitHub"
+                  class="footer__social-icon"
+                />
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </footer>
   </body>
 </html>

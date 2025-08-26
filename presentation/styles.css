@@ -19,7 +19,7 @@ body {
   line-height: 1.4;
   background-color: var(--color-background);
   color: var(--color-primary);
-  padding: 0 2rem 6rem;
+  padding: 0 2rem;
   font-weight: 400;
   font-size: 1rem;
 }
@@ -28,10 +28,10 @@ main {
   max-width: 1200px;
   margin: 0 auto;
   width: 100%;
-  padding-top: 7rem;
+  padding-top: 6rem;
   display: flex;
   flex-direction: column;
-  gap: 4rem;
+  gap: 5rem;
 }
 
 /* HEADER STYLES */
@@ -41,7 +41,6 @@ main {
   left: 0;
   right: 0;
   background-color: var(--color-background);
-  border-bottom: 0.1rem solid var(--color-normal-stroke);
   z-index: 100;
   padding: 1rem 2rem;
   display: flex;
@@ -90,13 +89,17 @@ main {
   font-size: 2rem;
 }
 
-.paragraph--normal {
+.heading--small {
+  font-size: 1.2rem;
+}
+
+.paragraph {
+  color: var(--color-dim);
   font-size: 1rem;
 }
 
 .paragraph--large {
   font-size: 1.3rem;
-  color: var(--color-dim);
 }
 
 /* ICONS */
@@ -162,13 +165,21 @@ main {
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+  text-align: center;
+}
+
+/* SCREENSHOT */
+.floating-screenshot {
+  max-width: 90%;
+  height: auto;
+  margin: 0 auto;
 }
 
 /* FEATURES SECTION */
 .features-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .feature-card {
@@ -176,7 +187,7 @@ main {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 2rem;
+  padding: 2rem 1.5rem;
   background-color: var(--color-container);
   border-radius: 1rem;
   transition: transform 0.2s;
@@ -198,32 +209,19 @@ main {
   gap: 0.75rem;
 }
 
-.feature-card__title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  line-height: 1.2;
-}
-
-.feature-card__description {
-  font-size: 1rem;
-  color: var(--color-dim);
-  line-height: 1.4;
-}
-
 /* PRICING SECTION */
 .pricing {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
   margin-top: 1.5rem;
 }
 
 .pricing__container {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  gap: 1.5rem;
   max-width: 40rem;
   width: 100%;
 }
@@ -235,7 +233,7 @@ main {
   align-items: center;
   text-align: center;
   gap: 1rem;
-  padding: 2rem;
+  padding: 2rem 1.5rem;
   background-color: var(--color-container);
   border-radius: 1rem;
   transition: transform 0.2s, border-color 0.2s;
@@ -271,28 +269,6 @@ main {
   gap: 0.25rem;
 }
 
-.pricing-card__price {
-  font-size: 3rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  line-height: 1;
-}
-
-.pricing-card__billing {
-  font-size: 1.2rem;
-  color: var(--color-dim);
-}
-
-.pricing-card__description {
-  font-size: 1rem;
-  color: var(--color-dim);
-  line-height: 1.4;
-}
-
-.pricing__button {
-  margin-top: 1rem;
-}
-
 /* IFRAME STYLES */
 iframe {
   aspect-ratio: 9/16;
@@ -323,11 +299,15 @@ iframe {
   .features-section {
     margin-top: 6rem;
   }
+
+  .floating-screenshot {
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 600px) {
   body {
-    padding: 0 1.5rem 4rem;
+    padding: 0 1.5rem;
   }
 
   .features-grid {
@@ -355,8 +335,82 @@ iframe {
   .pricing__card {
     padding: 2rem 1.5rem;
   }
+}
 
-  .pricing-card__price {
-    font-size: 2.5rem;
+/* FOOTER */
+.footer {
+  margin-top: 8rem;
+  margin-bottom: 4rem;
+}
+
+.footer__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+}
+
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer__link {
+  color: var(--color-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer__link:hover {
+  color: var(--color-primary);
+}
+
+.footer__socials {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.footer__social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--color-container);
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.footer__social:hover {
+  transform: scale(1.1);
+}
+
+.footer__social:active {
+  transform: scale(0.95);
+}
+
+.footer__social .footer__social-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+@media (max-width: 800px) {
+  .footer {
+    margin-top: 6rem;
+    margin-bottom: 2rem;
+  }
+
+  .footer__container {
+    grid-template-columns: 1fr;
   }
 }
