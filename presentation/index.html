@@ -3,19 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rekall</title>
+    <title>Rekall - Distraction-Free Learning</title>
+    <meta
+      name="description"
+      content="Just you and the cards. Rekall is a minimalist, distraction-free flashcard app that helps you learn and remember things with AI-powered search and rich formatting. Start learning effectively with organized flashcard sets."
+    />
+    <meta
+      name="keywords"
+      content="flashcards, learning app, study app, minimalist, AI search, PWA, spaced repetition, memory, education"
+    />
+    <meta name="author" content="Vojtěch Habeš" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://rekall.app" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rekallapp.com" />
+    <meta property="og:title" content="Rekall - Distraction-Free Learning" />
+    <meta
+      property="og:description"
+      content="Just you and the cards. Rekall is a minimalist, distraction-free flashcard app that helps you learn and remember things with AI-powered search and rich formatting."
+    />
+    <meta property="og:image" content="https://rekallapp.com/screenshot.png" />
+    <meta property="og:site_name" content="Rekall" />
+    <meta property="og:locale" content="en_US" />
+
     <link rel="stylesheet" href="reset.css" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="header">
-      <div class="header__logo">
-        <img
-          src="symbol_logo.svg"
-          alt="Rekall Logo"
-          class="header__logo-image"
-        />
-        <h1 class="header__logo-text">Rekall</h1>
+      <div class="header__container">
+        <div class="header__logo">
+          <img
+            src="symbol_logo.svg"
+            alt="Rekall Logo"
+            class="header__logo-image"
+          />
+          <h1 class="header__logo-text">Rekall</h1>
+        </div>
+        <nav>
+          <ul class="header__nav-list">
+            <li><a href="#features" class="header__nav-link">Features</a></li>
+            <li><a href="#pricing" class="header__nav-link">Pricing</a></li>
+            <li><a href="#connect" class="header__nav-link">Connect</a></li>
+          </ul>
+        </nav>
+        <section class="header__actions">
+          <button class="button button--secondary">
+            <i class="material-symbols-rounded">login</i>
+            <span class="button__text">I have account</span>
+          </button>
+        </section>
       </div>
     </header>
 
@@ -29,7 +67,7 @@
           </p>
           <section class="hero-section__actions">
             <button class="button button--primary">
-              Start for free
+              <span class="button__text">Start for free</span>
               <i class="material-symbols-rounded">arrow_forward</i>
             </button>
           </section>
@@ -44,7 +82,7 @@
         </iframe>
       </section>
 
-      <section class="features-grid">
+      <section class="features-grid" id="features">
         <article class="feature-card">
           <i class="material-symbols-rounded feature-card__icon"
             >self_improvement</i
@@ -120,11 +158,11 @@
         class="floating-screenshot"
       />
 
-      <section class="normal-section">
+      <section class="normal-section" id="pricing">
         <h2 class="heading heading--medium">Simple pricing</h2>
         <p class="paragraph paragraph--large">
-          Choose the plan that works best for your learning goals. First 3
-          months are free!
+          Choose the plan that works best for your learning goals. First 1 month
+          is free!
         </p>
         <div class="pricing">
           <div class="pricing__container">
@@ -149,7 +187,7 @@
             </article>
           </div>
           <button class="button button--primary">
-            Get 3 months free
+            <span class="button__text">Get 1 month free</span>
             <i class="material-symbols-rounded">arrow_forward</i>
           </button>
         </div>
@@ -175,7 +213,7 @@
           </ul>
         </section>
 
-        <section class="footer__column">
+        <section class="footer__column" id="connect">
           <h4 class="heading heading--small">Connect</h4>
           <ul class="footer__socials">
             <li>
