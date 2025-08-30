@@ -17,8 +17,8 @@ import {
 } from "../dtos/authDtos";
 import useDto from "../utils/useDto";
 import { ApiError } from "../utils/types";
-import Modal, { ModalHandle } from "../components/design/Modal";
-import Button from "../components/design/Button";
+import { ModalHandle } from "../components/design/Modal";
+import PaymentModal from "../components/design/PaymentModal";
 
 interface AuthContextProps {
   user: ResponseUserDto | null;
@@ -49,9 +49,6 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [userIsLoading, setUserIsLoading] = useState<boolean>(true);
   const paymentModalRef = useRef<ModalHandle>(null);
-  const [paymentPlan, setPaymentPlan] = useState<"monthly" | "one-time">(
-    "monthly"
-  );
 
   const apiRequest = async <T = void, B extends object = object>(
     path: string,
@@ -247,61 +244,7 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
       }}
     >
       {children}
-      <Modal ref={paymentModalRef} disableClose={true}>
-        <h2 className="heading heading--medium">Payment required</h2>
-        <p className="note">
-          Your free trial has expired. To continue using Rekall, please upgrade
-          your account.
-        </p>
-        <section className="tabs">
-          <button
-            className={`tabs__tab ${
-              paymentPlan === "monthly" ? "tabs__tab--active" : ""
-            }`}
-            onClick={() => setPaymentPlan("monthly")}
-          >
-            Monthly
-          </button>
-          <button
-            className={`tabs__tab ${
-              paymentPlan === "one-time" ? "tabs__tab--active" : ""
-            }`}
-            onClick={() => setPaymentPlan("one-time")}
-          >
-            One time
-          </button>
-        </section>
-
-        <section className="plan-card">
-          {paymentPlan === "monthly" ? (
-            <>
-              <p className="plan-card__price">$2.99/month</p>
-              <p className="plan-card__description">
-                For casual learners. Cancel anytime.
-              </p>
-            </>
-          ) : (
-            <>
-              <p className="plan-card__price">$39.99</p>
-              <p className="plan-card__description">Pay once, learn forever.</p>
-            </>
-          )}
-        </section>
-
-        <section className="actions">
-          <Button
-            icon="star"
-            format="normal"
-            color="primary"
-            label="Upgrade now"
-            onClick={() => {
-              alert(
-                `Payment flow for ${paymentPlan} plan will be implemented here`
-              );
-            }}
-          />
-        </section>
-      </Modal>
+      <PaymentModal ref={paymentModalRef} disableClose={true} />
     </AuthContext.Provider>
   );
 };

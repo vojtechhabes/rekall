@@ -5,10 +5,14 @@ import { useNavigate } from "react-router";
 import useAsync from "../utils/useAsyncHook";
 import { NormalError } from "../utils/types";
 import useStaggerAnimation from "../hooks/useStaggerAnimation";
+import PaymentModal from "../components/design/PaymentModal";
+import { ModalHandle } from "../components/design/Modal";
+import { useRef } from "react";
 
 const MyAccount = () => {
   const navigate = useNavigate();
   const { logout, updateEmail, updatePassword, user } = useAuth();
+  const paymentModalRef = useRef<ModalHandle>(null);
 
   const { containerRef: columnsRef } = useStaggerAnimation();
 
@@ -66,11 +70,76 @@ const MyAccount = () => {
     }
   );
 
+  const getSubscriptionStatus = () => {
+    if (!user) return null;
+
+    if (user.paymentType === "none") {
+      const created = new Date(user.createdAt);
+      const now = new Date();
+      const diff = now.getTime() - created.getTime();
+      const daysPassed = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const daysRemaining = 14 - daysPassed;
+      return {
+        type: "trial",
+        daysRemaining: Math.max(0, daysRemaining),
+        expired: daysRemaining <= 0,
+      };
+    } else {
+      return {
+        type: user.paymentType,
+      };
+    }
+  };
+
+  const subscriptionStatus = getSubscriptionStatus();
+
   return (
     <>
       <main className="normal-layout">
         <section className="normal-layout__columns" ref={columnsRef}>
           <div className="normal-layout__column">
+            <article className="normal-layout__box">
+              <h2 className="heading heading--medium">Payment</h2>
+              <p className="note">
+                Here you can see the status of your payment and access to the
+                Rekall app.
+              </p>
+              {subscriptionStatus?.type === "trial" ? (
+                <>
+                  <p className="note">
+                    {subscriptionStatus.expired
+                      ? "Your free trial has expired."
+                      : `Free trial: ${subscriptionStatus.daysRemaining} days remaining.`}
+                  </p>
+                  <section className="actions">
+                    <Button
+                      label="Upgrade"
+                      format="normal"
+                      color="primary"
+                      icon="star"
+                      onClick={() => paymentModalRef.current?.open()}
+                    />
+                  </section>
+                </>
+              ) : subscriptionStatus?.type === "subscription" ? (
+                <>
+                  <p className="note">You have a monthly subscription.</p>
+                  <section className="actions">
+                    <Button
+                      label="Manage subscription"
+                      format="normal"
+                      color="primary"
+                      icon="payment"
+                      onClick={() =>
+                        alert("Manage subscription feature coming soon")
+                      }
+                    />
+                  </section>
+                </>
+              ) : subscriptionStatus?.type === "one-time" ? (
+                <p className="note">You have made a one-time payment.</p>
+              ) : null}
+            </article>
             <article className="normal-layout__box">
               <h2 className="heading heading--medium">Password change</h2>
               <p className="note">
@@ -167,6 +236,7 @@ const MyAccount = () => {
           </div>
         </section>
       </main>
+      <PaymentModal ref={paymentModalRef} />
     </>
   );
 };

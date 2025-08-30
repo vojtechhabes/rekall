@@ -4,6 +4,9 @@ import { useContent } from "../../contexts/ContentContext";
 import { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
 import { useNavigate } from "react-router";
+import { useAuth } from "../../contexts/AuthContext";
+import PaymentModal from "./PaymentModal";
+import { ModalHandle } from "./Modal";
 
 interface HeaderProps {
   backLink?: string;
@@ -12,11 +15,13 @@ interface HeaderProps {
 const Header = ({ backLink }: HeaderProps) => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { user } = useAuth();
   const { sets } = useContent();
   const [showSearch, setShowSearch] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const bigSearchRef = useRef<HTMLDivElement>(null);
   const searchContainerRef = useRef<HTMLDivElement>(null);
+  const paymentModalRef = useRef<ModalHandle>(null);
 
   const closeSearch = () => {
     if (bigSearchRef.current && searchContainerRef.current) {
@@ -159,16 +164,27 @@ const Header = ({ backLink }: HeaderProps) => {
       )}
       <header className="header">
         <div className="header__content">
-          {currentBackLink && (
-            <section className="header__actions header__actions--left">
+          <section className="header__actions header__actions--left">
+            {user &&
+              new Date(user.createdAt).getTime() >
+                Date.now() - 14 * 24 * 60 * 60 * 1000 &&
+              user.paymentType === "none" && (
+                <Button
+                  icon="star"
+                  format="small"
+                  color="primary"
+                  onClick={() => paymentModalRef.current?.open()}
+                />
+              )}
+            {currentBackLink && (
               <Button
                 icon={currentBackLink === "/" ? "home" : "arrow_back"}
                 format="small"
                 color="background"
                 to={currentBackLink}
               />
-            </section>
-          )}
+            )}
+          </section>
 
           <div className="header__title-container">
             <img
@@ -195,6 +211,7 @@ const Header = ({ backLink }: HeaderProps) => {
           </section>
         </div>
       </header>
+      <PaymentModal ref={paymentModalRef} />
     </>
   );
 };
