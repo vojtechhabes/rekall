@@ -77,6 +77,12 @@ class AppUnauthorizedError extends AppError {
   }
 }
 
+class AppPaymentRequiredError extends AppError {
+  constructor() {
+    super(402, "PAYMENT_REQUIRED", "Payment is required to access this.");
+  }
+}
+
 export {
   AppError,
   AppBadRequestError,
@@ -85,4 +91,5 @@ export {
   AppNotFoundError,
   AppInvalidCredentialsError,
   AppUnauthorizedError,
+  AppPaymentRequiredError,
 };

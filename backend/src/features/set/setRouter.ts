@@ -1,18 +1,44 @@
 import express from "express";
 import authMiddleware from "../../middlewares/authMiddleware.js";
+import paymentMiddleware from "../../middlewares/paymentMiddleware.js";
 
 import setController from "./setController.js";
 import cardController from "../card/cardController.js";
 
 const setRouter = express.Router();
 
-setRouter.post("/", authMiddleware, setController.create);
+setRouter.post("/", authMiddleware, paymentMiddleware, setController.create);
 setRouter.get("/:setId", authMiddleware, setController.find);
-setRouter.patch("/:setId", authMiddleware, setController.update);
-setRouter.delete("/:setId", authMiddleware, setController.delete);
-setRouter.post("/:setId/card", authMiddleware, cardController.create);
+setRouter.patch(
+  "/:setId",
+  authMiddleware,
+  paymentMiddleware,
+  setController.update
+);
+setRouter.delete(
+  "/:setId",
+  authMiddleware,
+  paymentMiddleware,
+  setController.delete
+);
+setRouter.post(
+  "/:setId/card",
+  authMiddleware,
+  paymentMiddleware,
+  cardController.create
+);
 setRouter.get("/:setId/card", authMiddleware, cardController.findAll);
-setRouter.get("/:setId/export", authMiddleware, setController.export);
-setRouter.post("/import", authMiddleware, setController.import);
+setRouter.get(
+  "/:setId/export",
+  authMiddleware,
+  paymentMiddleware,
+  setController.export
+);
+setRouter.post(
+  "/import",
+  authMiddleware,
+  paymentMiddleware,
+  setController.import
+);
 
 export default setRouter;

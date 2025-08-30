@@ -4,6 +4,7 @@ import {
   IsEmail,
   ValidateNested,
   IsDate,
+  IsIn,
 } from "class-validator";
 import { Type } from "class-transformer";
 import { BaseResponseDto } from "../../utils/bases.js";
@@ -56,6 +57,9 @@ class ResponseUserDto extends BaseResponseDto {
 
   @IsDate()
   lastActiveAt!: Date;
+
+  @IsIn(["none", "subscription", "one-time"])
+  paymentType!: "none" | "subscription" | "one-time";
 }
 
 class ResponseAuthDto {

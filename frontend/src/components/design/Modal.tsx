@@ -13,6 +13,7 @@ import gsap from "gsap";
 interface ModalProps {
   activator?: ReactNode;
   children: ReactNode;
+  disableClose?: boolean;
 }
 
 export interface ModalHandle {
@@ -21,7 +22,7 @@ export interface ModalHandle {
 }
 
 const Modal = forwardRef<ModalHandle, ModalProps>(
-  ({ activator, children }, ref) => {
+  ({ activator, children, disableClose = false }, ref) => {
     const [isOpen, setIsOpen] = useState(false);
     const modalRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
@@ -33,6 +34,8 @@ const Modal = forwardRef<ModalHandle, ModalProps>(
     };
 
     const closeModal = () => {
+      if (disableClose) return;
+
       if (modalRef.current && contentRef.current) {
         const tl = gsap.timeline();
 
@@ -121,7 +124,21 @@ const Modal = forwardRef<ModalHandle, ModalProps>(
           );
         }
       }
-    }, [isOpen]);
+
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape" && !disableClose) {
+          closeModal();
+        }
+      };
+
+      if (isOpen) {
+        document.addEventListener("keydown", handleKeyDown);
+      }
+
+      return () => {
+        document.removeEventListener("keydown", handleKeyDown);
+      };
+    }, [isOpen, disableClose]);
 
     useImperativeHandle(ref, () => ({
       open: openModal,
@@ -133,21 +150,27 @@ const Modal = forwardRef<ModalHandle, ModalProps>(
         {activator && <span onClick={openModal}>{activator}</span>}
         {isOpen &&
           createPortal(
-            <div ref={modalRef} className="modal" onClick={closeModal}>
+            <div
+              ref={modalRef}
+              className="modal"
+              onClick={disableClose ? undefined : closeModal}
+            >
               <article
                 ref={contentRef}
                 className="modal__content"
                 onClick={(e) => e.stopPropagation()}
               >
                 {children}
-                <span className="modal__close">
-                  <Button
-                    icon="close"
-                    format="small"
-                    color="container"
-                    onClick={closeModal}
-                  />
-                </span>
+                {!disableClose && (
+                  <span className="modal__close">
+                    <Button
+                      icon="close"
+                      format="small"
+                      color="container"
+                      onClick={closeModal}
+                    />
+                  </span>
+                )}
               </article>
             </div>,
             document.getElementById("root") || document.body

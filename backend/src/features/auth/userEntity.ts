@@ -12,6 +12,9 @@ class User extends BaseEntity {
 
   @Property()
   lastActiveAt = new Date();
+
+  @Property({ default: "none" })
+  paymentType: "none" | "subscription" | "one-time" = "none";
 }
 
 export default User;
