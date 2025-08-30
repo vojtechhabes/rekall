@@ -9,6 +9,8 @@ import {
   ResponseAuthDto,
   UpdatePasswordDto,
   UpdateEmailDto,
+  CreateCheckoutSessionDto,
+  CreateCheckoutSessionResponseDto,
 } from "./authDtos.js";
 import { authService } from "../services.js";
 import AuthRequest from "../../types/authRequest.js";
@@ -71,6 +73,15 @@ const authController = {
     await authService.updateEmail(user, body.newEmail);
 
     res.status(204).end();
+  },
+
+  createCheckoutSession: async (req: AuthRequest, res: Response) => {
+    const body = await useDto(CreateCheckoutSessionDto, req.body);
+    const user = req.user!;
+
+    const sessionId = await authService.createCheckoutSession(user, body.type);
+
+    res.json(await useDto(CreateCheckoutSessionResponseDto, { sessionId }));
   },
 };
 

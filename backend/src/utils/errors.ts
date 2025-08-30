@@ -83,6 +83,12 @@ class AppPaymentRequiredError extends AppError {
   }
 }
 
+class AppAlreadyPaidError extends AppError {
+  constructor() {
+    super(403, "ALREADY_PAID", "You have already completed this payment.");
+  }
+}
+
 export {
   AppError,
   AppBadRequestError,
@@ -92,4 +98,5 @@ export {
   AppInvalidCredentialsError,
   AppUnauthorizedError,
   AppPaymentRequiredError,
+  AppAlreadyPaidError,
 };

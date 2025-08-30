@@ -126,18 +126,31 @@ const MyAccount = () => {
                   <p className="note">You have a monthly subscription.</p>
                   <section className="actions">
                     <Button
-                      label="Manage subscription"
+                      label="Manage billing"
                       format="normal"
                       color="primary"
                       icon="payment"
                       onClick={() =>
-                        alert("Manage subscription feature coming soon")
+                        alert("Manage billing feature coming soon")
                       }
                     />
                   </section>
                 </>
               ) : subscriptionStatus?.type === "one-time" ? (
-                <p className="note">You have made a one-time payment.</p>
+                <>
+                  <p className="note">You have made a one-time payment.</p>
+                  <section className="actions">
+                    <Button
+                      label="Manage billing"
+                      format="normal"
+                      color="primary"
+                      icon="payment"
+                      onClick={() =>
+                        alert("Manage billing feature coming soon")
+                      }
+                    />
+                  </section>
+                </>
               ) : null}
             </article>
             <article className="normal-layout__box">

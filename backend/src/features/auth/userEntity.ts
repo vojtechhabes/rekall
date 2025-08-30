@@ -15,6 +15,9 @@ class User extends BaseEntity {
 
   @Property({ default: "none" })
   paymentType: "none" | "subscription" | "one-time" = "none";
+
+  @Property()
+  stripeCustomerId!: string;
 }
 
 export default User;

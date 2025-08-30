@@ -51,6 +51,16 @@ class UpdateEmailDto {
   password!: string;
 }
 
+class CreateCheckoutSessionDto {
+  @IsIn(["one-time", "subscription"])
+  type!: "one-time" | "subscription";
+}
+
+class CreateCheckoutSessionResponseDto {
+  @IsString()
+  sessionId!: string;
+}
+
 class ResponseUserDto extends BaseResponseDto {
   @IsEmail()
   email!: string;
@@ -80,6 +90,8 @@ export {
   RefreshTokenDto,
   UpdatePasswordDto,
   UpdateEmailDto,
+  CreateCheckoutSessionDto,
+  CreateCheckoutSessionResponseDto,
   ResponseAuthDto,
   ResponseUserDto,
 };

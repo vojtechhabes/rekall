@@ -1,4 +1,5 @@
 import {
+  AppAlreadyPaidError,
   AppInvalidCredentialsError,
   AppUnauthorizedError,
 } from "../../utils/errors.js";
@@ -6,6 +7,7 @@ import { wrap } from "@mikro-orm/core";
 import bcrypt from "bcrypt";
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
+import Stripe from "stripe";
 
 import User from "./userEntity.js";
 import RefreshToken from "./refreshTokenEntity.js";
@@ -14,8 +16,13 @@ import { BaseService } from "../../utils/bases.js";
 
 class AuthService extends BaseService {
   static saltRounds = Number(process.env.AUTH_SALT_ROUNDS) || 12;
-  static accessTokenSecret = process.env.ACCESS_TOKEN_SECRET || "access-token-secret";
-  static accessTokenExpirySeconds = Number(process.env.ACCESS_TOKEN_EXPIRY_SECONDS) || 15 * 60;
+  static accessTokenSecret =
+    process.env.ACCESS_TOKEN_SECRET || "access-token-secret";
+  static accessTokenExpirySeconds =
+    Number(process.env.ACCESS_TOKEN_EXPIRY_SECONDS) || 15 * 60;
+  static stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
+  static oneTimePriceId = process.env.STRIPE_ONE_TIME_PRICE_ID || "";
+  static subscriptionPriceId = process.env.STRIPE_SUBSCRIPTION_PRICE_ID || "";
 
   // PASSWORDS
 
@@ -122,9 +129,13 @@ class AuthService extends BaseService {
     const passwordHash = await this.hashPassword(data.password);
     const { password, ...rest } = data;
 
+    const customer = await AuthService.stripe.customers.create({
+      email: data.email,
+    });
+
     const em = this.getEntityManager();
     const user = new User();
-    wrap(user).assign({ ...rest, passwordHash });
+    wrap(user).assign({ ...rest, passwordHash, stripeCustomerId: customer.id });
     await em.persistAndFlush(user);
 
     return user;
@@ -147,6 +158,46 @@ class AuthService extends BaseService {
     wrap(user).assign({ email: newEmail });
     await em.persistAndFlush(user);
     return user;
+  }
+
+  async createCheckoutSession(
+    user: User,
+    type: "one-time" | "subscription"
+  ): Promise<string> {
+    if (user.paymentType !== "none") {
+      throw new AppAlreadyPaidError();
+    }
+    const stripe = AuthService.stripe;
+    const priceId =
+      type === "one-time"
+        ? AuthService.oneTimePriceId
+        : AuthService.subscriptionPriceId;
+
+    const session = await stripe.checkout.sessions.create({
+      customer: user.stripeCustomerId,
+      line_items: [
+        {
+          price: priceId,
+          quantity: 1,
+        },
+      ],
+      mode: type === "one-time" ? "payment" : "subscription",
+      success_url: `${process.env.FRONTEND_URL}`,
+      cancel_url: `${process.env.FRONTEND_URL}`,
+    });
+
+    return session.id;
+  }
+
+  async createPortalSession(user: User): Promise<string> {
+    const stripe = AuthService.stripe;
+
+    const session = await stripe.billingPortal.sessions.create({
+      customer: user.stripeCustomerId,
+      return_url: `${process.env.FRONTEND_URL}`,
+    });
+
+    return session.url;
   }
 }
 

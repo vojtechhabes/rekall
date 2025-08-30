@@ -36,6 +36,7 @@
     "html-to-text": "^9.0.5",
     "jsonwebtoken": "^9.0.2",
     "pgvector": "^0.2.1",
+    "stripe": "^18.5.0",
     "uuid": "^11.0.5"
   }
 }
