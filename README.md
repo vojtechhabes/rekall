@@ -31,28 +31,7 @@ cd backend
 npm install
 ```
 
-3. Optionally create a `.env` file in the backend directory with the following variables (it will use default values otherwise):
-
-```
-# Server configuration
-PORT=3000
-NODE_ENV=development
-
-# Database configuration
-DB_NAME=flashcards
-DB_HOST=localhost
-DB_PORT=5432
-DB_USER=your_db_user
-DB_PASSWORD=your_db_password
-
-# JWT configuration
-JWT_SECRET=your_jwt_secret_key
-JWT_EXPIRES_IN=1d
-REFRESH_TOKEN_SECRET=your_refresh_token_secret
-REFRESH_TOKEN_EXPIRES_IN=30d
-```
-
-4. Build and start the backend server:
+3. Build and start the backend server:
 
 ```bash
 npm start
