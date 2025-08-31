@@ -4,9 +4,10 @@ import User from "../features/auth/userEntity.js";
 import RefreshToken from "../features/auth/refreshTokenEntity.js";
 import Set from "../features/set/setEntity.js";
 import Card from "../features/card/cardEntity.js";
+import Folder from "../features/folder/folderEntity.js";
 
 const orm = await MikroORM.init({
-  entities: [User, RefreshToken, Set, Card],
+  entities: [User, RefreshToken, Set, Card, Folder],
   dbName: process.env.DB_NAME || "flashcards",
   host: process.env.DB_HOST,
   port: process.env.DB_PORT ? Number(process.env.DB_PORT) : undefined,

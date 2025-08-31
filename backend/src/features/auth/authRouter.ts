@@ -16,4 +16,10 @@ authRouter.post(
   authController.createCheckoutSession
 );
 
+authRouter.post(
+  "/portal-session",
+  authMiddleware,
+  authController.createPortalSession
+);
+
 export default authRouter;

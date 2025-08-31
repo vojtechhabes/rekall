@@ -14,6 +14,9 @@ import {
   RegisterDto,
   UpdatePasswordDto,
   UpdateEmailDto,
+  CreateCheckoutSessionDto,
+  CreateCheckoutSessionResponseDto,
+  CreatePortalSessionResponseDto,
 } from "../dtos/authDtos";
 import useDto from "../utils/useDto";
 import { ApiError } from "../utils/types";
@@ -40,6 +43,8 @@ interface AuthContextProps {
   logout: () => Promise<void>;
   updatePassword: (oldPassword: string, newPassword: string) => Promise<void>;
   updateEmail: (password: string, newEmail: string) => Promise<void>;
+  createCheckoutSession: (type: "one-time" | "subscription") => Promise<string>;
+  createPortalSession: () => Promise<string>;
 }
 
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
@@ -191,6 +196,24 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
     });
   };
 
+  const createCheckoutSession = async (type: "one-time" | "subscription") => {
+    const response = await apiRequest<CreateCheckoutSessionResponseDto>(
+      "/auth/checkout-session",
+      "POST",
+      CreateCheckoutSessionDto,
+      { type }
+    );
+    return response.sessionUrl;
+  };
+
+  const createPortalSession = async () => {
+    const response = await apiRequest<CreatePortalSessionResponseDto>(
+      "/auth/portal-session",
+      "POST"
+    );
+    return response.sessionUrl;
+  };
+
   useEffect(() => {
     const fetchUser = async () => {
       try {
@@ -241,6 +264,8 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
         logout,
         updatePassword,
         updateEmail,
+        createCheckoutSession,
+        createPortalSession,
       }}
     >
       {children}

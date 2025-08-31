@@ -58,7 +58,12 @@ class CreateCheckoutSessionDto {
 
 class CreateCheckoutSessionResponseDto {
   @IsString()
-  sessionId!: string;
+  sessionUrl!: string;
+}
+
+class CreatePortalSessionResponseDto {
+  @IsString()
+  sessionUrl!: string;
 }
 
 class ResponseUserDto extends BaseResponseDto {
@@ -94,4 +99,5 @@ export {
   CreateCheckoutSessionResponseDto,
   ResponseAuthDto,
   ResponseUserDto,
+  CreatePortalSessionResponseDto,
 };

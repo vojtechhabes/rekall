@@ -11,7 +11,8 @@ import { useRef } from "react";
 
 const MyAccount = () => {
   const navigate = useNavigate();
-  const { logout, updateEmail, updatePassword, user } = useAuth();
+  const { logout, updateEmail, updatePassword, user, createPortalSession } =
+    useAuth();
   const paymentModalRef = useRef<ModalHandle>(null);
 
   const { containerRef: columnsRef } = useStaggerAnimation();
@@ -67,6 +68,17 @@ const MyAccount = () => {
     {
       successMessage: "Email changed successfully",
       loadingMessage: "Changing email...",
+    }
+  );
+
+  const handleManageBilling = useAsync(
+    async () => {
+      const sessionUrl = await createPortalSession();
+      window.location.href = sessionUrl;
+    },
+    {
+      successMessage: "Redirecting to billing portal...",
+      loadingMessage: "Creating portal session...",
     }
   );
 
@@ -130,27 +142,13 @@ const MyAccount = () => {
                       format="normal"
                       color="primary"
                       icon="payment"
-                      onClick={() =>
-                        alert("Manage billing feature coming soon")
-                      }
+                      onClick={handleManageBilling.execute}
+                      disabled={handleManageBilling.loading}
                     />
                   </section>
                 </>
               ) : subscriptionStatus?.type === "one-time" ? (
-                <>
-                  <p className="note">You have made a one-time payment.</p>
-                  <section className="actions">
-                    <Button
-                      label="Manage billing"
-                      format="normal"
-                      color="primary"
-                      icon="payment"
-                      onClick={() =>
-                        alert("Manage billing feature coming soon")
-                      }
-                    />
-                  </section>
-                </>
+                <p className="note">You have made a one-time payment.</p>
               ) : null}
             </article>
             <article className="normal-layout__box">

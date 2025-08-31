@@ -1,6 +1,7 @@
 import express from "express";
 import errorHandler from "./middlewares/errorHandler.js";
 import apiRouter from "./features/apiRouter.js";
+import webhookRouter from "./features/webhookRouter.js";
 import cors from "cors";
 import "dotenv/config";
 
@@ -8,6 +9,8 @@ import orm from "./config/db.js";
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
+
+app.use("/webhook", webhookRouter);
 
 app.use(cors());
 app.use(express.json());

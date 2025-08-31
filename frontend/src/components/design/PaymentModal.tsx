@@ -2,6 +2,7 @@ import { forwardRef, useRef, useImperativeHandle, useState } from "react";
 import Modal, { ModalHandle } from "./Modal";
 import Button from "./Button";
 import { useAuth } from "../../contexts/AuthContext";
+import useAsync from "../../utils/useAsyncHook";
 
 interface PaymentModalProps {
   disableClose?: boolean;
@@ -9,13 +10,25 @@ interface PaymentModalProps {
 
 const PaymentModal = forwardRef<ModalHandle, PaymentModalProps>(
   ({ disableClose = false }, ref) => {
-    const { user } = useAuth();
+    const { user, createCheckoutSession } = useAuth();
     const modalRef = useRef<ModalHandle>(null);
     const [paymentPlan, setPaymentPlan] = useState<"monthly" | "one-time">(
       "monthly"
     );
 
     useImperativeHandle(ref, () => modalRef.current!, []);
+
+    const handleUpgrade = useAsync(
+      async () => {
+        const type = paymentPlan === "monthly" ? "subscription" : "one-time";
+        const sessionUrl = await createCheckoutSession(type);
+        window.location.href = sessionUrl;
+      },
+      {
+        successMessage: "Redirecting to checkout...",
+        loadingMessage: "Creating checkout session...",
+      }
+    );
 
     return (
       <Modal ref={modalRef} disableClose={disableClose}>
@@ -84,11 +97,8 @@ const PaymentModal = forwardRef<ModalHandle, PaymentModalProps>(
             format="normal"
             color="primary"
             label="Upgrade now"
-            onClick={() => {
-              alert(
-                `Payment flow for ${paymentPlan} plan will be implemented here`
-              );
-            }}
+            onClick={handleUpgrade.execute}
+            disabled={handleUpgrade.loading}
           />
         </section>
       </Modal>
