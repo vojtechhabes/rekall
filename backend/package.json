@@ -6,7 +6,8 @@
     "build": "tsc",
     "build:watch": "tsc -w",
     "start": "npm run build && node ./dist/server.js",
-    "start:refreshDb": "npm run build && node ./dist/server.js --refresh-db"
+    "start:refreshDb": "npm run build && node ./dist/server.js --refresh-db",
+    "db:refresh": "node ./dist/refreshDb.js"
   },
   "author": "Vojtěch Habeš",
   "license": "UNLICENSED",
