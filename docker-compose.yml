@@ -49,11 +49,11 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VITE_API_URL: "http://localhost:3000/v1"
     container_name: rekall_frontend
     ports:
       - "3001:80"
-    environment:
-      VITE_API_URL: "http://localhost:3000/v1"
     restart: unless-stopped
 
   presentation:
