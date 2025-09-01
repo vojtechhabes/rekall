@@ -1,0 +1,14 @@
+Dockerfile
+.dockerignore
+node_modules/
+npm-debug.log*
+.env
+dist/
+build/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp
+*.temp
