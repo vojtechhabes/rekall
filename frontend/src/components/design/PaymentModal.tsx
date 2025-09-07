@@ -78,14 +78,14 @@ const PaymentModal = forwardRef<ModalHandle, PaymentModalProps>(
         <section className="plan-card">
           {paymentPlan === "monthly" ? (
             <>
-              <p className="plan-card__price">$2.99/month</p>
+              <p className="plan-card__price">$2.69/month</p>
               <p className="plan-card__description">
                 For casual learners. Cancel anytime.
               </p>
             </>
           ) : (
             <>
-              <p className="plan-card__price">$39.99</p>
+              <p className="plan-card__price">$32.99</p>
               <p className="plan-card__description">Pay once, learn forever.</p>
             </>
           )}
