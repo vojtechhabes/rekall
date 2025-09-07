@@ -196,12 +196,14 @@ class AuthService extends BaseService {
 
     const session = await stripe.checkout.sessions.create({
       customer: user.stripeCustomerId,
+      billing_address_collection: "required",
       line_items: [
         {
           price: priceId,
           quantity: 1,
         },
       ],
+      allow_promotion_codes: true,
       mode: type === "one-time" ? "payment" : "subscription",
       success_url: `${process.env.FRONTEND_URL}`,
       cancel_url: `${process.env.FRONTEND_URL}`,
