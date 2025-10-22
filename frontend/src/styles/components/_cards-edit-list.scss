@@ -5,6 +5,7 @@
 
 .cards-edit-list {
   @include flex-column-large;
+  gap: $sp-350;
 
   &__card {
     @include box;
@@ -12,6 +13,7 @@
     align-items: initial;
     position: relative;
     padding: $sp-150;
+    z-index: 1;
   }
 
   &__actions {
@@ -21,12 +23,16 @@
 
   &__add-card {
     position: absolute;
-    bottom: calc($sp-300 * -1);
-    z-index: 1;
+    bottom: calc(1.625rem * -1);
+    z-index: 10;
     left: 50%;
     transform: translateX(-50%);
     opacity: 0;
     transition: opacity $transition-duration;
+
+    &:active {
+      transform: translateX(-50%);
+    }
 
     @include hover-desktop {
       opacity: 1;

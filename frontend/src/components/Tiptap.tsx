@@ -91,31 +91,31 @@ const Tiptap = ({ value = "<p></p>", onChange, label }: TiptapProps) => {
             onMouseDown={handleMenuMouseDown}
           >
             <Button
-              format="normal"
+              format="small"
               color={editor?.isActive("bold") ? "primary" : "background"}
               icon="format_bold"
               onClick={() => handleFormatClick("bold")}
             />
             <Button
-              format="normal"
+              format="small"
               color={editor?.isActive("italic") ? "primary" : "background"}
               icon="format_italic"
               onClick={() => handleFormatClick("italic")}
             />
             <Button
-              format="normal"
+              format="small"
               color={editor?.isActive("underline") ? "primary" : "background"}
               icon="format_underlined"
               onClick={() => handleFormatClick("underline")}
             />
             <Button
-              format="normal"
+              format="small"
               color={editor?.isActive("bulletList") ? "primary" : "background"}
               icon="format_list_bulleted"
               onClick={() => handleFormatClick("bulletList")}
             />
             <Button
-              format="normal"
+              format="small"
               color={editor?.isActive("orderedList") ? "primary" : "background"}
               icon="format_list_numbered"
               onClick={() => handleFormatClick("orderedList")}

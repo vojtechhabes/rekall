@@ -26,17 +26,24 @@
 
   &__menu {
     @include flex-row-tiny;
-    gap: $sp-050;
     position: absolute;
-    top: calc(100% + $sp-100);
+    top: calc(100% + $sp-050);
     left: 50%;
     transform: translateX(-50%);
     width: fit-content;
-    z-index: 1;
+    z-index: 10;
     background-color: var(--color-background);
     border: $stroke-width solid var(--color-normal-stroke);
-    padding: $sp-050;
     border-radius: $br-pill;
+
+    .button.button--small {
+      border: none;
+      box-shadow: none;
+      width: calc(#{$sp-250} * 1.5);
+      height: calc(#{$sp-250} * 1.5);
+      min-width: calc(#{$sp-250} * 1.5);
+      min-height: calc(#{$sp-250} * 1.5);
+    }
   }
 }
 
