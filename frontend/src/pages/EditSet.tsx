@@ -14,17 +14,6 @@ import LoadingBox from "../components/design/LoadingBox";
 import useStaggerAnimation from "../hooks/useStaggerAnimation";
 import { createPortal } from "react-dom";
 
-interface UndoAction {
-  type: "create" | "update" | "delete";
-  cardId?: string;
-  previousData?: {
-    front?: string;
-    back?: string;
-    order?: number;
-  };
-  timestamp: number;
-}
-
 const EditSet = () => {
   const { setId } = useParams();
   const {
@@ -38,6 +27,7 @@ const EditSet = () => {
   } = useContent();
 
   const newCardModalRef = useRef<ModalHandle>(null);
+  const deleteCardModalRef = useRef<ModalHandle>(null);
 
   const [currentSet, setCurrentSet] = useState<ResponseSetDto | null>(
     sets.get(setId!) || null
@@ -46,7 +36,7 @@ const EditSet = () => {
     cards.get(setId!) || null
   );
   const [addOrder, setAddOrder] = useState<number | null>(null);
-  const [undoHistory, setUndoHistory] = useState<UndoAction[]>([]);
+  const [cardToDelete, setCardToDelete] = useState<string | null>(null);
   const [cardFront, setCardFront] = useState("<p></p>");
   const [cardBack, setCardBack] = useState("<p></p>");
 
@@ -66,59 +56,18 @@ const EditSet = () => {
     setCurrentCards(cards);
   });
 
-  const addToUndoHistory = useCallback((action: UndoAction) => {
-    setUndoHistory((prev) => [...prev.slice(-9), action]);
-  }, []);
+  const confirmDeleteCard = (cardId: string) => {
+    setCardToDelete(cardId);
+    deleteCardModalRef.current?.open();
+  };
 
-  const handleUndo = useCallback(async () => {
-    if (undoHistory.length === 0 || !currentCards) return;
-
-    const lastAction = undoHistory[undoHistory.length - 1];
-    setUndoHistory((prev) => prev.slice(0, -1));
-
-    try {
-      switch (lastAction.type) {
-        case "create":
-          if (lastAction.cardId) {
-            await deleteCard(setId!, lastAction.cardId);
-          }
-          break;
-        case "delete":
-          if (lastAction.previousData) {
-            await createCard(setId!, {
-              front: lastAction.previousData.front!,
-              back: lastAction.previousData.back!,
-              order: lastAction.previousData.order,
-            });
-          }
-          break;
-        case "update":
-          if (lastAction.cardId && lastAction.previousData) {
-            await updateCard(
-              setId!,
-              lastAction.cardId,
-              lastAction.previousData
-            );
-          }
-          break;
-      }
-    } catch (error) {
-      console.error("Undo failed:", error);
-      setUndoHistory((prev) => [...prev, lastAction]);
+  const executeDeleteCard = async () => {
+    if (cardToDelete) {
+      await handleDeleteCard.execute(cardToDelete);
+      setCardToDelete(null);
+      deleteCardModalRef.current?.close();
     }
-  }, [undoHistory, currentCards, setId, deleteCard, createCard, updateCard]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "z" && !e.shiftKey) {
-        e.preventDefault();
-        handleUndo();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [handleUndo]);
+  };
 
   const handleCreateCard = useAsync(
     async () => {
@@ -127,14 +76,6 @@ const EditSet = () => {
         back: cardBack,
         order: addOrder || undefined,
       });
-
-      if (newCard) {
-        addToUndoHistory({
-          type: "create",
-          cardId: newCard.id,
-          timestamp: Date.now(),
-        });
-      }
 
       setCardFront("<p></p>");
       setCardBack("<p></p>");
@@ -148,20 +89,6 @@ const EditSet = () => {
 
   const handleDeleteCard = useAsync(
     async (cardId: string) => {
-      const cardToDelete = currentCards?.find((card) => card.id === cardId);
-      if (cardToDelete) {
-        addToUndoHistory({
-          type: "delete",
-          cardId: cardId,
-          previousData: {
-            front: cardToDelete.front,
-            back: cardToDelete.back,
-            order: currentCards?.findIndex((card) => card.id === cardId),
-          },
-          timestamp: Date.now(),
-        });
-      }
-
       await deleteCard(setId!, cardId);
     },
     {
@@ -232,14 +159,6 @@ const EditSet = () => {
       <main className="normal-layout">
         {createPortal(
           <section className="fab">
-            {undoHistory.length > 0 && (
-              <Button
-                icon="undo"
-                format="large"
-                color="secondary"
-                onClick={handleUndo}
-              />
-            )}
             <Modal
               activator={<Button icon="add" format="large" color="primary" />}
               ref={newCardModalRef}
@@ -262,6 +181,20 @@ const EditSet = () => {
                     disabled={handleCreateCard.loading}
                   />
                 </section>
+              </section>
+            </Modal>
+            <Modal ref={deleteCardModalRef}>
+              <h2 className="heading heading--medium">Delete card</h2>
+              <p className="note">Are you sure you want to delete this card?</p>
+              <section className="actions">
+                <Button
+                  format="normal"
+                  color="danger"
+                  label="Confirm"
+                  icon="delete"
+                  onClick={executeDeleteCard}
+                  disabled={handleDeleteCard.loading}
+                />
               </section>
             </Modal>
           </section>,
@@ -310,19 +243,6 @@ const EditSet = () => {
                         1
                       )[0];
 
-                      addToUndoHistory({
-                        type: "update",
-                        cardId: draggedCard.id,
-                        previousData: {
-                          front: draggedCard.front,
-                          back: draggedCard.back,
-                          order: currentCards.findIndex(
-                            (card) => card.id === active.id
-                          ),
-                        },
-                        timestamp: Date.now(),
-                      });
-
                       updatedCards.splice(newIndex, 0, draggedCard);
                       setCurrentCards(updatedCards);
                       handleUpdateCard.execute(active.id as string, {
@@ -341,7 +261,7 @@ const EditSet = () => {
                         index={index}
                         onUpdate={handleDebounceUpdateCard}
                         onDelete={() => {
-                          handleDeleteCard.execute(card.id);
+                          confirmDeleteCard(card.id);
                         }}
                         onAddAfter={() => {
                           setAddOrder(index + 1);
