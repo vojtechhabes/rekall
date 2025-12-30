@@ -71,7 +71,7 @@ const EditSet = () => {
 
   const handleCreateCard = useAsync(
     async () => {
-      const newCard = await createCard(setId!, {
+      await createCard(setId!, {
         front: cardFront,
         back: cardBack,
         order: addOrder || undefined,
