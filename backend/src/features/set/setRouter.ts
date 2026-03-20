@@ -57,5 +57,11 @@ setRouter.post(
   paymentMiddleware,
   setController.import
 );
+setRouter.post(
+  "/import-text",
+  authMiddleware,
+  paymentMiddleware,
+  setController.importByText
+);
 
 export default setRouter;

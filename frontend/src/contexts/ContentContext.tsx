@@ -16,6 +16,7 @@ import {
   CreateSetDto,
   ExportSetDto,
   ImportSetDto,
+  ImportSetByTextDto,
   ResponseSetDto,
   UpdateSetDto,
 } from "../dtos/setDtos";
@@ -55,6 +56,7 @@ interface ContentContextProps {
   deleteSet: (setId: string) => Promise<void>;
   exportSet: (setId: string) => Promise<void>;
   importSet: (data: ImportSetDto) => Promise<ResponseSetDto>;
+  importSetByText: (data: ImportSetByTextDto) => Promise<ResponseSetDto>;
 
   fetchCards: (setId: string) => Promise<ResponseCardDto[]>;
   createCard: (setId: string, data: CreateCardDto) => Promise<ResponseCardDto>;
@@ -210,6 +212,28 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
       `/set/import`,
       "POST",
       ImportSetDto,
+      data
+    );
+    setSets((prev) => new Map(prev).set(set.id, set));
+
+    setFolderContents((prev) => {
+      const content = prev.get(data.parentFolderId || "root");
+      if (content) {
+        content.sets.push(set);
+        content.sets.sort((a, b) => a.name.localeCompare(b.name));
+        return new Map(prev).set(data.parentFolderId || "root", content);
+      }
+      return prev;
+    });
+
+    return set;
+  };
+
+  const importSetByText = async (data: ImportSetByTextDto): Promise<ResponseSetDto> => {
+    const set = await apiRequest<ResponseSetDto>(
+      `/set/import-text`,
+      "POST",
+      ImportSetByTextDto,
       data
     );
     setSets((prev) => new Map(prev).set(set.id, set));
@@ -485,6 +509,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
         deleteSet,
         exportSet,
         importSet,
+        importSetByText,
 
         fetchCards,
         createCard,

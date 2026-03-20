@@ -10,6 +10,7 @@ import Input from "../components/design/Input";
 import EmojiPicker from "../components/design/EmojiPicker";
 import ColorSelect from "./ColorSelect";
 import { createPortal } from "react-dom";
+import Textarea from "./design/Textarea";
 
 interface CreateContentProps {
   folderId?: string;
@@ -17,7 +18,7 @@ interface CreateContentProps {
 }
 
 const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
-  const { createFolder, createSet, importSet } = useContent();
+  const { createFolder, createSet, importSet, importSetByText } = useContent();
   const HeadingTag = `h${headingLevel}` as keyof JSX.IntrinsicElements;
 
   const [selectedEmoji, setSelectedEmoji] = useState<string | null>(null);
@@ -26,6 +27,9 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
   const newContentModalRef = useRef<ButtonListModalHandle>(null);
   const newFolderModalRef = useRef<ModalHandle>(null);
   const newSetModalRef = useRef<ModalHandle>(null);
+
+  const importOptionsModalRef = useRef<ButtonListModalHandle>(null);
+  const importTextModalRef = useRef<ModalHandle>(null);
 
   const handleCreateFolder = useAsync(
     async (e: React.FormEvent) => {
@@ -95,7 +99,34 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
       const text = await file.text();
       const data = JSON.parse(text);
       await importSet({ ...data, parentFolderId: folderId || null });
-      newContentModalRef.current?.close();
+      importOptionsModalRef.current?.close();
+    },
+    {
+      successMessage: "Set imported successfully",
+      loadingMessage: "Importing set...",
+    }
+  );
+
+  const handleImportSetByText = useAsync(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      const form = e.currentTarget as HTMLFormElement;
+      const formData = new FormData(form);
+      const name = formData.get("name") as string;
+      const text = formData.get("text") as string;
+      const cardSeparator = formData.get("cardSeparator") as string;
+      const frontBackSeparator = formData.get("frontBackSeparator") as string;
+
+      await importSetByText({
+        name,
+        color: selectedColor,
+        parentFolderId: folderId || null,
+        text,
+        cardSeparator,
+        frontBackSeparator,
+      });
+      importTextModalRef.current?.close();
+      setSelectedColor(null);
     },
     {
       successMessage: "Set imported successfully",
@@ -134,6 +165,33 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
           {
             label: "Import set",
             icon: "upload",
+            onClick: () => {
+              newContentModalRef.current?.close();
+              setTimeout(() => {
+                importOptionsModalRef.current?.open();
+              }, 300);
+            },
+          },
+        ]}
+      />
+      <ButtonListModal
+        ref={importOptionsModalRef}
+        title="Import options"
+        headingLevel={headingLevel}
+        items={[
+          {
+            label: "From text",
+            icon: "notes",
+            onClick: () => {
+              importOptionsModalRef.current?.close();
+              setTimeout(() => {
+                importTextModalRef.current?.open();
+              }, 300);
+            },
+          },
+          {
+            label: "From file",
+            icon: "description",
             onClick: () => {
               handleImportSet.execute();
             },
@@ -180,6 +238,29 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
               format="normal"
               icon="add"
               label="Create"
+            />
+          </section>
+        </form>
+      </Modal>
+      <Modal ref={importTextModalRef}>
+        <HeadingTag className="heading heading--medium">Import from text</HeadingTag>
+        <form className="form" onSubmit={handleImportSetByText.execute}>
+          <Input type="text" name="name" label="Name" icon="title" required />
+
+          <Input type="text" name="cardSeparator" label="Card separator" icon="splitscreen" required defaultValue=";;;" />
+          <Input type="text" name="frontBackSeparator" label="Front/back separator" icon="flip" required defaultValue=">>>" />
+          <Textarea name="text" label="Text to process" required maxRows={10} />
+          <ColorSelect
+            selectedColor={selectedColor}
+            onColorSelect={setSelectedColor}
+          />
+          <section className="actions">
+            <Button
+              type="submit"
+              color="primary"
+              format="normal"
+              icon="upload"
+              label="Import"
             />
           </section>
         </form>

@@ -8,6 +8,7 @@ import {
   ResponseSetDto,
   ExportSetDto,
   ImportSetDto,
+  ImportSetByTextDto,
 } from "./setDtos.js";
 import { setService, folderService, cardService } from "../services.js";
 import AuthRequest from "../../types/authRequest.js";
@@ -140,6 +141,57 @@ const setController = {
         set,
         owner: req.user!,
       });
+    }
+
+    res.json(
+      await useDto(ResponseSetDto, {
+        ...set,
+        parentFolderId: set.parentFolder ? set.parentFolder.id : null,
+      })
+    );
+  },
+
+  importByText: async (req: AuthRequest, res: Response) => {
+    const body = await useDto(ImportSetByTextDto, req.body);
+    const { text, cardSeparator, frontBackSeparator, ...setData } = body;
+
+    let parentFolder = null;
+    if (setData.parentFolderId) {
+      parentFolder = await folderService.findById(setData.parentFolderId);
+      if (parentFolder.owner.id !== req.user!.id) {
+        throw new AppNotFoundError("Folder");
+      }
+    }
+
+    const set = await setService.create({
+      ...setData,
+      owner: req.user!,
+      parentFolder,
+    });
+
+    const rawCards = text.split(cardSeparator);
+
+    const formatToHTML = (str: string) => 
+      str.split('\n').map(line => `<p>${line}</p>`).join('');
+
+    for (const rawCard of rawCards) {
+      const trimmed = rawCard.trim();
+      if (!trimmed) continue;
+
+      const splitIndex = trimmed.indexOf(frontBackSeparator);
+      if (splitIndex !== -1) {
+        const rawFront = trimmed.substring(0, splitIndex).trim();
+        const rawBack = trimmed.substring(splitIndex + frontBackSeparator.length).trim();
+
+        if (rawFront && rawBack) {
+          await cardService.create({
+            front: formatToHTML(rawFront),
+            back: formatToHTML(rawBack),
+            set,
+            owner: req.user!,
+          });
+        }
+      }
     }
 
     res.json(

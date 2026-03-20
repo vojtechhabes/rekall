@@ -111,6 +111,30 @@ class ImportSetDto {
   cards!: ExportCardDto[];
 }
 
+class ImportSetByTextDto {
+  @IsString()
+  @Length(1, 100)
+  name!: string;
+
+  @IsOptional()
+  @IsString()
+  @IsHexColor()
+  color: string | null = null;
+
+  @IsOptional()
+  @IsString()
+  parentFolderId?: string | null;
+
+  @IsString()
+  text!: string;
+
+  @IsString()
+  cardSeparator!: string;
+
+  @IsString()
+  frontBackSeparator!: string;
+}
+
 export {
   CreateSetDto,
   UpdateSetDto,
@@ -119,4 +143,5 @@ export {
   ExportSetDto,
   ExportCardDto,
   ImportSetDto,
+  ImportSetByTextDto,
 };
