@@ -25,12 +25,17 @@ import {
   UpdateCardDto,
 } from "../dtos/cardDtos";
 import { ResponseContentSearchDto } from "../dtos/contentSearchDtos";
+import {
+  ResponseLearningStateDto,
+  UpdateLearningStateDto,
+} from "../dtos/learningStateDtos";
 
 interface ContentContextProps {
   folders: Map<string, ResponseFolderDto>;
   folderContents: Map<string, FolderContentDto>;
   sets: Map<string, ResponseSetDto>;
   cards: Map<string, ResponseCardDto[]>;
+  learningStates: Map<string, ResponseLearningStateDto>;
 
   fetchFolder: (folderId: string) => Promise<ResponseFolderDto>;
   fetchFolderContent: (folderId: string) => Promise<FolderContentDto>;
@@ -60,6 +65,12 @@ interface ContentContextProps {
   ) => Promise<ResponseCardDto>;
   deleteCard: (setId: string, cardId: string) => Promise<void>;
   searchCards: (query: string) => Promise<ResponseContentSearchDto>;
+  fetchLearningState: (setId: string) => Promise<ResponseLearningStateDto>;
+  updateLearningState: (
+    setId: string,
+    data: UpdateLearningStateDto
+  ) => Promise<ResponseLearningStateDto>;
+  deleteLearningState: (setId: string) => Promise<void>;
 }
 
 const ContentContext = createContext<ContentContextProps | null>(null);
@@ -75,6 +86,9 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
   >(new Map());
   const [sets, setSets] = useState<Map<string, ResponseSetDto>>(new Map());
   const [cards, setCards] = useState<Map<string, ResponseCardDto[]>>(new Map());
+  const [learningStates, setLearningStates] = useState<
+    Map<string, ResponseLearningStateDto>
+  >(new Map());
 
   const fetchFolder = async (folderId: string): Promise<ResponseFolderDto> => {
     const folder = await apiRequest<ResponseFolderDto>(
@@ -404,12 +418,47 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
     );
   };
 
+  const fetchLearningState = async (
+    setId: string
+  ): Promise<ResponseLearningStateDto> => {
+    const state = await apiRequest<ResponseLearningStateDto>(
+      `/set/${setId}/learning-state`,
+      "GET"
+    );
+    setLearningStates((prev) => new Map(prev).set(setId, state));
+    return state;
+  };
+
+  const updateLearningState = async (
+    setId: string,
+    data: UpdateLearningStateDto
+  ): Promise<ResponseLearningStateDto> => {
+    const state = await apiRequest<ResponseLearningStateDto>(
+      `/set/${setId}/learning-state`,
+      "PUT",
+      UpdateLearningStateDto,
+      data
+    );
+    setLearningStates((prev) => new Map(prev).set(setId, state));
+    return state;
+  };
+
+  const deleteLearningState = async (setId: string): Promise<void> => {
+    await apiRequest<void>(`/set/${setId}/learning-state`, "DELETE");
+    setLearningStates((prev) => {
+      const newStates = new Map(prev);
+      newStates.delete(setId);
+      return newStates;
+    });
+  };
+
   useEffect(() => {
     if (!user) {
       setFolders(new Map());
       setFolderContents(new Map());
       setSets(new Map());
       setCards(new Map());
+      setLearningStates(new Map());
       return;
     }
   }, [user]);
@@ -421,6 +470,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
         folderContents,
         sets,
         cards,
+        learningStates,
 
         fetchFolder,
         fetchFolderContent,
@@ -441,6 +491,9 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
         updateCard,
         deleteCard,
         searchCards,
+        fetchLearningState,
+        updateLearningState,
+        deleteLearningState,
       }}
     >
       {children}

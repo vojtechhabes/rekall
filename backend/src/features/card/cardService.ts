@@ -6,6 +6,8 @@ import { htmlToText } from "html-to-text";
 
 import Card from "./cardEntity.js";
 import Set from "../set/setEntity.js";
+import LearningState from "../set/learningStateEntity.js";
+import { learningStateService } from "../services.js";
 
 class CardService extends BaseService {
   async create(data: Partial<Card>): Promise<Card> {
@@ -40,6 +42,17 @@ class CardService extends BaseService {
     const card = new Card();
     wrap(card).assign(data);
     await em.persistAndFlush(card);
+
+    if (data.set?.id) {
+      const states = await em.find(LearningState, { set: data.set.id });
+      for (const state of states) {
+        state.queue.push(card.id);
+      }
+      if (states.length > 0) {
+        await em.flush();
+      }
+    }
+
     return card;
   }
 
@@ -65,8 +78,10 @@ class CardService extends BaseService {
   async update(card: Card, data: Partial<Card>): Promise<Card> {
     const em = this.getEntityManager();
     const currentOrder = card.order;
+    let orderChanged = false;
 
     if (data.order !== undefined && data.order !== currentOrder) {
+      orderChanged = true;
       const totalCards = await em.count(Card, { set: card.set.id });
 
       if (data.order < 0 || data.order >= totalCards) {
@@ -104,6 +119,18 @@ class CardService extends BaseService {
 
     wrap(card).assign(data);
     await em.persistAndFlush(card);
+
+    if (orderChanged) {
+      const states = await em.find(
+        LearningState,
+        { set: card.set.id },
+        { populate: ["user", "set"] }
+      );
+      for (const state of states) {
+        await learningStateService.reset(state.user, state.set);
+      }
+    }
+
     return card;
   }
 
@@ -117,7 +144,25 @@ class CardService extends BaseService {
       }
     }
 
+    const setId = card.set.id;
+    const cardId = card.id;
+
     await em.removeAndFlush(card);
+
+    const states = await em.find(LearningState, { set: setId });
+    for (const state of states) {
+      const queueIndex = state.queue.indexOf(cardId);
+      if (queueIndex !== -1 && queueIndex < state.currentCardIndex) {
+        state.currentCardIndex = Math.max(0, state.currentCardIndex - 1);
+      }
+      
+      state.queue = state.queue.filter((id) => id !== cardId);
+      state.stillLearning = state.stillLearning.filter((id) => id !== cardId);
+      state.learned = state.learned.filter((id) => id !== cardId);
+    }
+    if (states.length > 0) {
+      await em.flush();
+    }
   }
 }
 

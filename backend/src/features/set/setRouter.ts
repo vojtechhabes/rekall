@@ -4,6 +4,7 @@ import paymentMiddleware from "../../middlewares/paymentMiddleware.js";
 
 import setController from "./setController.js";
 import cardController from "../card/cardController.js";
+import learningStateController from "./learningStateController.js";
 
 const setRouter = express.Router();
 
@@ -20,6 +21,22 @@ setRouter.delete(
   authMiddleware,
   paymentMiddleware,
   setController.delete
+);
+
+setRouter.get(
+  "/:setId/learning-state",
+  authMiddleware,
+  learningStateController.get
+);
+setRouter.put(
+  "/:setId/learning-state",
+  authMiddleware,
+  learningStateController.update
+);
+setRouter.delete(
+  "/:setId/learning-state",
+  authMiddleware,
+  learningStateController.delete
 );
 setRouter.post(
   "/:setId/card",

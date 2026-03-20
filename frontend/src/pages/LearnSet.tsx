@@ -20,7 +20,15 @@ enum LearningMode {
 
 const LearnSet = () => {
   const { setId } = useParams();
-  const { sets, cards, fetchSet, fetchCards } = useContent();
+  const {
+    sets,
+    cards,
+    fetchSet,
+    fetchCards,
+    fetchLearningState,
+    updateLearningState,
+    deleteLearningState,
+  } = useContent();
 
   const [currentSet, setCurrentSet] = useState<ResponseSetDto | null>(
     sets.get(setId!) || null
@@ -41,6 +49,7 @@ const LearnSet = () => {
   const [actionsDisabled, setActionsDisabled] = useState(false);
 
   const [learningMode, setLearningMode] = useState(LearningMode.Sort);
+  const [learningStateLoaded, setLearningStateLoaded] = useState(false);
 
   const handleFetchSet = useAsync(async () => {
     const set = await fetchSet(setId!);
@@ -50,6 +59,23 @@ const LearnSet = () => {
   const handleFetchCards = useAsync(async () => {
     const cards = await fetchCards(setId!);
     setCurrentCards(cards);
+  });
+
+  const handleFetchLearningState = useAsync(async () => {
+    if (!currentCards) return;
+    const state = await fetchLearningState(setId!);
+    const mapIdsToCards = (ids: string[]) =>
+      ids
+        .map((id) => currentCards.find((c) => c.id === id))
+        .filter(Boolean) as ResponseCardDto[];
+
+    setQueue(mapIdsToCards(state.queue));
+    setStillLearning(mapIdsToCards(state.stillLearning));
+    setLearned(mapIdsToCards(state.learned));
+    setActionsHistory(state.actionsHistory as ("learned" | "stillLearning")[]);
+    setCurrentCardIndex(state.currentCardIndex);
+    setLearningMode(state.learningMode);
+    setLearningStateLoaded(true);
   });
 
   const handleNextCard = (animation: "left" | "right" = "right") => {
@@ -99,6 +125,9 @@ const LearnSet = () => {
     setLearned([]);
     setQueue(currentCards!);
     setCurrentCardIndex(0);
+    deleteLearningState(setId!).catch((err) =>
+      console.error("Failed to reset learning state", err)
+    );
   };
 
   const handleKeepLearning = () => {
@@ -179,7 +208,6 @@ const LearnSet = () => {
 
   useEffect(() => {
     setCurrentCards(cards.get(setId!) || null);
-    setQueue(cards.get(setId!) || []);
   }, [setId, cards]);
 
   useEffect(() => {
@@ -193,6 +221,41 @@ const LearnSet = () => {
       handleFetchCards.execute();
     }
   }, [currentCards]);
+
+  useEffect(() => {
+    if (
+      currentCards &&
+      !learningStateLoaded &&
+      !handleFetchLearningState.loading
+    ) {
+      handleFetchLearningState.execute();
+    }
+  }, [currentCards, learningStateLoaded]);
+
+  useEffect(() => {
+    if (!learningStateLoaded || !currentCards) return;
+
+    const timer = setTimeout(() => {
+      updateLearningState(setId!, {
+        queue: queue.map((c) => c.id),
+        currentCardIndex,
+        stillLearning: stillLearning.map((c) => c.id),
+        learned: learned.map((c) => c.id),
+        actionsHistory,
+        learningMode,
+      }).catch((err) => console.error("Failed to save learning state", err));
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [
+    queue,
+    currentCardIndex,
+    stillLearning,
+    learned,
+    actionsHistory,
+    learningMode,
+    learningStateLoaded,
+  ]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -367,11 +430,16 @@ const LearnSet = () => {
   }, [currentCardIndex, queue]);
   return (
     <>
-      {(handleFetchSet.loading || handleFetchCards.loading) && (
+      {(handleFetchSet.loading ||
+        handleFetchCards.loading ||
+        handleFetchLearningState.loading ||
+        (currentCards && !learningStateLoaded)) && (
         <LoadingBox message="Loading set and cards..." />
       )}
 
-      {(handleFetchSet.error || handleFetchCards.error) && (
+      {(handleFetchSet.error ||
+        handleFetchCards.error ||
+        handleFetchLearningState.error) && (
         <main className="normal-layout">
           <article className="normal-layout__box">
             <h2 className="heading heading--medium">Something went wrong</h2>
@@ -390,7 +458,7 @@ const LearnSet = () => {
         </main>
       )}
 
-      {currentCards && queue.length === 0 && (
+      {currentCards && queue.length === 0 && learningStateLoaded && (
         <main className="normal-layout">
           <article className="normal-layout__box">
             <h2 className="heading heading--medium">The set is empty</h2>
@@ -412,7 +480,7 @@ const LearnSet = () => {
         </main>
       )}
 
-      {currentCards && queue.length > 0 && (
+      {currentCards && queue.length > 0 && learningStateLoaded && (
         <main className="learn-layout">
           <section className="learn-layout__progress-container">
             <div className="learn-layout__progress">
