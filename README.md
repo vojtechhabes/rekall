@@ -81,8 +81,16 @@ npm run dev:host
 npm run build
 ```
 
-## License
+## Legal
 
-All Rights Reserved © Vojtěch Habeš
+### Source Code License
+This project is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0) - see the [LICENSE](LICENSE) file for details.
 
-This software is proprietary. No part of this software may be reproduced, distributed, or transmitted in any form or by any means, including photocopying, recording, or other electronic or mechanical methods, without the prior written permission of the copyright holder, except in the case of brief quotations embodied in critical reviews and certain other noncommercial uses permitted by copyright law.
+### Hosted Service
+If you are using the officially hosted version of Rekall provided by the author, the following policies apply to your usage of that service:
+- [Privacy Policy](PRIVACY.md)
+- [Terms of Service](TERMS.md)
+
+*(Note: If you self-host this application, these documents do not apply to your instance. You are responsible for providing your own legal documents for your users.)*
+
+Copyright © 2026 Vojtěch Habeš

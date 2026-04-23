@@ -9,9 +9,6 @@ import {
   ResponseAuthDto,
   UpdatePasswordDto,
   UpdateEmailDto,
-  CreateCheckoutSessionDto,
-  CreateCheckoutSessionResponseDto,
-  CreatePortalSessionResponseDto,
 } from "./authDtos.js";
 import { authService } from "../services.js";
 import AuthRequest from "../../types/authRequest.js";
@@ -74,23 +71,6 @@ const authController = {
     await authService.updateEmail(user, body.newEmail);
 
     res.status(204).end();
-  },
-
-  createCheckoutSession: async (req: AuthRequest, res: Response) => {
-    const body = await useDto(CreateCheckoutSessionDto, req.body);
-    const user = req.user!;
-
-    const sessionUrl = await authService.createCheckoutSession(user, body.type);
-
-    res.json(await useDto(CreateCheckoutSessionResponseDto, { sessionUrl }));
-  },
-
-  createPortalSession: async (req: AuthRequest, res: Response) => {
-    const user = req.user!;
-
-    const sessionUrl = await authService.createPortalSession(user);
-
-    res.json(await useDto(CreatePortalSessionResponseDto, { sessionUrl }));
   },
 };
 

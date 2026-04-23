@@ -4,7 +4,6 @@ import {
   IsEmail,
   ValidateNested,
   IsDate,
-  IsIn,
 } from "class-validator";
 import { Type } from "class-transformer";
 import BaseResponseDto from "./baseResponseDto";
@@ -51,30 +50,12 @@ class UpdateEmailDto {
   password!: string;
 }
 
-class CreateCheckoutSessionDto {
-  @IsIn(["one-time", "subscription"])
-  type!: "one-time" | "subscription";
-}
-
-class CreateCheckoutSessionResponseDto {
-  @IsString()
-  sessionUrl!: string;
-}
-
-class CreatePortalSessionResponseDto {
-  @IsString()
-  sessionUrl!: string;
-}
-
 class ResponseUserDto extends BaseResponseDto {
   @IsEmail()
   email!: string;
 
   @IsDate()
   lastActiveAt!: Date;
-
-  @IsIn(["none", "subscription", "one-time"])
-  paymentType!: "none" | "subscription" | "one-time";
 }
 
 class ResponseAuthDto {
@@ -95,9 +76,6 @@ export {
   RefreshTokenDto,
   UpdatePasswordDto,
   UpdateEmailDto,
-  CreateCheckoutSessionDto,
-  CreateCheckoutSessionResponseDto,
-  CreatePortalSessionResponseDto,
   ResponseAuthDto,
   ResponseUserDto,
 };

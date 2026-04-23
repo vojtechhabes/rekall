@@ -45,7 +45,6 @@
         <nav>
           <ul class="header__nav-list">
             <li><a href="#features" class="header__nav-link">Features</a></li>
-            <li><a href="#pricing" class="header__nav-link">Pricing</a></li>
             <li><a href="#connect" class="header__nav-link">Connect</a></li>
           </ul>
         </nav>
@@ -159,39 +158,21 @@
         class="floating-screenshot"
       />
 
-      <section class="normal-section" id="pricing">
-        <h2 class="heading heading--medium">Simple pricing</h2>
+      <section class="normal-section" id="open-source">
+        <h2 class="heading heading--medium">Free & Open Source</h2>
         <p class="paragraph paragraph--large">
-          Choose the plan that works best for your learning goals. First 14 days
-          are free!
+          Rekall is fully open-source. You can use our hosted version for free
+          or self-host it yourself!
         </p>
-        <div class="pricing">
-          <div class="pricing__container">
-            <article class="pricing__card">
-              <div class="pricing-card__price-container">
-                <p class="heading heading--large">$1.90</p>
-                <p class="paragraph paragraph--large">per month</p>
-              </div>
-              <p class="paragraph">
-                Best for casual learners who want to try Rekall.
-              </p>
-            </article>
-            <article class="pricing__card pricing__card--featured">
-              <p class="pricing-card__chip">Most popular</p>
-              <div class="pricing-card__price-container">
-                <p class="heading heading--large">$19.90</p>
-                <p class="paragraph paragraph--large">lifetime access</p>
-              </div>
-              <p class="paragraph">
-                If you are serious about learning, this is the best value.
-              </p>
-            </article>
-          </div>
-          <a class="button button--primary" href="https://app.getrekall.com">
-            <span class="button__text">Get 14 days free</span>
-            <i class="material-symbols-rounded">arrow_forward</i>
-          </a>
-        </div>
+        <a
+          class="button button--secondary"
+          href="https://github.com/vojtechhabes/rekall"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img src="github.svg" alt="GitHub" class="button__icon-img" />
+          <span class="button__text">View on GitHub</span>
+        </a>
       </section>
     </main>
 
@@ -201,6 +182,15 @@
           <h4 class="heading heading--small">Rekall</h4>
           <div class="footer__list">
             <p class="paragraph">Just you and the cards.</p>
+            <p class="paragraph">
+              Licensed under
+              <a
+                href="https://www.gnu.org/licenses/agpl-3.0.html"
+                target="_blank"
+                style="color: inherit"
+                >GNU AGPLv3</a
+              >.
+            </p>
             <p class="paragraph">© 2025 Vojtěch Habeš</p>
           </div>
         </section>
@@ -245,7 +235,13 @@
               </a>
             </li>
             <li>
-              <a href="#" class="footer__social" aria-label="GitHub">
+              <a
+                href="https://github.com/vojtechhabes/rekall"
+                class="footer__social"
+                aria-label="GitHub"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <img
                   src="github.svg"
                   alt="GitHub"
