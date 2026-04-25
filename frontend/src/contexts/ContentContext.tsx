@@ -408,7 +408,7 @@ const ContentProvider = ({ children }: { children: ReactNode }) => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${response.name}.flashcards`;
+    a.download = `${response.name}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

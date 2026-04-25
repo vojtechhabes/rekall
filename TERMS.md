@@ -2,7 +2,7 @@
 
 # Rekall Terms of Service
 
-*Last updated: 23 April 2026*
+_Last updated: 23 April 2026_
 
 ## 1. Introduction
 
@@ -34,7 +34,7 @@ When using the Service, you agree not to:
 
 ## 6. Intellectual Property
 
-The software underlying the Service is open source, licensed under the **GNU Affero General Public License v3 (AGPLv3)**. The source code is available at [GitHub repository]. You retain all ownership rights in the content you create or store through our Service (“Your Content”).
+The software underlying the Service is open source, licensed under the **GNU Affero General Public License v3 (AGPLv3)**. The source code is available at [https://github.com/vojtechhabes/rekall](https://github.com/vojtechhabes/rekall). You retain all ownership rights in the content you create or store through our Service (“Your Content”).
 
 By using the Service, you grant Us a limited, non‑exclusive, royalty‑free, worldwide license to access, retrieve, and display Your Content solely for the purpose of providing, maintaining, troubleshooting, and developing the Service for you. If you provide suggestions or feedback regarding the Service (“Feedback”), you grant Us a perpetual, irrevocable, worldwide, royalty‑free, fully transferable license to use and incorporate such Feedback into the Service or other products without restriction or compensation to you.
 

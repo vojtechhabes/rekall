@@ -84,7 +84,7 @@ const CreateContent = ({ folderId, headingLevel = 2 }: CreateContentProps) => {
         input.type = "file";
         input.style.display = "none";
         input.multiple = true;
-        input.accept = ".flashcards";
+        input.accept = ".json";
 
         input.onchange = () => {
           resolve(input.files);
