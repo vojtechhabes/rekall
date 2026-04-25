@@ -3,6 +3,7 @@ import Input from "../components/design/Input";
 import Button from "../components/design/Button";
 import { useAuth } from "../contexts/AuthContext";
 import useAsync from "../utils/useAsyncHook";
+import { NormalError } from "../utils/types";
 
 enum AuthMode {
   Login = "login",
@@ -25,7 +26,7 @@ const Auth = () => {
     {
       successMessage: "Successfully logged in",
       loadingMessage: "Logging in...",
-    }
+    },
   );
 
   const handleRegister = useAsync(
@@ -35,12 +36,18 @@ const Auth = () => {
       const formData = new FormData(form);
       const email = formData.get("email") as string;
       const password = formData.get("password") as string;
+      const repeatPassword = formData.get("repeat-password") as string;
+
+      if (password !== repeatPassword) {
+        throw new NormalError("Passwords do not match");
+      }
+
       await register(email, password);
     },
     {
       successMessage: "Successfully registered",
       loadingMessage: "Registering...",
-    }
+    },
   );
 
   return (
